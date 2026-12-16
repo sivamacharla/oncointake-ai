@@ -1,0 +1,19 @@
+test_reject_duplicate (test_llm.GuardTests.test_reject_duplicate) ... ok
+test_reject_nonlist (test_llm.GuardTests.test_reject_nonlist) ... ok
+test_reject_unsupported (test_llm.GuardTests.test_reject_unsupported) ... ok
+test_valid (test_llm.GuardTests.test_valid) ... ok
+test_case_isolation (test_rag.RagTests.test_case_isolation) ... ok
+test_citations_grounded (test_rag.RagTests.test_citations_grounded) ... ok
+test_conflict_not_silently_resolved (test_rag.RagTests.test_conflict_not_silently_resolved) ... ok
+test_followups_only_unresolved (test_rag.RagTests.test_followups_only_unresolved) ... ok
+test_missing_abstention (test_rag.RagTests.test_missing_abstention) ... ok
+test_no_evidence (test_rag.RagTests.test_no_evidence) ... ok
+test_pending (test_rag.RagTests.test_pending) ... ok
+test_retrieval_top_hits (test_rag.RagTests.test_retrieval_top_hits) ... ok
+test_unknown_case (test_rag.RagTests.test_unknown_case) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.004s
+
+OK
+HTTP smoke tests passed: homepage, both intake cases, retrieval, invalid case.
