@@ -1,0 +1,43 @@
+# OncoIntake AI: Qdrant + FastAPI backend + React dashboard (nginx).
+#   docker compose up --build        then open http://localhost:8080
+# Optional settings (LLM provider, chunking, retrieval) go in .env; copy .env.example.
+name: oncointake-ai
+
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.20.4
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:6333:6333"
+    # No volume: the document registry lives in the API's memory and the index is rebuilt from the
+    # synthetic seed data at every API start, so persisted vectors would be orphaned anyway.
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+      args:
+        INSTALL_ML: "${ONCO_INSTALL_ML:-true}"
+        EMBEDDING_BACKEND: "${ONCO_EMBEDDING_BACKEND:-sentence-transformers}"
+        RERANKER_ENABLED: "${ONCO_RERANKER_ENABLED:-true}"
+    restart: unless-stopped
+    depends_on:
+      - qdrant
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      ONCO_QDRANT_URL: http://qdrant:6333
+      ONCO_CORS_ORIGINS: '["http://localhost:8080"]'
+    ports:
+      - "127.0.0.1:8010:8010"
+
+  frontend:
+    build:
+      context: ./frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8080:80"

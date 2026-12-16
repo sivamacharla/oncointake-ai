@@ -1,0 +1,15 @@
+.git
+.github
+.env
+.env.*
+**/__pycache__
+**/*.pyc
+**/.venv
+**/.pytest_cache
+**/.ruff_cache
+**/node_modules
+frontend/dist
+prototype
+docs
+backend/tests
+backend/data/synthetic/pdf_sources
