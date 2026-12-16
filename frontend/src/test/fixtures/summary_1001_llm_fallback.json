@@ -1,0 +1,85 @@
+{
+ "patient_id": "ONC-1001",
+ "generation_mode": "deterministic_fallback",
+ "provider": "offline-deterministic",
+ "model": null,
+ "statements": [
+  {
+   "field": "diagnosis",
+   "text": "Diagnosis (as documented): Invasive ductal carcinoma of the left breast. Also recorded: Second-opinion review of a new breast cancer diagnosis.; The referring clinician lists the diagnosis as breast cancer, stage III.",
+   "citations": [
+    "ONC-1001/pathology_report.pdf#c4",
+    "ONC-1001/referral_note.txt#c0",
+    "ONC-1001/referral_note.txt#c1"
+   ],
+   "origin": "deterministic"
+  },
+  {
+   "field": "stage",
+   "text": "Records conflict on documented stage: Stage II (Oncology Consultation Note, 2026-10-05) vs Stage III (Referral Note, 2026-10-07). This system does not choose between them.",
+   "citations": [
+    "ONC-1001/oncology_consult.txt#c3",
+    "ONC-1001/referral_note.txt#c1"
+   ],
+   "origin": "deterministic"
+  },
+  {
+   "field": "treatment_history",
+   "text": "Treatment history: No cancer-directed treatment has been started. Also recorded: Cancer treatment not yet started.",
+   "citations": [
+    "ONC-1001/oncology_consult.txt#c2",
+    "ONC-1001/medication_list.json#c1"
+   ],
+   "origin": "deterministic"
+  },
+  {
+   "field": "biomarkers",
+   "text": "Biomarker report: not documented in the available records.",
+   "citations": [],
+   "origin": "deterministic"
+  },
+  {
+   "field": "patient_goals",
+   "text": "Patient goals: I want to understand the treatment options before my next appointment.",
+   "citations": [
+    "ONC-1001/intake_form.json#c0"
+   ],
+   "origin": "deterministic"
+  },
+  {
+   "field": "pending_documentation",
+   "text": "No pending documentation was identified in the retrieved records.",
+   "citations": [],
+   "origin": "deterministic"
+  }
+ ],
+ "follow_up_questions": [
+  {
+   "field": "stage",
+   "reason": "conflict",
+   "question": "Your records list different documented stage information: Stage II (Oncology Consultation Note, 2026-10-05) vs Stage III (Referral Note, 2026-10-07). Could your care team confirm which is current?",
+   "citations": [
+    "ONC-1001/oncology_consult.txt#c3",
+    "ONC-1001/referral_note.txt#c1"
+   ],
+   "origin": "deterministic"
+  },
+  {
+   "field": "biomarkers",
+   "reason": "missing",
+   "question": "We could not find a biomarker or molecular testing report. Do you have one, or do you know whether testing was ordered?",
+   "citations": [],
+   "origin": "deterministic"
+  }
+ ],
+ "guardrails": {
+  "checked": 0,
+  "accepted": 0,
+  "rejected": [],
+  "backfilled": 0
+ },
+ "fallback_reason": "llm_not_configured",
+ "cached": false,
+ "latency_ms": 0.05,
+ "note": "An LLM summary was requested but could not be used, so the deterministic summary is shown."
+}

@@ -1,0 +1,48 @@
+{
+ "strategies": [
+  "bm25",
+  "vector",
+  "hybrid",
+  "hybrid_rerank"
+ ],
+ "default_strategy": "hybrid_rerank",
+ "top_k": 5,
+ "candidate_k": 20,
+ "rrf_k": 60,
+ "bm25_weight": 1.0,
+ "vector_weight": 1.0,
+ "rerank_limit": 20,
+ "field_top_k": 4,
+ "chunk_size": 800,
+ "chunk_overlap": 120,
+ "max_upload_bytes": 5000000,
+ "embedding_model": "hashing-384",
+ "reranker_model": "none",
+ "llm_available": false,
+ "fields": [
+  {
+   "name": "diagnosis",
+   "label": "Diagnosis (as documented)"
+  },
+  {
+   "name": "stage",
+   "label": "Documented stage"
+  },
+  {
+   "name": "treatment_history",
+   "label": "Treatment history"
+  },
+  {
+   "name": "biomarkers",
+   "label": "Biomarker report"
+  },
+  {
+   "name": "patient_goals",
+   "label": "Patient goals"
+  },
+  {
+   "name": "pending_documentation",
+   "label": "Pending documentation"
+  }
+ ]
+}

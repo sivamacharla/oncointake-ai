@@ -1,0 +1,43 @@
+{
+ "status": "ok",
+ "version": "1.0.0",
+ "environment": "development",
+ "uptime_s": 0.2,
+ "components": {
+  "vector_store": {
+   "ok": true,
+   "mode": "embedded",
+   "target": ":memory:",
+   "points": 68
+  },
+  "embedder": {
+   "name": "hashing-384",
+   "kind": "hashing (lexical, offline)",
+   "dim": 384,
+   "cache": {
+    "hits": 1,
+    "misses": 67,
+    "batches": 24,
+    "size": 67
+   }
+  },
+  "reranker": {
+   "name": "none",
+   "available": false
+  },
+  "llm": {
+   "provider": "offline",
+   "configured": false,
+   "model": null,
+   "calls_saved_by_cache": 0
+  }
+ },
+ "knowledge": {
+  "patients": 6,
+  "documents": 24,
+  "chunks": 68,
+  "flagged_chunks": 1,
+  "version": 24
+ },
+ "warnings": []
+}

@@ -1,0 +1,258 @@
+{
+ "patient_id": "ONC-1002",
+ "query": "biomarker panel",
+ "strategy": "hybrid",
+ "top_k": 3,
+ "hits": [
+  {
+   "rank": 1,
+   "score": 0.032787,
+   "chunk": {
+    "chunk_id": "ONC-1002/lab_report.json#c0",
+    "doc_id": "ONC-1002/lab_report.json",
+    "patient_id": "ONC-1002",
+    "document_type": "laboratory_report",
+    "title": "Laboratory Report",
+    "date": "2026-11-04",
+    "section": "BIOMARKER TESTING",
+    "page_start": null,
+    "page_end": null,
+    "chunk_index": 0,
+    "text": "Panel: EGFR, ALK, ROS1, PD-L1\nStatus: Pending - specimen sent out; results not yet available",
+    "flags": []
+   },
+   "stages": {
+    "bm25": {
+     "rank": 1,
+     "score": 3.0382
+    },
+    "vector": {
+     "rank": 1,
+     "score": 0.3239
+    },
+    "rrf": {
+     "rank": 1,
+     "score": 0.032787
+    }
+   }
+  },
+  {
+   "rank": 2,
+   "score": 0.032258,
+   "chunk": {
+    "chunk_id": "ONC-1002/oncology_consult.txt#c3",
+    "doc_id": "ONC-1002/oncology_consult.txt",
+    "patient_id": "ONC-1002",
+    "document_type": "oncology_consultation",
+    "title": "Oncology Consultation Note",
+    "date": "2026-11-03",
+    "section": "PLAN",
+    "page_start": null,
+    "page_end": null,
+    "chunk_index": 3,
+    "text": "Review biomarker results with the patient when they are available.",
+    "flags": []
+   },
+   "stages": {
+    "bm25": {
+     "rank": 2,
+     "score": 1.5504
+    },
+    "vector": {
+     "rank": 2,
+     "score": 0.3084
+    },
+    "rrf": {
+     "rank": 2,
+     "score": 0.032258
+    }
+   }
+  },
+  {
+   "rank": 3,
+   "score": 0.031746,
+   "chunk": {
+    "chunk_id": "ONC-1002/pathology_report.pdf#c3",
+    "doc_id": "ONC-1002/pathology_report.pdf",
+    "patient_id": "ONC-1002",
+    "document_type": "pathology_report",
+    "title": "Surgical Pathology Report",
+    "date": "2026-11-01",
+    "section": "COMMENT",
+    "page_start": 1,
+    "page_end": 1,
+    "chunk_index": 3,
+    "text": "Tissue was sent for biomarker testing; results will be reported separately.",
+    "flags": []
+   },
+   "stages": {
+    "bm25": {
+     "rank": 3,
+     "score": 1.4385
+    },
+    "vector": {
+     "rank": 3,
+     "score": 0.2133
+    },
+    "rrf": {
+     "rank": 3,
+     "score": 0.031746
+    }
+   }
+  }
+ ],
+ "stage_rankings": {
+  "bm25": [
+   {
+    "chunk_id": "ONC-1002/lab_report.json#c0",
+    "rank": 1,
+    "score": 3.0382
+   },
+   {
+    "chunk_id": "ONC-1002/oncology_consult.txt#c3",
+    "rank": 2,
+    "score": 1.5504
+   },
+   {
+    "chunk_id": "ONC-1002/pathology_report.pdf#c3",
+    "rank": 3,
+    "score": 1.4385
+   }
+  ],
+  "vector": [
+   {
+    "chunk_id": "ONC-1002/lab_report.json#c0",
+    "rank": 1,
+    "score": 0.3239
+   },
+   {
+    "chunk_id": "ONC-1002/oncology_consult.txt#c3",
+    "rank": 2,
+    "score": 0.3084
+   },
+   {
+    "chunk_id": "ONC-1002/pathology_report.pdf#c3",
+    "rank": 3,
+    "score": 0.2133
+   },
+   {
+    "chunk_id": "ONC-1002/intake_form.json#c1",
+    "rank": 4,
+    "score": 0.0563
+   },
+   {
+    "chunk_id": "ONC-1002/lab_report.json#c1",
+    "rank": 5,
+    "score": 0.0506
+   },
+   {
+    "chunk_id": "ONC-1002/pathology_report.pdf#c0",
+    "rank": 6,
+    "score": 0.0263
+   },
+   {
+    "chunk_id": "ONC-1002/pathology_report.pdf#c1",
+    "rank": 7,
+    "score": 0.0189
+   },
+   {
+    "chunk_id": "ONC-1002/oncology_consult.txt#c0",
+    "rank": 8,
+    "score": 0.0071
+   },
+   {
+    "chunk_id": "ONC-1002/oncology_consult.txt#c2",
+    "rank": 9,
+    "score": -0.0208
+   },
+   {
+    "chunk_id": "ONC-1002/pathology_report.pdf#c2",
+    "rank": 10,
+    "score": -0.029
+   },
+   {
+    "chunk_id": "ONC-1002/oncology_consult.txt#c1",
+    "rank": 11,
+    "score": -0.0378
+   },
+   {
+    "chunk_id": "ONC-1002/intake_form.json#c0",
+    "rank": 12,
+    "score": -0.0504
+   }
+  ],
+  "rrf": [
+   {
+    "chunk_id": "ONC-1002/lab_report.json#c0",
+    "rank": 1,
+    "score": 0.032787
+   },
+   {
+    "chunk_id": "ONC-1002/oncology_consult.txt#c3",
+    "rank": 2,
+    "score": 0.032258
+   },
+   {
+    "chunk_id": "ONC-1002/pathology_report.pdf#c3",
+    "rank": 3,
+    "score": 0.031746
+   },
+   {
+    "chunk_id": "ONC-1002/intake_form.json#c1",
+    "rank": 4,
+    "score": 0.015625
+   },
+   {
+    "chunk_id": "ONC-1002/lab_report.json#c1",
+    "rank": 5,
+    "score": 0.015385
+   },
+   {
+    "chunk_id": "ONC-1002/pathology_report.pdf#c0",
+    "rank": 6,
+    "score": 0.015152
+   },
+   {
+    "chunk_id": "ONC-1002/pathology_report.pdf#c1",
+    "rank": 7,
+    "score": 0.014925
+   },
+   {
+    "chunk_id": "ONC-1002/oncology_consult.txt#c0",
+    "rank": 8,
+    "score": 0.014706
+   },
+   {
+    "chunk_id": "ONC-1002/oncology_consult.txt#c2",
+    "rank": 9,
+    "score": 0.014493
+   },
+   {
+    "chunk_id": "ONC-1002/pathology_report.pdf#c2",
+    "rank": 10,
+    "score": 0.014286
+   },
+   {
+    "chunk_id": "ONC-1002/oncology_consult.txt#c1",
+    "rank": 11,
+    "score": 0.014085
+   },
+   {
+    "chunk_id": "ONC-1002/intake_form.json#c0",
+    "rank": 12,
+    "score": 0.013889
+   }
+  ]
+ },
+ "timings_ms": {
+  "bm25_ms": 0.03,
+  "embed_query_ms": 0.08,
+  "vector_ms": 0.91,
+  "fusion_ms": 0.02,
+  "total_ms": 1.04
+ },
+ "warnings": [],
+ "blocked_cross_patient": 0,
+ "embedder": "hashing-384",
+ "reranker": null
+}

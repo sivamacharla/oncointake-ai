@@ -1,0 +1,989 @@
+{
+ "patient_id": "ONC-1001",
+ "query": "cancer stage",
+ "results": {
+  "bm25": {
+   "patient_id": "ONC-1001",
+   "query": "cancer stage",
+   "strategy": "bm25",
+   "top_k": 3,
+   "hits": [
+    {
+     "rank": 1,
+     "score": 2.8031,
+     "chunk": {
+      "chunk_id": "ONC-1001/referral_note.txt#c1",
+      "doc_id": "ONC-1001/referral_note.txt",
+      "patient_id": "ONC-1001",
+      "document_type": "referral_note",
+      "title": "Referral Note",
+      "date": "2026-10-07",
+      "section": "CLINICAL SUMMARY",
+      "page_start": null,
+      "page_end": null,
+      "chunk_index": 1,
+      "text": "The referring clinician lists the diagnosis as breast cancer, stage III.\nThe referral form was filled out before the oncology consultation took place.",
+      "flags": []
+     },
+     "stages": {
+      "bm25": {
+       "rank": 1,
+       "score": 2.8031
+      }
+     }
+    },
+    {
+     "rank": 2,
+     "score": 2.4338,
+     "chunk": {
+      "chunk_id": "ONC-1001/medication_list.json#c1",
+      "doc_id": "ONC-1001/medication_list.json",
+      "patient_id": "ONC-1001",
+      "document_type": "medication_reconciliation",
+      "title": "Medication Reconciliation",
+      "date": "2026-10-06",
+      "section": "CANCER TREATMENT",
+      "page_start": null,
+      "page_end": null,
+      "chunk_index": 1,
+      "text": "Cancer treatment not yet started.",
+      "flags": []
+     },
+     "stages": {
+      "bm25": {
+       "rank": 2,
+       "score": 2.4338
+      }
+     }
+    },
+    {
+     "rank": 3,
+     "score": 1.8876,
+     "chunk": {
+      "chunk_id": "ONC-1001/oncology_consult.txt#c3",
+      "doc_id": "ONC-1001/oncology_consult.txt",
+      "patient_id": "ONC-1001",
+      "document_type": "oncology_consultation",
+      "title": "Oncology Consultation Note",
+      "date": "2026-10-05",
+      "section": "ASSESSMENT",
+      "page_start": null,
+      "page_end": null,
+      "chunk_index": 3,
+      "text": "Clinical stage II invasive ductal carcinoma of the left breast, based on the information available at this visit.",
+      "flags": []
+     },
+     "stages": {
+      "bm25": {
+       "rank": 3,
+       "score": 1.8876
+      }
+     }
+    }
+   ],
+   "stage_rankings": {
+    "bm25": [
+     {
+      "chunk_id": "ONC-1001/referral_note.txt#c1",
+      "rank": 1,
+      "score": 2.8031
+     },
+     {
+      "chunk_id": "ONC-1001/medication_list.json#c1",
+      "rank": 2,
+      "score": 2.4338
+     },
+     {
+      "chunk_id": "ONC-1001/oncology_consult.txt#c3",
+      "rank": 3,
+      "score": 1.8876
+     },
+     {
+      "chunk_id": "ONC-1001/oncology_consult.txt#c2",
+      "rank": 4,
+      "score": 1.7339
+     },
+     {
+      "chunk_id": "ONC-1001/referral_note.txt#c0",
+      "rank": 5,
+      "score": 1.6053
+     }
+    ]
+   },
+   "timings_ms": {
+    "bm25_ms": 0.03,
+    "total_ms": 0.03
+   },
+   "warnings": [],
+   "blocked_cross_patient": 0,
+   "embedder": "hashing-384",
+   "reranker": null
+  },
+  "vector": {
+   "patient_id": "ONC-1001",
+   "query": "cancer stage",
+   "strategy": "vector",
+   "top_k": 3,
+   "hits": [
+    {
+     "rank": 1,
+     "score": 0.365,
+     "chunk": {
+      "chunk_id": "ONC-1001/medication_list.json#c1",
+      "doc_id": "ONC-1001/medication_list.json",
+      "patient_id": "ONC-1001",
+      "document_type": "medication_reconciliation",
+      "title": "Medication Reconciliation",
+      "date": "2026-10-06",
+      "section": "CANCER TREATMENT",
+      "page_start": null,
+      "page_end": null,
+      "chunk_index": 1,
+      "text": "Cancer treatment not yet started.",
+      "flags": []
+     },
+     "stages": {
+      "vector": {
+       "rank": 1,
+       "score": 0.365
+      }
+     }
+    },
+    {
+     "rank": 2,
+     "score": 0.227,
+     "chunk": {
+      "chunk_id": "ONC-1001/referral_note.txt#c1",
+      "doc_id": "ONC-1001/referral_note.txt",
+      "patient_id": "ONC-1001",
+      "document_type": "referral_note",
+      "title": "Referral Note",
+      "date": "2026-10-07",
+      "section": "CLINICAL SUMMARY",
+      "page_start": null,
+      "page_end": null,
+      "chunk_index": 1,
+      "text": "The referring clinician lists the diagnosis as breast cancer, stage III.\nThe referral form was filled out before the oncology consultation took place.",
+      "flags": []
+     },
+     "stages": {
+      "vector": {
+       "rank": 2,
+       "score": 0.227
+      }
+     }
+    },
+    {
+     "rank": 3,
+     "score": 0.218,
+     "chunk": {
+      "chunk_id": "ONC-1001/referral_note.txt#c0",
+      "doc_id": "ONC-1001/referral_note.txt",
+      "patient_id": "ONC-1001",
+      "document_type": "referral_note",
+      "title": "Referral Note",
+      "date": "2026-10-07",
+      "section": "REASON FOR REFERRAL",
+      "page_start": null,
+      "page_end": null,
+      "chunk_index": 0,
+      "text": "Second-opinion review of a new breast cancer diagnosis.",
+      "flags": []
+     },
+     "stages": {
+      "vector": {
+       "rank": 3,
+       "score": 0.218
+      }
+     }
+    }
+   ],
+   "stage_rankings": {
+    "vector": [
+     {
+      "chunk_id": "ONC-1001/medication_list.json#c1",
+      "rank": 1,
+      "score": 0.365
+     },
+     {
+      "chunk_id": "ONC-1001/referral_note.txt#c1",
+      "rank": 2,
+      "score": 0.227
+     },
+     {
+      "chunk_id": "ONC-1001/referral_note.txt#c0",
+      "rank": 3,
+      "score": 0.218
+     },
+     {
+      "chunk_id": "ONC-1001/oncology_consult.txt#c2",
+      "rank": 4,
+      "score": 0.2021
+     },
+     {
+      "chunk_id": "ONC-1001/oncology_consult.txt#c3",
+      "rank": 5,
+      "score": 0.1502
+     },
+     {
+      "chunk_id": "ONC-1001/intake_form.json#c0",
+      "rank": 6,
+      "score": 0.0494
+     },
+     {
+      "chunk_id": "ONC-1001/intake_form.json#c1",
+      "rank": 7,
+      "score": 0.0212
+     },
+     {
+      "chunk_id": "ONC-1001/intake_form.json#c2",
+      "rank": 8,
+      "score": 0.0086
+     },
+     {
+      "chunk_id": "ONC-1001/oncology_consult.txt#c4",
+      "rank": 9,
+      "score": 0.0077
+     },
+     {
+      "chunk_id": "ONC-1001/oncology_consult.txt#c1",
+      "rank": 10,
+      "score": 0.0067
+     },
+     {
+      "chunk_id": "ONC-1001/medication_list.json#c2",
+      "rank": 11,
+      "score": 0.0
+     },
+     {
+      "chunk_id": "ONC-1001/pathology_report.pdf#c3",
+      "rank": 12,
+      "score": 0.0
+     },
+     {
+      "chunk_id": "ONC-1001/pathology_report.pdf#c0",
+      "rank": 13,
+      "score": -0.0075
+     },
+     {
+      "chunk_id": "ONC-1001/pathology_report.pdf#c1",
+      "rank": 14,
+      "score": -0.0081
+     },
+     {
+      "chunk_id": "ONC-1001/oncology_consult.txt#c0",
+      "rank": 15,
+      "score": -0.015
+     },
+     {
+      "chunk_id": "ONC-1001/pathology_report.pdf#c5",
+      "rank": 16,
+      "score": -0.018
+     },
+     {
+      "chunk_id": "ONC-1001/pathology_report.pdf#c4",
+      "rank": 17,
+      "score": -0.0183
+     },
+     {
+      "chunk_id": "ONC-1001/medication_list.json#c0",
+      "rank": 18,
+      "score": -0.0247
+     },
+     {
+      "chunk_id": "ONC-1001/pathology_report.pdf#c2",
+      "rank": 19,
+      "score": -0.0503
+     }
+    ]
+   },
+   "timings_ms": {
+    "embed_query_ms": 0.03,
+    "vector_ms": 1.17,
+    "total_ms": 1.2
+   },
+   "warnings": [],
+   "blocked_cross_patient": 0,
+   "embedder": "hashing-384",
+   "reranker": null
+  },
+  "hybrid": {
+   "patient_id": "ONC-1001",
+   "query": "cancer stage",
+   "strategy": "hybrid",
+   "top_k": 3,
+   "hits": [
+    {
+     "rank": 1,
+     "score": 0.032522,
+     "chunk": {
+      "chunk_id": "ONC-1001/medication_list.json#c1",
+      "doc_id": "ONC-1001/medication_list.json",
+      "patient_id": "ONC-1001",
+      "document_type": "medication_reconciliation",
+      "title": "Medication Reconciliation",
+      "date": "2026-10-06",
+      "section": "CANCER TREATMENT",
+      "page_start": null,
+      "page_end": null,
+      "chunk_index": 1,
+      "text": "Cancer treatment not yet started.",
+      "flags": []
+     },
+     "stages": {
+      "bm25": {
+       "rank": 2,
+       "score": 2.4338
+      },
+      "vector": {
+       "rank": 1,
+       "score": 0.365
+      },
+      "rrf": {
+       "rank": 1,
+       "score": 0.032522
+      }
+     }
+    },
+    {
+     "rank": 2,
+     "score": 0.032522,
+     "chunk": {
+      "chunk_id": "ONC-1001/referral_note.txt#c1",
+      "doc_id": "ONC-1001/referral_note.txt",
+      "patient_id": "ONC-1001",
+      "document_type": "referral_note",
+      "title": "Referral Note",
+      "date": "2026-10-07",
+      "section": "CLINICAL SUMMARY",
+      "page_start": null,
+      "page_end": null,
+      "chunk_index": 1,
+      "text": "The referring clinician lists the diagnosis as breast cancer, stage III.\nThe referral form was filled out before the oncology consultation took place.",
+      "flags": []
+     },
+     "stages": {
+      "bm25": {
+       "rank": 1,
+       "score": 2.8031
+      },
+      "vector": {
+       "rank": 2,
+       "score": 0.227
+      },
+      "rrf": {
+       "rank": 2,
+       "score": 0.032522
+      }
+     }
+    },
+    {
+     "rank": 3,
+     "score": 0.031258,
+     "chunk": {
+      "chunk_id": "ONC-1001/oncology_consult.txt#c3",
+      "doc_id": "ONC-1001/oncology_consult.txt",
+      "patient_id": "ONC-1001",
+      "document_type": "oncology_consultation",
+      "title": "Oncology Consultation Note",
+      "date": "2026-10-05",
+      "section": "ASSESSMENT",
+      "page_start": null,
+      "page_end": null,
+      "chunk_index": 3,
+      "text": "Clinical stage II invasive ductal carcinoma of the left breast, based on the information available at this visit.",
+      "flags": []
+     },
+     "stages": {
+      "bm25": {
+       "rank": 3,
+       "score": 1.8876
+      },
+      "vector": {
+       "rank": 5,
+       "score": 0.1502
+      },
+      "rrf": {
+       "rank": 3,
+       "score": 0.031258
+      }
+     }
+    }
+   ],
+   "stage_rankings": {
+    "bm25": [
+     {
+      "chunk_id": "ONC-1001/referral_note.txt#c1",
+      "rank": 1,
+      "score": 2.8031
+     },
+     {
+      "chunk_id": "ONC-1001/medication_list.json#c1",
+      "rank": 2,
+      "score": 2.4338
+     },
+     {
+      "chunk_id": "ONC-1001/oncology_consult.txt#c3",
+      "rank": 3,
+      "score": 1.8876
+     },
+     {
+      "chunk_id": "ONC-1001/oncology_consult.txt#c2",
+      "rank": 4,
+      "score": 1.7339
+     },
+     {
+      "chunk_id": "ONC-1001/referral_note.txt#c0",
+      "rank": 5,
+      "score": 1.6053
+     }
+    ],
+    "vector": [
+     {
+      "chunk_id": "ONC-1001/medication_list.json#c1",
+      "rank": 1,
+      "score": 0.365
+     },
+     {
+      "chunk_id": "ONC-1001/referral_note.txt#c1",
+      "rank": 2,
+      "score": 0.227
+     },
+     {
+      "chunk_id": "ONC-1001/referral_note.txt#c0",
+      "rank": 3,
+      "score": 0.218
+     },
+     {
+      "chunk_id": "ONC-1001/oncology_consult.txt#c2",
+      "rank": 4,
+      "score": 0.2021
+     },
+     {
+      "chunk_id": "ONC-1001/oncology_consult.txt#c3",
+      "rank": 5,
+      "score": 0.1502
+     },
+     {
+      "chunk_id": "ONC-1001/intake_form.json#c0",
+      "rank": 6,
+      "score": 0.0494
+     },
+     {
+      "chunk_id": "ONC-1001/intake_form.json#c1",
+      "rank": 7,
+      "score": 0.0212
+     },
+     {
+      "chunk_id": "ONC-1001/intake_form.json#c2",
+      "rank": 8,
+      "score": 0.0086
+     },
+     {
+      "chunk_id": "ONC-1001/oncology_consult.txt#c4",
+      "rank": 9,
+      "score": 0.0077
+     },
+     {
+      "chunk_id": "ONC-1001/oncology_consult.txt#c1",
+      "rank": 10,
+      "score": 0.0067
+     },
+     {
+      "chunk_id": "ONC-1001/medication_list.json#c2",
+      "rank": 11,
+      "score": 0.0
+     },
+     {
+      "chunk_id": "ONC-1001/pathology_report.pdf#c3",
+      "rank": 12,
+      "score": 0.0
+     },
+     {
+      "chunk_id": "ONC-1001/pathology_report.pdf#c0",
+      "rank": 13,
+      "score": -0.0075
+     },
+     {
+      "chunk_id": "ONC-1001/pathology_report.pdf#c1",
+      "rank": 14,
+      "score": -0.0081
+     },
+     {
+      "chunk_id": "ONC-1001/oncology_consult.txt#c0",
+      "rank": 15,
+      "score": -0.015
+     },
+     {
+      "chunk_id": "ONC-1001/pathology_report.pdf#c5",
+      "rank": 16,
+      "score": -0.018
+     },
+     {
+      "chunk_id": "ONC-1001/pathology_report.pdf#c4",
+      "rank": 17,
+      "score": -0.0183
+     },
+     {
+      "chunk_id": "ONC-1001/medication_list.json#c0",
+      "rank": 18,
+      "score": -0.0247
+     },
+     {
+      "chunk_id": "ONC-1001/pathology_report.pdf#c2",
+      "rank": 19,
+      "score": -0.0503
+     }
+    ],
+    "rrf": [
+     {
+      "chunk_id": "ONC-1001/medication_list.json#c1",
+      "rank": 1,
+      "score": 0.032522
+     },
+     {
+      "chunk_id": "ONC-1001/referral_note.txt#c1",
+      "rank": 2,
+      "score": 0.032522
+     },
+     {
+      "chunk_id": "ONC-1001/oncology_consult.txt#c3",
+      "rank": 3,
+      "score": 0.031258
+     },
+     {
+      "chunk_id": "ONC-1001/referral_note.txt#c0",
+      "rank": 4,
+      "score": 0.031258
+     },
+     {
+      "chunk_id": "ONC-1001/oncology_consult.txt#c2",
+      "rank": 5,
+      "score": 0.03125
+     },
+     {
+      "chunk_id": "ONC-1001/intake_form.json#c0",
+      "rank": 6,
+      "score": 0.015152
+     },
+     {
+      "chunk_id": "ONC-1001/intake_form.json#c1",
+      "rank": 7,
+      "score": 0.014925
+     },
+     {
+      "chunk_id": "ONC-1001/intake_form.json#c2",
+      "rank": 8,
+      "score": 0.014706
+     },
+     {
+      "chunk_id": "ONC-1001/oncology_consult.txt#c4",
+      "rank": 9,
+      "score": 0.014493
+     },
+     {
+      "chunk_id": "ONC-1001/oncology_consult.txt#c1",
+      "rank": 10,
+      "score": 0.014286
+     },
+     {
+      "chunk_id": "ONC-1001/medication_list.json#c2",
+      "rank": 11,
+      "score": 0.014085
+     },
+     {
+      "chunk_id": "ONC-1001/pathology_report.pdf#c3",
+      "rank": 12,
+      "score": 0.013889
+     },
+     {
+      "chunk_id": "ONC-1001/pathology_report.pdf#c0",
+      "rank": 13,
+      "score": 0.013699
+     },
+     {
+      "chunk_id": "ONC-1001/pathology_report.pdf#c1",
+      "rank": 14,
+      "score": 0.013514
+     },
+     {
+      "chunk_id": "ONC-1001/oncology_consult.txt#c0",
+      "rank": 15,
+      "score": 0.013333
+     },
+     {
+      "chunk_id": "ONC-1001/pathology_report.pdf#c5",
+      "rank": 16,
+      "score": 0.013158
+     },
+     {
+      "chunk_id": "ONC-1001/pathology_report.pdf#c4",
+      "rank": 17,
+      "score": 0.012987
+     },
+     {
+      "chunk_id": "ONC-1001/medication_list.json#c0",
+      "rank": 18,
+      "score": 0.012821
+     },
+     {
+      "chunk_id": "ONC-1001/pathology_report.pdf#c2",
+      "rank": 19,
+      "score": 0.012658
+     }
+    ]
+   },
+   "timings_ms": {
+    "bm25_ms": 0.03,
+    "embed_query_ms": 0.02,
+    "vector_ms": 0.81,
+    "fusion_ms": 0.15,
+    "total_ms": 1.01
+   },
+   "warnings": [],
+   "blocked_cross_patient": 0,
+   "embedder": "hashing-384",
+   "reranker": null
+  },
+  "hybrid_rerank": {
+   "patient_id": "ONC-1001",
+   "query": "cancer stage",
+   "strategy": "hybrid_rerank",
+   "top_k": 3,
+   "hits": [
+    {
+     "rank": 1,
+     "score": 0.032522,
+     "chunk": {
+      "chunk_id": "ONC-1001/medication_list.json#c1",
+      "doc_id": "ONC-1001/medication_list.json",
+      "patient_id": "ONC-1001",
+      "document_type": "medication_reconciliation",
+      "title": "Medication Reconciliation",
+      "date": "2026-10-06",
+      "section": "CANCER TREATMENT",
+      "page_start": null,
+      "page_end": null,
+      "chunk_index": 1,
+      "text": "Cancer treatment not yet started.",
+      "flags": []
+     },
+     "stages": {
+      "bm25": {
+       "rank": 2,
+       "score": 2.4338
+      },
+      "vector": {
+       "rank": 1,
+       "score": 0.365
+      },
+      "rrf": {
+       "rank": 1,
+       "score": 0.032522
+      }
+     }
+    },
+    {
+     "rank": 2,
+     "score": 0.032522,
+     "chunk": {
+      "chunk_id": "ONC-1001/referral_note.txt#c1",
+      "doc_id": "ONC-1001/referral_note.txt",
+      "patient_id": "ONC-1001",
+      "document_type": "referral_note",
+      "title": "Referral Note",
+      "date": "2026-10-07",
+      "section": "CLINICAL SUMMARY",
+      "page_start": null,
+      "page_end": null,
+      "chunk_index": 1,
+      "text": "The referring clinician lists the diagnosis as breast cancer, stage III.\nThe referral form was filled out before the oncology consultation took place.",
+      "flags": []
+     },
+     "stages": {
+      "bm25": {
+       "rank": 1,
+       "score": 2.8031
+      },
+      "vector": {
+       "rank": 2,
+       "score": 0.227
+      },
+      "rrf": {
+       "rank": 2,
+       "score": 0.032522
+      }
+     }
+    },
+    {
+     "rank": 3,
+     "score": 0.031258,
+     "chunk": {
+      "chunk_id": "ONC-1001/oncology_consult.txt#c3",
+      "doc_id": "ONC-1001/oncology_consult.txt",
+      "patient_id": "ONC-1001",
+      "document_type": "oncology_consultation",
+      "title": "Oncology Consultation Note",
+      "date": "2026-10-05",
+      "section": "ASSESSMENT",
+      "page_start": null,
+      "page_end": null,
+      "chunk_index": 3,
+      "text": "Clinical stage II invasive ductal carcinoma of the left breast, based on the information available at this visit.",
+      "flags": []
+     },
+     "stages": {
+      "bm25": {
+       "rank": 3,
+       "score": 1.8876
+      },
+      "vector": {
+       "rank": 5,
+       "score": 0.1502
+      },
+      "rrf": {
+       "rank": 3,
+       "score": 0.031258
+      }
+     }
+    }
+   ],
+   "stage_rankings": {
+    "bm25": [
+     {
+      "chunk_id": "ONC-1001/referral_note.txt#c1",
+      "rank": 1,
+      "score": 2.8031
+     },
+     {
+      "chunk_id": "ONC-1001/medication_list.json#c1",
+      "rank": 2,
+      "score": 2.4338
+     },
+     {
+      "chunk_id": "ONC-1001/oncology_consult.txt#c3",
+      "rank": 3,
+      "score": 1.8876
+     },
+     {
+      "chunk_id": "ONC-1001/oncology_consult.txt#c2",
+      "rank": 4,
+      "score": 1.7339
+     },
+     {
+      "chunk_id": "ONC-1001/referral_note.txt#c0",
+      "rank": 5,
+      "score": 1.6053
+     }
+    ],
+    "vector": [
+     {
+      "chunk_id": "ONC-1001/medication_list.json#c1",
+      "rank": 1,
+      "score": 0.365
+     },
+     {
+      "chunk_id": "ONC-1001/referral_note.txt#c1",
+      "rank": 2,
+      "score": 0.227
+     },
+     {
+      "chunk_id": "ONC-1001/referral_note.txt#c0",
+      "rank": 3,
+      "score": 0.218
+     },
+     {
+      "chunk_id": "ONC-1001/oncology_consult.txt#c2",
+      "rank": 4,
+      "score": 0.2021
+     },
+     {
+      "chunk_id": "ONC-1001/oncology_consult.txt#c3",
+      "rank": 5,
+      "score": 0.1502
+     },
+     {
+      "chunk_id": "ONC-1001/intake_form.json#c0",
+      "rank": 6,
+      "score": 0.0494
+     },
+     {
+      "chunk_id": "ONC-1001/intake_form.json#c1",
+      "rank": 7,
+      "score": 0.0212
+     },
+     {
+      "chunk_id": "ONC-1001/intake_form.json#c2",
+      "rank": 8,
+      "score": 0.0086
+     },
+     {
+      "chunk_id": "ONC-1001/oncology_consult.txt#c4",
+      "rank": 9,
+      "score": 0.0077
+     },
+     {
+      "chunk_id": "ONC-1001/oncology_consult.txt#c1",
+      "rank": 10,
+      "score": 0.0067
+     },
+     {
+      "chunk_id": "ONC-1001/medication_list.json#c2",
+      "rank": 11,
+      "score": 0.0
+     },
+     {
+      "chunk_id": "ONC-1001/pathology_report.pdf#c3",
+      "rank": 12,
+      "score": 0.0
+     },
+     {
+      "chunk_id": "ONC-1001/pathology_report.pdf#c0",
+      "rank": 13,
+      "score": -0.0075
+     },
+     {
+      "chunk_id": "ONC-1001/pathology_report.pdf#c1",
+      "rank": 14,
+      "score": -0.0081
+     },
+     {
+      "chunk_id": "ONC-1001/oncology_consult.txt#c0",
+      "rank": 15,
+      "score": -0.015
+     },
+     {
+      "chunk_id": "ONC-1001/pathology_report.pdf#c5",
+      "rank": 16,
+      "score": -0.018
+     },
+     {
+      "chunk_id": "ONC-1001/pathology_report.pdf#c4",
+      "rank": 17,
+      "score": -0.0183
+     },
+     {
+      "chunk_id": "ONC-1001/medication_list.json#c0",
+      "rank": 18,
+      "score": -0.0247
+     },
+     {
+      "chunk_id": "ONC-1001/pathology_report.pdf#c2",
+      "rank": 19,
+      "score": -0.0503
+     }
+    ],
+    "rrf": [
+     {
+      "chunk_id": "ONC-1001/medication_list.json#c1",
+      "rank": 1,
+      "score": 0.032522
+     },
+     {
+      "chunk_id": "ONC-1001/referral_note.txt#c1",
+      "rank": 2,
+      "score": 0.032522
+     },
+     {
+      "chunk_id": "ONC-1001/oncology_consult.txt#c3",
+      "rank": 3,
+      "score": 0.031258
+     },
+     {
+      "chunk_id": "ONC-1001/referral_note.txt#c0",
+      "rank": 4,
+      "score": 0.031258
+     },
+     {
+      "chunk_id": "ONC-1001/oncology_consult.txt#c2",
+      "rank": 5,
+      "score": 0.03125
+     },
+     {
+      "chunk_id": "ONC-1001/intake_form.json#c0",
+      "rank": 6,
+      "score": 0.015152
+     },
+     {
+      "chunk_id": "ONC-1001/intake_form.json#c1",
+      "rank": 7,
+      "score": 0.014925
+     },
+     {
+      "chunk_id": "ONC-1001/intake_form.json#c2",
+      "rank": 8,
+      "score": 0.014706
+     },
+     {
+      "chunk_id": "ONC-1001/oncology_consult.txt#c4",
+      "rank": 9,
+      "score": 0.014493
+     },
+     {
+      "chunk_id": "ONC-1001/oncology_consult.txt#c1",
+      "rank": 10,
+      "score": 0.014286
+     },
+     {
+      "chunk_id": "ONC-1001/medication_list.json#c2",
+      "rank": 11,
+      "score": 0.014085
+     },
+     {
+      "chunk_id": "ONC-1001/pathology_report.pdf#c3",
+      "rank": 12,
+      "score": 0.013889
+     },
+     {
+      "chunk_id": "ONC-1001/pathology_report.pdf#c0",
+      "rank": 13,
+      "score": 0.013699
+     },
+     {
+      "chunk_id": "ONC-1001/pathology_report.pdf#c1",
+      "rank": 14,
+      "score": 0.013514
+     },
+     {
+      "chunk_id": "ONC-1001/oncology_consult.txt#c0",
+      "rank": 15,
+      "score": 0.013333
+     },
+     {
+      "chunk_id": "ONC-1001/pathology_report.pdf#c5",
+      "rank": 16,
+      "score": 0.013158
+     },
+     {
+      "chunk_id": "ONC-1001/pathology_report.pdf#c4",
+      "rank": 17,
+      "score": 0.012987
+     },
+     {
+      "chunk_id": "ONC-1001/medication_list.json#c0",
+      "rank": 18,
+      "score": 0.012821
+     },
+     {
+      "chunk_id": "ONC-1001/pathology_report.pdf#c2",
+      "rank": 19,
+      "score": 0.012658
+     }
+    ]
+   },
+   "timings_ms": {
+    "bm25_ms": 0.02,
+    "embed_query_ms": 0.02,
+    "vector_ms": 0.74,
+    "fusion_ms": 0.03,
+    "total_ms": 0.81
+   },
+   "warnings": [
+    "Reranker unavailable: results use RRF order."
+   ],
+   "blocked_cross_patient": 0,
+   "embedder": "hashing-384",
+   "reranker": "none"
+  }
+ }
+}

@@ -1,0 +1,347 @@
+{
+ "patient_id": "ONC-1001",
+ "strategy": "hybrid",
+ "fields": [
+  {
+   "field": "diagnosis",
+   "label": "Diagnosis (as documented)",
+   "status": "documented",
+   "record_status": "documented",
+   "summary": "Invasive ductal carcinoma of the left breast. (+2 more consistent records)",
+   "values": [
+    {
+     "value": "Invasive ductal carcinoma of the left breast.",
+     "normalized": "invasive ductal carcinoma of the left breast",
+     "citations": [
+      {
+       "chunk_id": "ONC-1001/pathology_report.pdf#c4",
+       "doc_id": "ONC-1001/pathology_report.pdf",
+       "document_type": "pathology_report",
+       "title": "Surgical Pathology Report",
+       "date": "2026-10-02",
+       "section": "FINAL DIAGNOSIS",
+       "page_start": 2,
+       "page_end": 2,
+       "quote": "Invasive ductal carcinoma of the left breast."
+      }
+     ]
+    },
+    {
+     "value": "Second-opinion review of a new breast cancer diagnosis.",
+     "normalized": "second opinion review of a new breast cancer diagnosis",
+     "citations": [
+      {
+       "chunk_id": "ONC-1001/referral_note.txt#c0",
+       "doc_id": "ONC-1001/referral_note.txt",
+       "document_type": "referral_note",
+       "title": "Referral Note",
+       "date": "2026-10-07",
+       "section": "REASON FOR REFERRAL",
+       "page_start": null,
+       "page_end": null,
+       "quote": "Second-opinion review of a new breast cancer diagnosis."
+      }
+     ]
+    },
+    {
+     "value": "The referring clinician lists the diagnosis as breast cancer, stage III.",
+     "normalized": "the referring clinician lists the diagnosis as breast cancer stage iii",
+     "citations": [
+      {
+       "chunk_id": "ONC-1001/referral_note.txt#c1",
+       "doc_id": "ONC-1001/referral_note.txt",
+       "document_type": "referral_note",
+       "title": "Referral Note",
+       "date": "2026-10-07",
+       "section": "CLINICAL SUMMARY",
+       "page_start": null,
+       "page_end": null,
+       "quote": "The referring clinician lists the diagnosis as breast cancer, stage III."
+      }
+     ]
+    }
+   ],
+   "pending_items": [],
+   "correction": null,
+   "retrieved_chunk_ids": [
+    "ONC-1001/pathology_report.pdf#c4",
+    "ONC-1001/pathology_report.pdf#c5",
+    "ONC-1001/pathology_report.pdf#c1",
+    "ONC-1001/intake_form.json#c2",
+    "ONC-1001/referral_note.txt#c0",
+    "ONC-1001/medication_list.json#c1",
+    "ONC-1001/referral_note.txt#c1",
+    "ONC-1001/oncology_consult.txt#c2"
+   ]
+  },
+  {
+   "field": "stage",
+   "label": "Documented stage",
+   "status": "conflict",
+   "record_status": "conflict",
+   "summary": "Conflicting records: Stage II (Oncology Consultation Note, 2026-10-05) vs Stage III (Referral Note, 2026-10-07)",
+   "values": [
+    {
+     "value": "Stage II",
+     "normalized": "II",
+     "citations": [
+      {
+       "chunk_id": "ONC-1001/oncology_consult.txt#c3",
+       "doc_id": "ONC-1001/oncology_consult.txt",
+       "document_type": "oncology_consultation",
+       "title": "Oncology Consultation Note",
+       "date": "2026-10-05",
+       "section": "ASSESSMENT",
+       "page_start": null,
+       "page_end": null,
+       "quote": "Clinical stage II invasive ductal carcinoma of the left breast, based on the information available at this visit."
+      }
+     ]
+    },
+    {
+     "value": "Stage III",
+     "normalized": "III",
+     "citations": [
+      {
+       "chunk_id": "ONC-1001/referral_note.txt#c1",
+       "doc_id": "ONC-1001/referral_note.txt",
+       "document_type": "referral_note",
+       "title": "Referral Note",
+       "date": "2026-10-07",
+       "section": "CLINICAL SUMMARY",
+       "page_start": null,
+       "page_end": null,
+       "quote": "The referring clinician lists the diagnosis as breast cancer, stage III."
+      }
+     ]
+    }
+   ],
+   "pending_items": [],
+   "correction": null,
+   "retrieved_chunk_ids": [
+    "ONC-1001/medication_list.json#c1",
+    "ONC-1001/referral_note.txt#c1",
+    "ONC-1001/oncology_consult.txt#c3",
+    "ONC-1001/referral_note.txt#c0",
+    "ONC-1001/oncology_consult.txt#c4",
+    "ONC-1001/intake_form.json#c0",
+    "ONC-1001/pathology_report.pdf#c1"
+   ]
+  },
+  {
+   "field": "treatment_history",
+   "label": "Treatment history",
+   "status": "documented",
+   "record_status": "documented",
+   "summary": "No cancer-directed treatment has been started. (+1 more consistent record)",
+   "values": [
+    {
+     "value": "No cancer-directed treatment has been started.",
+     "normalized": "no cancer directed treatment has been started",
+     "citations": [
+      {
+       "chunk_id": "ONC-1001/oncology_consult.txt#c2",
+       "doc_id": "ONC-1001/oncology_consult.txt",
+       "document_type": "oncology_consultation",
+       "title": "Oncology Consultation Note",
+       "date": "2026-10-05",
+       "section": "TREATMENT HISTORY",
+       "page_start": null,
+       "page_end": null,
+       "quote": "No cancer-directed treatment has been started."
+      }
+     ]
+    },
+    {
+     "value": "Cancer treatment not yet started.",
+     "normalized": "cancer treatment not yet started",
+     "citations": [
+      {
+       "chunk_id": "ONC-1001/medication_list.json#c1",
+       "doc_id": "ONC-1001/medication_list.json",
+       "document_type": "medication_reconciliation",
+       "title": "Medication Reconciliation",
+       "date": "2026-10-06",
+       "section": "CANCER TREATMENT",
+       "page_start": null,
+       "page_end": null,
+       "quote": "Cancer treatment not yet started."
+      }
+     ]
+    }
+   ],
+   "pending_items": [],
+   "correction": null,
+   "retrieved_chunk_ids": [
+    "ONC-1001/oncology_consult.txt#c2",
+    "ONC-1001/medication_list.json#c1",
+    "ONC-1001/intake_form.json#c0",
+    "ONC-1001/pathology_report.pdf#c1",
+    "ONC-1001/referral_note.txt#c1",
+    "ONC-1001/referral_note.txt#c0"
+   ]
+  },
+  {
+   "field": "biomarkers",
+   "label": "Biomarker report",
+   "status": "missing",
+   "record_status": "missing",
+   "summary": "No supporting record found in the retrieved evidence.",
+   "values": [],
+   "pending_items": [],
+   "correction": null,
+   "retrieved_chunk_ids": [
+    "ONC-1001/pathology_report.pdf#c5",
+    "ONC-1001/oncology_consult.txt#c4",
+    "ONC-1001/oncology_consult.txt#c0",
+    "ONC-1001/intake_form.json#c2",
+    "ONC-1001/pathology_report.pdf#c4",
+    "ONC-1001/pathology_report.pdf#c0",
+    "ONC-1001/pathology_report.pdf#c1",
+    "ONC-1001/oncology_consult.txt#c1",
+    "ONC-1001/referral_note.txt#c1"
+   ]
+  },
+  {
+   "field": "patient_goals",
+   "label": "Patient goals",
+   "status": "documented",
+   "record_status": "documented",
+   "summary": "I want to understand the treatment options before my next appointment.",
+   "values": [
+    {
+     "value": "I want to understand the treatment options before my next appointment.",
+     "normalized": "i want to understand the treatment options before my next appointment",
+     "citations": [
+      {
+       "chunk_id": "ONC-1001/intake_form.json#c0",
+       "doc_id": "ONC-1001/intake_form.json",
+       "document_type": "intake_form",
+       "title": "Patient Intake Questionnaire",
+       "date": "2026-10-08",
+       "section": "PATIENT GOALS",
+       "page_start": null,
+       "page_end": null,
+       "quote": "I want to understand the treatment options before my next appointment."
+      }
+     ]
+    }
+   ],
+   "pending_items": [],
+   "correction": null,
+   "retrieved_chunk_ids": [
+    "ONC-1001/intake_form.json#c0",
+    "ONC-1001/intake_form.json#c1",
+    "ONC-1001/intake_form.json#c2",
+    "ONC-1001/oncology_consult.txt#c0",
+    "ONC-1001/oncology_consult.txt#c4"
+   ]
+  },
+  {
+   "field": "pending_documentation",
+   "label": "Pending documentation",
+   "status": "none_identified",
+   "record_status": "none_identified",
+   "summary": "No pending items identified in the retrieved records.",
+   "values": [],
+   "pending_items": [],
+   "correction": null,
+   "retrieved_chunk_ids": [
+    "ONC-1001/pathology_report.pdf#c4",
+    "ONC-1001/pathology_report.pdf#c5",
+    "ONC-1001/pathology_report.pdf#c1",
+    "ONC-1001/intake_form.json#c2",
+    "ONC-1001/referral_note.txt#c0",
+    "ONC-1001/medication_list.json#c1",
+    "ONC-1001/referral_note.txt#c1",
+    "ONC-1001/oncology_consult.txt#c2",
+    "ONC-1001/oncology_consult.txt#c3",
+    "ONC-1001/oncology_consult.txt#c4",
+    "ONC-1001/intake_form.json#c0",
+    "ONC-1001/oncology_consult.txt#c0",
+    "ONC-1001/pathology_report.pdf#c0",
+    "ONC-1001/oncology_consult.txt#c1",
+    "ONC-1001/intake_form.json#c1",
+    "ONC-1001/pathology_report.pdf#c2"
+   ]
+  }
+ ],
+ "follow_up_questions": [
+  {
+   "field": "stage",
+   "reason": "conflict",
+   "question": "Your records list different documented stage information: Stage II (Oncology Consultation Note, 2026-10-05) vs Stage III (Referral Note, 2026-10-07). Could your care team confirm which is current?",
+   "citations": [
+    "ONC-1001/oncology_consult.txt#c3",
+    "ONC-1001/referral_note.txt#c1"
+   ],
+   "origin": "deterministic"
+  },
+  {
+   "field": "biomarkers",
+   "reason": "missing",
+   "question": "We could not find a biomarker or molecular testing report. Do you have one, or do you know whether testing was ordered?",
+   "citations": [],
+   "origin": "deterministic"
+  }
+ ],
+ "conflicts": [
+  {
+   "field": "stage",
+   "label": "Documented stage",
+   "message": "Records disagree on documented stage. The care team should confirm which is current; this system does not choose.",
+   "values": [
+    {
+     "value": "Stage II",
+     "normalized": "II",
+     "citations": [
+      {
+       "chunk_id": "ONC-1001/oncology_consult.txt#c3",
+       "doc_id": "ONC-1001/oncology_consult.txt",
+       "document_type": "oncology_consultation",
+       "title": "Oncology Consultation Note",
+       "date": "2026-10-05",
+       "section": "ASSESSMENT",
+       "page_start": null,
+       "page_end": null,
+       "quote": "Clinical stage II invasive ductal carcinoma of the left breast, based on the information available at this visit."
+      }
+     ]
+    },
+    {
+     "value": "Stage III",
+     "normalized": "III",
+     "citations": [
+      {
+       "chunk_id": "ONC-1001/referral_note.txt#c1",
+       "doc_id": "ONC-1001/referral_note.txt",
+       "document_type": "referral_note",
+       "title": "Referral Note",
+       "date": "2026-10-07",
+       "section": "CLINICAL SUMMARY",
+       "page_start": null,
+       "page_end": null,
+       "quote": "The referring clinician lists the diagnosis as breast cancer, stage III."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "quarantined": [],
+ "completeness": {
+  "resolved": 4,
+  "total": 6
+ },
+ "knowledge_version": 24,
+ "timings_ms": {
+  "retrieve_diagnosis_ms": 4.61,
+  "retrieve_stage_ms": 3.11,
+  "retrieve_treatment_history_ms": 2.97,
+  "retrieve_biomarkers_ms": 2.85,
+  "retrieve_patient_goals_ms": 2.78,
+  "retrieve_pending_documentation_ms": 2.75,
+  "total_ms": 20.55
+ },
+ "disclaimer": "Synthetic records only. Intake-support prototype, not medical advice, diagnosis, or a clinical decision system. Conflicts must be resolved by the patient's care team."
+}
