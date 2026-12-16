@@ -1,0 +1,14 @@
+PATIENT ID: ONC-1004
+DOCUMENT TYPE: pathology_report
+DATE: 2026-08-14
+TITLE: Surgical Pathology Report
+FACILITY: Northlake Pathology Associates (fictional)
+---
+SPECIMEN:
+Right ovary and fallopian tube, excision.
+
+FINAL DIAGNOSIS:
+High-grade serous carcinoma of the right ovary.
+
+COMMENT:
+BRCA1 and BRCA2 testing has been ordered; results are pending.

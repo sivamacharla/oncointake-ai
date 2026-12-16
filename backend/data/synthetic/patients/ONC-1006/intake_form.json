@@ -1,0 +1,11 @@
+{
+  "patient_id": "ONC-1006",
+  "document_type": "intake_form",
+  "date": "2026-11-02",
+  "title": "Patient Intake Questionnaire",
+  "facility": "Riverbend Cancer Center (fictional)",
+  "sections": {
+    "Patient Goals": "I want to understand the schedule for follow-up imaging.",
+    "Treatment Status": "Patient reports no prior cancer treatment."
+  }
+}

@@ -1,0 +1,13 @@
+PATIENT ID: ONC-1001
+DOCUMENT TYPE: biomarker_report
+DATE: 2026-10-12
+TITLE: Breast Biomarker Report
+FACILITY: Northlake Pathology Associates (fictional)
+---
+BIOMARKER RESULTS:
+ER: Positive (90 percent of tumor cells)
+PR: Positive (60 percent of tumor cells)
+HER2: Negative (IHC 1+)
+
+METHOD:
+Immunohistochemistry performed on the left breast core biopsy (fictional).

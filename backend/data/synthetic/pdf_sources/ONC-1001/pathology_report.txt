@@ -1,0 +1,23 @@
+PATIENT ID: ONC-1001
+DOCUMENT TYPE: pathology_report
+DATE: 2026-10-02
+TITLE: Surgical Pathology Report
+FACILITY: Northlake Pathology Associates (fictional)
+---
+SPECIMEN:
+Left breast, ultrasound-guided core needle biopsy, three tissue cores.
+
+CLINICAL HISTORY:
+Palpable left breast mass identified on screening imaging.
+
+GROSS DESCRIPTION:
+Received in formalin are three tan-white cores of tissue measuring 1.2 to 1.6 cm in length. Entirely submitted in one cassette.
+<<PAGE BREAK>>
+MICROSCOPIC DESCRIPTION:
+Sections show infiltrating nests and cords of malignant epithelial cells forming occasional ducts within a desmoplastic stroma.
+
+FINAL DIAGNOSIS:
+Invasive ductal carcinoma of the left breast.
+
+COMMENT:
+Biomarker studies are not included in this report.

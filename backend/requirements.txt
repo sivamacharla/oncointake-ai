@@ -1,0 +1,10 @@
+# Core runtime: API, ingestion, BM25, Qdrant, LLM client. No ML models needed.
+fastapi>=0.115,<1
+uvicorn[standard]>=0.30
+pydantic>=2.8,<3
+pydantic-settings>=2.4,<3
+qdrant-client>=1.12,<2
+pypdf>=5.0
+httpx>=0.27,<1
+numpy>=1.26
+python-multipart>=0.0.9

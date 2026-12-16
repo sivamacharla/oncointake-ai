@@ -1,0 +1,16 @@
+{
+  "patient_id": "ONC-1003",
+  "document_type": "biomarker_report",
+  "date": "2026-09-18",
+  "title": "Molecular Pathology Report",
+  "facility": "Northlake Molecular Laboratory (fictional)",
+  "sections": {
+    "Biomarker Results": {
+      "MSI": "Microsatellite stable (MSS)",
+      "KRAS": "Mutation detected (fictional variant G12X)",
+      "NRAS": "No mutation detected",
+      "BRAF": "No mutation detected"
+    },
+    "Method": "Next-generation sequencing panel performed on the resection specimen (fictional)."
+  }
+}

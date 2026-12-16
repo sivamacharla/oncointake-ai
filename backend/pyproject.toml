@@ -1,0 +1,25 @@
+[project]
+name = "oncointake-ai-backend"
+version = "1.0.0"
+description = "Evidence-grounded oncology intake over synthetic records (independent portfolio demo)"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = [
+    "models: loads the real sentence-transformers and cross-encoder models (set ONCO_RUN_MODEL_TESTS=1)",
+    "live_llm: calls a real OpenAI-compatible endpoint (set ONCO_RUN_LIVE_LLM=1 plus ONCO_LLM_* settings)",
+]
+filterwarnings = [
+    "ignore::DeprecationWarning",
+    "ignore:.*Payload indexes have no effect.*:UserWarning",
+]
+
+[tool.ruff]
+line-length = 140
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["B008", "B905", "E501", "UP007"]

@@ -1,0 +1,17 @@
+PATIENT ID: ONC-1002
+DOCUMENT TYPE: pathology_report
+DATE: 2026-11-01
+TITLE: Surgical Pathology Report
+FACILITY: Northlake Pathology Associates (fictional)
+---
+SPECIMEN:
+Right lung, CT-guided needle biopsy.
+
+MICROSCOPIC DESCRIPTION:
+Sections show glandular structures lined by atypical cells infiltrating the lung parenchyma.
+
+FINAL DIAGNOSIS:
+Adenocarcinoma of the right lung, non-small cell type.
+
+COMMENT:
+Tissue was sent for biomarker testing; results will be reported separately.

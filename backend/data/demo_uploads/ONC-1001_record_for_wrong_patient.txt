@@ -1,0 +1,8 @@
+PATIENT ID: ONC-1001
+DOCUMENT TYPE: referral_note
+DATE: 2026-10-20
+TITLE: Referral Note Addendum
+FACILITY: Lakeside Family Medicine (fictional)
+---
+NOTE:
+This addendum belongs to ONC-1001. Upload it to ONC-1002 to see the patient-mismatch check reject it.

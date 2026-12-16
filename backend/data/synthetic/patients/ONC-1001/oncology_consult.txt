@@ -1,0 +1,20 @@
+PATIENT ID: ONC-1001
+DOCUMENT TYPE: oncology_consultation
+DATE: 2026-10-05
+TITLE: Oncology Consultation Note
+FACILITY: Riverbend Cancer Center (fictional)
+---
+REASON FOR VISIT:
+New patient consultation to review a recent breast biopsy.
+
+HISTORY OF PRESENT ILLNESS:
+The patient noticed a left breast lump and had imaging and a core needle biopsy at an outside facility.
+
+TREATMENT HISTORY:
+No cancer-directed treatment has been started.
+
+ASSESSMENT:
+Clinical stage II invasive ductal carcinoma of the left breast, based on the information available at this visit.
+
+PLAN:
+Follow-up visit scheduled to review the complete records with the patient.

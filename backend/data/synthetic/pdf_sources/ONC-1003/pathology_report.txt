@@ -1,0 +1,15 @@
+PATIENT ID: ONC-1003
+DOCUMENT TYPE: pathology_report
+DATE: 2026-09-02
+TITLE: Surgical Pathology Report
+FACILITY: Northlake Pathology Associates (fictional)
+---
+SPECIMEN:
+Sigmoid colon, segmental resection.
+
+GROSS DESCRIPTION:
+Segment of colon measuring 22 cm with an ulcerated mass 3.5 cm in greatest dimension.
+
+FINAL DIAGNOSIS:
+Adenocarcinoma of the sigmoid colon, moderately differentiated.
+Metastatic carcinoma in 2 of 18 regional lymph nodes.

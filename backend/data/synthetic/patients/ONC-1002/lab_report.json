@@ -1,0 +1,18 @@
+{
+  "patient_id": "ONC-1002",
+  "document_type": "laboratory_report",
+  "date": "2026-11-04",
+  "title": "Laboratory Report",
+  "facility": "Riverbend Cancer Center Laboratory (fictional)",
+  "sections": {
+    "Biomarker Testing": {
+      "Panel": "EGFR, ALK, ROS1, PD-L1",
+      "Status": "Pending - specimen sent out; results not yet available"
+    },
+    "Complete Blood Count": {
+      "White blood cells": "6.1 x10^3/uL",
+      "Hemoglobin": "12.9 g/dL",
+      "Platelets": "245 x10^3/uL"
+    }
+  }
+}

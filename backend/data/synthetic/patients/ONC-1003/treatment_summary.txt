@@ -1,0 +1,12 @@
+PATIENT ID: ONC-1003
+DOCUMENT TYPE: treatment_history
+DATE: 2026-11-15
+TITLE: Treatment Summary
+FACILITY: Riverbend Cancer Center (fictional)
+---
+TREATMENT HISTORY:
+Sigmoid colectomy completed on 2026-08-28.
+Adjuvant chemotherapy cycles 1 through 4 completed between 2026-10-01 and 2026-11-12.
+
+CURRENT STATUS:
+Next treatment visit is scheduled.

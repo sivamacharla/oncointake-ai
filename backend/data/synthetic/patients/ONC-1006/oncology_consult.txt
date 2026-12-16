@@ -1,0 +1,14 @@
+PATIENT ID: ONC-1006
+DOCUMENT TYPE: oncology_consultation
+DATE: 2026-06-01
+TITLE: Oncology Consultation Note
+FACILITY: Riverbend Cancer Center (fictional)
+---
+REASON FOR VISIT:
+New patient consultation after a lymph node biopsy.
+
+ASSESSMENT:
+Stage IIIA diffuse large B-cell lymphoma.
+
+PLAN:
+Follow-up visit scheduled.

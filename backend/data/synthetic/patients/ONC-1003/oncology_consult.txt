@@ -1,0 +1,17 @@
+PATIENT ID: ONC-1003
+DOCUMENT TYPE: oncology_consultation
+DATE: 2026-09-20
+TITLE: Oncology Consultation Note
+FACILITY: Riverbend Cancer Center (fictional)
+---
+REASON FOR VISIT:
+Postoperative oncology consultation after colon surgery.
+
+TREATMENT HISTORY:
+Sigmoid colectomy completed on 2026-08-28.
+
+ASSESSMENT:
+Stage III adenocarcinoma of the sigmoid colon.
+
+PLAN:
+Follow-up visit scheduled.

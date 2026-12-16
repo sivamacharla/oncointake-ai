@@ -1,0 +1,4 @@
+# Real embedding + cross-encoder models. Install torch first for a CPU-only build:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+-r requirements.txt
+sentence-transformers>=3.0

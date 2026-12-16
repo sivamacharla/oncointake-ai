@@ -1,0 +1,14 @@
+PATIENT ID: ONC-1004
+DOCUMENT TYPE: outside_records_summary
+DATE: 2026-08-30
+TITLE: Outside Records Summary
+FACILITY: Transcribed from an outside clinic (fictional)
+---
+SOURCE:
+Summary transcribed from records provided by an outside clinic.
+
+DIAGNOSIS:
+Endometrioid carcinoma of the ovary.
+
+NOTES:
+The outside clinic summary does not include staging information.

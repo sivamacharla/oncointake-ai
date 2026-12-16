@@ -1,0 +1,11 @@
+PATIENT ID: ONC-1006
+DOCUMENT TYPE: treatment_history
+DATE: 2026-10-30
+TITLE: Treatment Summary
+FACILITY: Riverbend Cancer Center (fictional)
+---
+TREATMENT HISTORY:
+Completed six cycles of chemoimmunotherapy between 2026-06-15 and 2026-10-10.
+
+CURRENT STATUS:
+Post-treatment follow-up visit is scheduled.

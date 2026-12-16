@@ -1,0 +1,11 @@
+{
+  "patient_id": "ONC-1004",
+  "document_type": "intake_form",
+  "date": "2026-09-03",
+  "title": "Patient Intake Questionnaire",
+  "facility": "Riverbend Cancer Center (fictional)",
+  "sections": {
+    "Patient Goals": "I would like to learn which records are still needed before my next visit.",
+    "Treatment Status": "Patient reports that no cancer treatment has been started."
+  }
+}

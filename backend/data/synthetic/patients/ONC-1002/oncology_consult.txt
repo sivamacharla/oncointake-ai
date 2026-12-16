@@ -1,0 +1,17 @@
+PATIENT ID: ONC-1002
+DOCUMENT TYPE: oncology_consultation
+DATE: 2026-11-03
+TITLE: Oncology Consultation Note
+FACILITY: Riverbend Cancer Center (fictional)
+---
+REASON FOR VISIT:
+Establishing care after an initial evaluation at an outside facility.
+
+TREATMENT HISTORY:
+The patient reports receiving chemotherapy at an outside facility. Regimen details and treatment dates are unavailable. Outside treatment records have been requested.
+
+ASSESSMENT:
+Stage IV non-small cell lung cancer, adenocarcinoma subtype.
+
+PLAN:
+Review biomarker results with the patient when they are available.

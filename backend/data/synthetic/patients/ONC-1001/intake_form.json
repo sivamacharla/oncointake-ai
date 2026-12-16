@@ -1,0 +1,12 @@
+{
+  "patient_id": "ONC-1001",
+  "document_type": "intake_form",
+  "date": "2026-10-08",
+  "title": "Patient Intake Questionnaire",
+  "facility": "Riverbend Cancer Center (fictional)",
+  "sections": {
+    "Patient Goals": "I want to understand the treatment options before my next appointment.",
+    "Preferred Contact": "Email in the evening.",
+    "Questions For The Care Team": "What do the different parts of the pathology report mean?"
+  }
+}

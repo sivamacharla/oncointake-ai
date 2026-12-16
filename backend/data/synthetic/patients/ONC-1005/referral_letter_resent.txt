@@ -1,0 +1,14 @@
+PATIENT ID: ONC-1005
+DOCUMENT TYPE: referral_note
+DATE: 2026-11-20
+TITLE: Referral Letter
+FACILITY: Hillside Internal Medicine (fictional)
+---
+REASON FOR REFERRAL:
+New patient referral to establish oncology care.
+
+DIAGNOSIS:
+Pancreatic adenocarcinoma, as reported by the referring clinician.
+
+RECORDS:
+Imaging reports to follow. Pathology report to follow.

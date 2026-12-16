@@ -1,0 +1,12 @@
+PATIENT ID: ONC-1001
+DOCUMENT TYPE: referral_note
+DATE: 2026-10-07
+TITLE: Referral Note
+FACILITY: Lakeside Family Medicine (fictional)
+---
+REASON FOR REFERRAL:
+Second-opinion review of a new breast cancer diagnosis.
+
+CLINICAL SUMMARY:
+The referring clinician lists the diagnosis as breast cancer, stage III.
+The referral form was filled out before the oncology consultation took place.

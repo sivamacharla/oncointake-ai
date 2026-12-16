@@ -1,0 +1,11 @@
+{
+  "patient_id": "ONC-1003",
+  "document_type": "intake_form",
+  "date": "2026-11-20",
+  "title": "Patient Intake Questionnaire",
+  "facility": "Riverbend Cancer Center (fictional)",
+  "sections": {
+    "Patient Goals": "I want to understand what my upcoming follow-up appointments will involve.",
+    "Preferred Contact": "Text messages."
+  }
+}

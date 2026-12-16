@@ -1,0 +1,16 @@
+{
+  "patient_id": "ONC-1001",
+  "document_type": "medication_reconciliation",
+  "date": "2026-10-06",
+  "title": "Medication Reconciliation",
+  "facility": "Riverbend Cancer Center (fictional)",
+  "sections": {
+    "Current Medications": {
+      "Lisinopril": "10 mg by mouth once daily",
+      "Atorvastatin": "20 mg by mouth nightly",
+      "Acetaminophen": "500 mg by mouth as needed"
+    },
+    "Cancer Treatment": "Cancer treatment not yet started.",
+    "Allergies": "No known drug allergies."
+  }
+}
