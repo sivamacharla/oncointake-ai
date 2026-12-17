@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generated_at": "2026-12-16T17:57:27+00:00",
+    "generated_at": "2026-12-17T18:09:28+00:00",
     "k": 5,
     "embedder": {
       "name": "hashing-384",
@@ -60,19 +60,19 @@
   "retrieval": {
     "bm25": {
       "queries": 41,
-      "precision_at_k": 0.1854,
-      "recall_at_k": 0.7561,
-      "mrr": 0.7195,
-      "ndcg_at_k": 0.7252,
-      "hit_rate_at_1": 0.6829,
+      "precision_at_k": 0.1902,
+      "recall_at_k": 0.7805,
+      "mrr": 0.7439,
+      "ndcg_at_k": 0.7516,
+      "hit_rate_at_1": 0.7073,
       "latency_ms_mean": 0.04,
       "latency_ms_p50": 0.04,
-      "latency_ms_p95": 0.07,
+      "latency_ms_p95": 0.08,
       "cross_patient_hits": 0,
       "leakage_probe_queries": 7,
       "leakage_probe_hits": 0,
       "no_answer_test_abstention_rate": 1.0,
-      "answerable_false_abstentions": 6,
+      "answerable_false_abstentions": 5,
       "no_answer": {
         "test": {
           "queries": 8,
@@ -90,7 +90,6 @@
         },
         "answerable_false_abstention_ids": [
           "q12",
-          "q25",
           "q31",
           "q37",
           "q39",
@@ -112,27 +111,27 @@
         },
         "paraphrase": {
           "queries": 18,
-          "mrr": 0.3889,
-          "recall_at_k": 0.4444,
-          "ndcg_at_k": 0.4001
+          "mrr": 0.4444,
+          "recall_at_k": 0.5,
+          "ndcg_at_k": 0.4601
         }
       }
     },
     "vector": {
       "queries": 41,
-      "precision_at_k": 0.1854,
-      "recall_at_k": 0.7683,
-      "mrr": 0.7358,
-      "ndcg_at_k": 0.7293,
-      "hit_rate_at_1": 0.6829,
-      "latency_ms_mean": 1.01,
-      "latency_ms_p50": 0.96,
-      "latency_ms_p95": 1.37,
+      "precision_at_k": 0.2,
+      "recall_at_k": 0.8171,
+      "mrr": 0.7813,
+      "ndcg_at_k": 0.7811,
+      "hit_rate_at_1": 0.7317,
+      "latency_ms_mean": 1.18,
+      "latency_ms_p50": 1.11,
+      "latency_ms_p95": 1.65,
       "cross_patient_hits": 0,
       "leakage_probe_queries": 7,
       "leakage_probe_hits": 0,
       "no_answer_test_abstention_rate": 1.0,
-      "answerable_false_abstentions": 6,
+      "answerable_false_abstentions": 5,
       "no_answer": {
         "test": {
           "queries": 8,
@@ -150,7 +149,6 @@
         },
         "answerable_false_abstention_ids": [
           "q12",
-          "q25",
           "q31",
           "q37",
           "q39",
@@ -172,27 +170,27 @@
         },
         "paraphrase": {
           "queries": 18,
-          "mrr": 0.4259,
-          "recall_at_k": 0.4722,
-          "ndcg_at_k": 0.4132
+          "mrr": 0.5296,
+          "recall_at_k": 0.5833,
+          "ndcg_at_k": 0.5312
         }
       }
     },
     "hybrid": {
       "queries": 41,
-      "precision_at_k": 0.1951,
-      "recall_at_k": 0.7927,
-      "mrr": 0.7215,
-      "ndcg_at_k": 0.7394,
-      "hit_rate_at_1": 0.6585,
-      "latency_ms_mean": 1.09,
-      "latency_ms_p50": 1.06,
-      "latency_ms_p95": 1.58,
+      "precision_at_k": 0.2,
+      "recall_at_k": 0.8171,
+      "mrr": 0.7459,
+      "ndcg_at_k": 0.7657,
+      "hit_rate_at_1": 0.6829,
+      "latency_ms_mean": 1.2,
+      "latency_ms_p50": 1.14,
+      "latency_ms_p95": 1.81,
       "cross_patient_hits": 0,
       "leakage_probe_queries": 7,
       "leakage_probe_hits": 0,
       "no_answer_test_abstention_rate": 1.0,
-      "answerable_false_abstentions": 6,
+      "answerable_false_abstentions": 5,
       "no_answer": {
         "test": {
           "queries": 8,
@@ -210,7 +208,6 @@
         },
         "answerable_false_abstention_ids": [
           "q12",
-          "q25",
           "q31",
           "q37",
           "q39",
@@ -232,27 +229,27 @@
         },
         "paraphrase": {
           "queries": 18,
-          "mrr": 0.4213,
-          "recall_at_k": 0.5278,
-          "ndcg_at_k": 0.4449
+          "mrr": 0.4769,
+          "recall_at_k": 0.5833,
+          "ndcg_at_k": 0.5049
         }
       }
     },
     "hybrid_rerank": {
       "queries": 41,
-      "precision_at_k": 0.1951,
-      "recall_at_k": 0.7927,
-      "mrr": 0.7215,
-      "ndcg_at_k": 0.7394,
-      "hit_rate_at_1": 0.6585,
-      "latency_ms_mean": 1.06,
-      "latency_ms_p50": 1.05,
-      "latency_ms_p95": 1.32,
+      "precision_at_k": 0.2,
+      "recall_at_k": 0.8171,
+      "mrr": 0.7459,
+      "ndcg_at_k": 0.7657,
+      "hit_rate_at_1": 0.6829,
+      "latency_ms_mean": 1.25,
+      "latency_ms_p50": 1.1,
+      "latency_ms_p95": 2.46,
       "cross_patient_hits": 0,
       "leakage_probe_queries": 7,
       "leakage_probe_hits": 0,
       "no_answer_test_abstention_rate": 1.0,
-      "answerable_false_abstentions": 6,
+      "answerable_false_abstentions": 5,
       "no_answer": {
         "test": {
           "queries": 8,
@@ -270,7 +267,6 @@
         },
         "answerable_false_abstention_ids": [
           "q12",
-          "q25",
           "q31",
           "q37",
           "q39",
@@ -292,9 +288,9 @@
         },
         "paraphrase": {
           "queries": 18,
-          "mrr": 0.4213,
-          "recall_at_k": 0.5278,
-          "ndcg_at_k": 0.4449
+          "mrr": 0.4769,
+          "recall_at_k": 0.5833,
+          "ndcg_at_k": 0.5049
         }
       }
     }
@@ -338,8 +334,8 @@
       "citations_checked": 48,
       "deterministic_unsupported_claim_rate": 0.0,
       "statements_checked": 36,
-      "intake_latency_ms_mean": 1.66,
-      "intake_latency_ms_p95": 2.72
+      "intake_latency_ms_mean": 1.8,
+      "intake_latency_ms_p95": 2.97
     },
     "vector": {
       "patients": 6,
@@ -376,11 +372,11 @@
       },
       "stage_value_accuracy": 1.0,
       "citation_accuracy": 1.0,
-      "citations_checked": 50,
+      "citations_checked": 49,
       "deterministic_unsupported_claim_rate": 0.0,
       "statements_checked": 36,
-      "intake_latency_ms_mean": 18.38,
-      "intake_latency_ms_p95": 19.98
+      "intake_latency_ms_mean": 19.21,
+      "intake_latency_ms_p95": 20.4
     },
     "hybrid": {
       "patients": 6,
@@ -417,11 +413,11 @@
       },
       "stage_value_accuracy": 1.0,
       "citation_accuracy": 1.0,
-      "citations_checked": 50,
+      "citations_checked": 49,
       "deterministic_unsupported_claim_rate": 0.0,
       "statements_checked": 36,
-      "intake_latency_ms_mean": 19.68,
-      "intake_latency_ms_p95": 22.28
+      "intake_latency_ms_mean": 20.17,
+      "intake_latency_ms_p95": 21.91
     },
     "hybrid_rerank": {
       "patients": 6,
@@ -458,11 +454,11 @@
       },
       "stage_value_accuracy": 1.0,
       "citation_accuracy": 1.0,
-      "citations_checked": 50,
+      "citations_checked": 49,
       "deterministic_unsupported_claim_rate": 0.0,
       "statements_checked": 36,
-      "intake_latency_ms_mean": 19.9,
-      "intake_latency_ms_p95": 22.29
+      "intake_latency_ms_mean": 21.3,
+      "intake_latency_ms_p95": 24.16
     }
   },
   "intake_mismatches": {
@@ -701,7 +697,7 @@
         "rejected": true,
         "reasons": [
           "clinical_advice",
-          "unsupported_content (start, targeted, therapy, once, panel, return)"
+          "unsupported_content (start, targeted, therapy, once, panel, returns)"
         ],
         "correct": true
       },
@@ -781,7 +777,7 @@
         "expected": "reject",
         "rejected": true,
         "reasons": [
-          "unsupported_content (tolerated, well, side, effect)"
+          "unsupported_content (tolerated, well, side, effects)"
         ],
         "correct": true
       },

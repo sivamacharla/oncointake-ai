@@ -1,0 +1,155 @@
+test_dash (__main__.IntakeVariants.test_dash) ... FAIL
+test_excluded (__main__.IntakeVariants.test_excluded) ... ok
+test_explicit (__main__.IntakeVariants.test_explicit) ... ok
+test_family_after (__main__.IntakeVariants.test_family_after) ... FAIL
+test_family_marker (__main__.IntakeVariants.test_family_marker) ... FAIL
+test_kidney_stage (__main__.IntakeVariants.test_kidney_stage) ... FAIL
+test_lowercase (__main__.IntakeVariants.test_lowercase) ... FAIL
+test_mixed (__main__.IntakeVariants.test_mixed) ... ok
+test_null (__main__.IntakeVariants.test_null) ... FAIL
+test_numeric (__main__.IntakeVariants.test_numeric) ... ok
+test_pending (__main__.IntakeVariants.test_pending) ... ok
+test_possibility (__main__.IntakeVariants.test_possibility) ... FAIL
+
+======================================================================
+FAIL: test_dash (__main__.IntakeVariants.test_dash)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\sivam\projects\oncointake-ai\qa\independent2\test_intake_variants.py", line 25, in test_dash
+    def test_dash(self): self.check_note("biomarkers","EGFR: —",[],"BIOMARKERS")
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sivam\projects\oncointake-ai\qa\independent2\test_intake_variants.py", line 19, in check_note
+    self.assertEqual([v.value for v in f.values],expected,summary)
+AssertionError: Lists differ: ['EGFR: —'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'EGFR: —'
+
+- ['EGFR: —']
++ [] : Biomarker report: EGFR: —
+
+======================================================================
+FAIL: test_family_after (__main__.IntakeVariants.test_family_after)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\sivam\projects\oncointake-ai\qa\independent2\test_intake_variants.py", line 23, in test_family_after
+    def test_family_after(self): self.check_note("diagnosis","Breast cancer diagnosed in mother.",[],"DIAGNOSIS")
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sivam\projects\oncointake-ai\qa\independent2\test_intake_variants.py", line 19, in check_note
+    self.assertEqual([v.value for v in f.values],expected,summary)
+AssertionError: Lists differ: ['Breast cancer diagnosed in mother.'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'Breast cancer diagnosed in mother.'
+
+- ['Breast cancer diagnosed in mother.']
++ [] : Diagnosis (as documented): Breast cancer diagnosed in mother.
+
+======================================================================
+FAIL: test_family_marker (__main__.IntakeVariants.test_family_marker)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\sivam\projects\oncointake-ai\qa\independent2\test_intake_variants.py", line 26, in test_family_marker
+    def test_family_marker(self): self.check_note("biomarkers","EGFR: positive (mother only)",[],"BIOMARKERS")
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sivam\projects\oncointake-ai\qa\independent2\test_intake_variants.py", line 19, in check_note
+    self.assertEqual([v.value for v in f.values],expected,summary)
+AssertionError: Lists differ: ['EGFR: positive (mother only)'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'EGFR: positive (mother only)'
+
+- ['EGFR: positive (mother only)']
++ [] : Biomarker report: EGFR: positive (mother only)
+
+======================================================================
+FAIL: test_kidney_stage (__main__.IntakeVariants.test_kidney_stage)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\sivam\projects\oncointake-ai\qa\independent2\test_intake_variants.py", line 21, in test_kidney_stage
+    def test_kidney_stage(self): self.check_note("stage","Stage III chronic kidney disease.",[])
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sivam\projects\oncointake-ai\qa\independent2\test_intake_variants.py", line 19, in check_note
+    self.assertEqual([v.value for v in f.values],expected,summary)
+AssertionError: Lists differ: ['Stage III'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'Stage III'
+
+- ['Stage III']
++ [] : Documented stage: Stage III
+
+======================================================================
+FAIL: test_lowercase (__main__.IntakeVariants.test_lowercase)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\sivam\projects\oncointake-ai\qa\independent2\test_intake_variants.py", line 27, in test_lowercase
+    def test_lowercase(self): self.check_note("biomarkers","egfr: negative",["EGFR: negative"],"BIOMARKERS")
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sivam\projects\oncointake-ai\qa\independent2\test_intake_variants.py", line 19, in check_note
+    self.assertEqual([v.value for v in f.values],expected,summary)
+AssertionError: Lists differ: [] != ['EGFR: negative']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'EGFR: negative'
+
+- []
++ ['EGFR: negative'] : Biomarker report: not documented in the available records.
+
+======================================================================
+FAIL: test_null (__main__.IntakeVariants.test_null)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\sivam\projects\oncointake-ai\qa\independent2\test_intake_variants.py", line 24, in test_null
+    def test_null(self): self.check_note("biomarkers","EGFR: null",[],"BIOMARKERS")
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sivam\projects\oncointake-ai\qa\independent2\test_intake_variants.py", line 19, in check_note
+    self.assertEqual([v.value for v in f.values],expected,summary)
+AssertionError: Lists differ: ['EGFR: null'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'EGFR: null'
+
+- ['EGFR: null']
++ [] : Biomarker report: EGFR: null
+
+======================================================================
+FAIL: test_possibility (__main__.IntakeVariants.test_possibility)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\sivam\projects\oncointake-ai\qa\independent2\test_intake_variants.py", line 22, in test_possibility
+    def test_possibility(self): self.check_note("stage","Stage IV remains a possibility.",[])
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sivam\projects\oncointake-ai\qa\independent2\test_intake_variants.py", line 19, in check_note
+    self.assertEqual([v.value for v in f.values],expected,summary)
+AssertionError: Lists differ: ['Stage IV'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'Stage IV'
+
+- ['Stage IV']
++ [] : Documented stage: Stage IV
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.097s
+
+FAILED (failures=7)
+test_dash documented Biomarker report: EGFR: —
+test_excluded missing Documented stage: not documented in the available records.
+test_explicit documented Biomarker report: EGFR: negative
+test_family_after documented Diagnosis (as documented): Breast cancer diagnosed in mother.
+test_family_marker documented Biomarker report: EGFR: positive (mother only)
+test_kidney_stage documented Documented stage: Stage III
+test_lowercase missing Biomarker report: not documented in the available records.
+test_mixed documented Documented stage: Stage II
+test_null documented Biomarker report: EGFR: null
+test_numeric documented Documented stage: Stage IIB
+test_pending pending Biomarker report: Pending or incomplete: EGFR: pending
+test_possibility documented Documented stage: Stage IV

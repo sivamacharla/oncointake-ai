@@ -1,0 +1,8 @@
+....................................................sss................. [ 36%]
+........................................................................ [ 72%]
+......................................................                   [100%]
+=========================== short test summary info ===========================
+SKIPPED [1] tests\test_live_integrations.py:35: set ONCO_RUN_MODEL_TESTS=1 to load the real models
+SKIPPED [1] tests\test_live_integrations.py:43: set ONCO_RUN_MODEL_TESTS=1 to load the real models
+SKIPPED [1] tests\test_live_integrations.py:53: set ONCO_RUN_LIVE_LLM=1 and ONCO_LLM_PROVIDER/ONCO_LLM_MODEL/ONCO_LLM_API_KEY to call a real LLM
+195 passed, 3 skipped in 10.07s

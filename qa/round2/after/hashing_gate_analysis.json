@@ -1,0 +1,310 @@
+{
+ "runs": {
+  "no_answer_rule_off": {
+   "bm25": {
+    "recall_at_k": 0.7561,
+    "mrr": 0.7195,
+    "ndcg_at_k": 0.7252,
+    "precision_at_k": 0.1854,
+    "hit_rate_at_1": 0.6829,
+    "held_out_off_topic_abstained": 8,
+    "held_out_off_topic_total": 8,
+    "answerable_false_abstentions": 6
+   },
+   "vector": {
+    "recall_at_k": 0.8537,
+    "mrr": 0.7833,
+    "ndcg_at_k": 0.7796,
+    "precision_at_k": 0.2049,
+    "hit_rate_at_1": 0.7073,
+    "held_out_off_topic_abstained": 0,
+    "held_out_off_topic_total": 8,
+    "answerable_false_abstentions": 0
+   },
+   "hybrid": {
+    "recall_at_k": 0.878,
+    "mrr": 0.7691,
+    "ndcg_at_k": 0.7897,
+    "precision_at_k": 0.2146,
+    "hit_rate_at_1": 0.6829,
+    "held_out_off_topic_abstained": 0,
+    "held_out_off_topic_total": 8,
+    "answerable_false_abstentions": 0
+   }
+  },
+  "no_answer_rule_on": {
+   "bm25": {
+    "recall_at_k": 0.7561,
+    "mrr": 0.7195,
+    "ndcg_at_k": 0.7252,
+    "precision_at_k": 0.1854,
+    "hit_rate_at_1": 0.6829,
+    "held_out_off_topic_abstained": 8,
+    "held_out_off_topic_total": 8,
+    "answerable_false_abstentions": 6
+   },
+   "vector": {
+    "recall_at_k": 0.7683,
+    "mrr": 0.7358,
+    "ndcg_at_k": 0.7293,
+    "precision_at_k": 0.1854,
+    "hit_rate_at_1": 0.6829,
+    "held_out_off_topic_abstained": 8,
+    "held_out_off_topic_total": 8,
+    "answerable_false_abstentions": 6
+   },
+   "hybrid": {
+    "recall_at_k": 0.7927,
+    "mrr": 0.7215,
+    "ndcg_at_k": 0.7394,
+    "precision_at_k": 0.1951,
+    "hit_rate_at_1": 0.6585,
+    "held_out_off_topic_abstained": 8,
+    "held_out_off_topic_total": 8,
+    "answerable_false_abstentions": 6
+   }
+  }
+ },
+ "recall_changed_ids": [
+  "q12",
+  "q31",
+  "q37",
+  "q39"
+ ],
+ "changed_queries": [
+  {
+   "id": "q12",
+   "type": "paraphrase",
+   "query": "what kind of tumor was found in the chest",
+   "shared_content_words": 0,
+   "patient_sections": 12,
+   "random_order_recall_at_5": 0.4167,
+   "hybrid_recall_at_5_rule_off": 0.5,
+   "hybrid_recall_at_5_rule_on": 0.0,
+   "hashing_top1_cosine": 0.0687,
+   "hashing_top1_z": 1.51,
+   "real_models_hybrid_recall_at_5": 1.0
+  },
+  {
+   "id": "q25",
+   "type": "paraphrase",
+   "query": "inherited gene test",
+   "shared_content_words": 0,
+   "patient_sections": 9,
+   "random_order_recall_at_5": 0.5556,
+   "hybrid_recall_at_5_rule_off": 0.0,
+   "hybrid_recall_at_5_rule_on": 0.0,
+   "hashing_top1_cosine": 0.1348,
+   "hashing_top1_z": 1.56,
+   "real_models_hybrid_recall_at_5": 1.0
+  },
+  {
+   "id": "q31",
+   "type": "paraphrase",
+   "query": "which documents have not arrived yet",
+   "shared_content_words": 0,
+   "patient_sections": 5,
+   "random_order_recall_at_5": 1.0,
+   "hybrid_recall_at_5_rule_off": 1.0,
+   "hybrid_recall_at_5_rule_on": 0.0,
+   "hashing_top1_cosine": 0.0947,
+   "hashing_top1_z": 1.8,
+   "real_models_hybrid_recall_at_5": 1.0
+  },
+  {
+   "id": "q37",
+   "type": "paraphrase",
+   "query": "how many infusion rounds were given",
+   "shared_content_words": 0,
+   "patient_sections": 10,
+   "random_order_recall_at_5": 0.5,
+   "hybrid_recall_at_5_rule_off": 1.0,
+   "hybrid_recall_at_5_rule_on": 0.0,
+   "hashing_top1_cosine": 0.0489,
+   "hashing_top1_z": 1.56,
+   "real_models_hybrid_recall_at_5": 1.0
+  },
+  {
+   "id": "q39",
+   "type": "paraphrase",
+   "query": "when are the next scans",
+   "shared_content_words": 0,
+   "patient_sections": 10,
+   "random_order_recall_at_5": 0.5,
+   "hybrid_recall_at_5_rule_off": 1.0,
+   "hybrid_recall_at_5_rule_on": 0.0,
+   "hashing_top1_cosine": 0.0788,
+   "hashing_top1_z": 1.51,
+   "real_models_hybrid_recall_at_5": 1.0
+  },
+  {
+   "id": "q41",
+   "type": "paraphrase",
+   "query": "is the tumor DNA mismatch-repair proficient",
+   "shared_content_words": 0,
+   "patient_sections": 13,
+   "random_order_recall_at_5": 0.3846,
+   "hybrid_recall_at_5_rule_off": 0.0,
+   "hybrid_recall_at_5_rule_on": 0.0,
+   "hashing_top1_cosine": 0.0579,
+   "hashing_top1_z": 1.99,
+   "real_models_hybrid_recall_at_5": 1.0
+  }
+ ],
+ "changed_query_means": {
+  "random_order_recall_at_5": 0.5595,
+  "hybrid_recall_at_5_rule_off": 0.5833
+ },
+ "off_topic_queries": [
+  {
+   "hashing_top1_cosine": 0.0914,
+   "hashing_top1_z": 1.88,
+   "shared_content_words": 0,
+   "id": "n01",
+   "split": "calibration",
+   "query": "zxqvplmnb qwrtyk"
+  },
+  {
+   "hashing_top1_cosine": 0.1335,
+   "hashing_top1_z": 2.64,
+   "shared_content_words": 0,
+   "id": "n02",
+   "split": "calibration",
+   "query": "What time does the pharmacy close on Sunday?"
+  },
+  {
+   "hashing_top1_cosine": 0.0806,
+   "hashing_top1_z": 1.57,
+   "shared_content_words": 0,
+   "id": "n03",
+   "split": "calibration",
+   "query": "recipe for banana bread with walnuts"
+  },
+  {
+   "hashing_top1_cosine": 0.1292,
+   "hashing_top1_z": 2.22,
+   "shared_content_words": 0,
+   "id": "n04",
+   "split": "calibration",
+   "query": "who won the football match last night"
+  },
+  {
+   "hashing_top1_cosine": 0.2094,
+   "hashing_top1_z": 2.0,
+   "shared_content_words": 1,
+   "id": "n05",
+   "split": "calibration",
+   "query": "how do I reset my email password"
+  },
+  {
+   "hashing_top1_cosine": 0.0596,
+   "hashing_top1_z": 1.45,
+   "shared_content_words": 0,
+   "id": "n06",
+   "split": "calibration",
+   "query": "best hiking trails near the mountains"
+  },
+  {
+   "hashing_top1_cosine": 0.0823,
+   "hashing_top1_z": 1.85,
+   "shared_content_words": 0,
+   "id": "n07",
+   "split": "calibration",
+   "query": "car insurance renewal price"
+  },
+  {
+   "hashing_top1_cosine": 0.0782,
+   "hashing_top1_z": 1.42,
+   "shared_content_words": 0,
+   "id": "n08",
+   "split": "calibration",
+   "query": "train timetable to the airport"
+  },
+  {
+   "hashing_top1_cosine": 0.0676,
+   "hashing_top1_z": 1.7,
+   "shared_content_words": 0,
+   "id": "n09",
+   "split": "test",
+   "query": "qwpoeiruty asdfghjkl"
+  },
+  {
+   "hashing_top1_cosine": 0.0394,
+   "hashing_top1_z": 1.41,
+   "shared_content_words": 0,
+   "id": "n10",
+   "split": "test",
+   "query": "weather forecast for the weekend"
+  },
+  {
+   "hashing_top1_cosine": 0.0897,
+   "hashing_top1_z": 1.27,
+   "shared_content_words": 0,
+   "id": "n11",
+   "split": "test",
+   "query": "how to repair a flat bicycle tire"
+  },
+  {
+   "hashing_top1_cosine": 0.1108,
+   "hashing_top1_z": 2.36,
+   "shared_content_words": 0,
+   "id": "n12",
+   "split": "test",
+   "query": "movie showtimes this Friday evening"
+  },
+  {
+   "hashing_top1_cosine": 0.1079,
+   "hashing_top1_z": 1.7,
+   "shared_content_words": 0,
+   "id": "n13",
+   "split": "test",
+   "query": "chocolate cake baking temperature"
+  },
+  {
+   "hashing_top1_cosine": 0.0736,
+   "hashing_top1_z": 1.17,
+   "shared_content_words": 0,
+   "id": "n14",
+   "split": "test",
+   "query": "stock market headlines"
+  },
+  {
+   "hashing_top1_cosine": 0.0328,
+   "hashing_top1_z": 1.53,
+   "shared_content_words": 0,
+   "id": "n15",
+   "split": "test",
+   "query": "learn to play guitar chords"
+  },
+  {
+   "hashing_top1_cosine": 0.1102,
+   "hashing_top1_z": 1.4,
+   "shared_content_words": 0,
+   "id": "n16",
+   "split": "test",
+   "query": "parking permit for my street"
+  }
+ ],
+ "score_ranges": {
+  "changed_answerable": {
+   "cosine": [
+    0.0489,
+    0.1348
+   ],
+   "z": [
+    1.51,
+    1.99
+   ]
+  },
+  "off_topic": {
+   "cosine": [
+    0.0328,
+    0.2094
+   ],
+   "z": [
+    1.17,
+    2.64
+   ]
+  }
+ }
+}

@@ -1,0 +1,7 @@
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|##########| 103/103 [00:00<00:00, 3138.19it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]Loading weights: 100%|##########| 105/105 [00:00<00:00, 1269.38it/s]
+hashing-384: rule=lexical_overlap floor=None  answerable kept 87.8%, calibration off-topic rejected 87.5%  (J=0.753)
+sentence-transformers/all-MiniLM-L6-v2: rule=cosine_floor floor=0.1898  answerable kept 100.0%, calibration off-topic rejected 87.5%  (J=0.875)
+cross-encoder/ms-marco-MiniLM-L-6-v2: floor=None  candidate -11.8879 would reject 0.0% and keep 100.0% relevant sections
+Written to C:\Users\sivam\projects\oncointake-ai\backend\data\eval\retrieval_calibration.json

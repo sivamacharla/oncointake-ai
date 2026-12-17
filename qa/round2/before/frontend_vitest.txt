@@ -1,0 +1,9 @@
+
+ RUN  v5.1.2 C:/Users/sivam/projects/oncointake-ai/frontend
+
+
+ Test Files  6 passed (6)
+      Tests  38 passed (38)
+   Start at  12:28:54
+   Duration  26.86s (environment 73%, setup 18%, import 5%, tests 2%, transform 1%)
+

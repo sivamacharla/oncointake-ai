@@ -1,5 +1,5 @@
 strategy,field_status_accuracy,missing_precision,missing_recall,pending_precision,pending_recall,conflict_accuracy,conflict_precision,conflict_recall,stage_value_accuracy,citation_accuracy,deterministic_unsupported_claim_rate,intake_latency_ms_mean,intake_latency_ms_p95
-bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.0,1.66,2.72
-vector,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.0,18.38,19.98
-hybrid,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.0,19.68,22.28
-hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.0,19.9,22.29
+bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.0,1.8,2.97
+vector,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.0,19.21,20.4
+hybrid,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.0,20.17,21.91
+hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.0,21.3,24.16

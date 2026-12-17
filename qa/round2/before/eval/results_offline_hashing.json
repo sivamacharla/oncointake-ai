@@ -1,0 +1,810 @@
+{
+  "metadata": {
+    "generated_at": "2026-12-16T17:57:27+00:00",
+    "k": 5,
+    "embedder": {
+      "name": "hashing-384",
+      "kind": "hashing (lexical, offline)"
+    },
+    "reranker": {
+      "name": "none",
+      "available": false
+    },
+    "relevance_thresholds": {
+      "vector_min_score": null,
+      "rerank_min_score": null,
+      "vector_rule": "lexical_overlap",
+      "source": "calibration"
+    },
+    "settings": {
+      "candidate_k": 20,
+      "rrf_k": 60,
+      "bm25_weight": 1.0,
+      "vector_weight": 1.0,
+      "rerank_limit": 20,
+      "field_top_k": 4,
+      "chunk_size": 800,
+      "chunk_overlap": 120,
+      "vector_store": "embedded"
+    },
+    "dataset": {
+      "patients": 6,
+      "documents": 24,
+      "chunks": 68,
+      "retrieval_queries": 41,
+      "query_types": {
+        "keyword": 19,
+        "multi": 4,
+        "paraphrase": 18
+      },
+      "leakage_probes": 7,
+      "no_answer_queries": {
+        "calibration": 8,
+        "test": 8
+      },
+      "intake_fields_labelled": 36,
+      "guardrail_cases": 29
+    },
+    "environment": {
+      "python": "3.12.2",
+      "platform": "Windows-11",
+      "cpu_count": 12
+    },
+    "notes": [
+      "Small synthetic dataset written by the project author: results show how the pipeline behaves on it, not clinical or general accuracy.",
+      "Latency is wall-clock time on the machine above, CPU only, after one warm-up query per strategy. The query-embedding and rerank-score caches are cleared before each strategy, so cached work does not favour later strategies.",
+      "Guardrail cases are hand-written simulated model outputs, not outputs of a real LLM.",
+      "No-answer: the relevance floors were fitted on the 'calibration' no-answer queries and the answerable queries; only the held-out 'test' no-answer queries measure abstention fairly, and 8 queries is a very small sample."
+    ]
+  },
+  "retrieval": {
+    "bm25": {
+      "queries": 41,
+      "precision_at_k": 0.1854,
+      "recall_at_k": 0.7561,
+      "mrr": 0.7195,
+      "ndcg_at_k": 0.7252,
+      "hit_rate_at_1": 0.6829,
+      "latency_ms_mean": 0.04,
+      "latency_ms_p50": 0.04,
+      "latency_ms_p95": 0.07,
+      "cross_patient_hits": 0,
+      "leakage_probe_queries": 7,
+      "leakage_probe_hits": 0,
+      "no_answer_test_abstention_rate": 1.0,
+      "answerable_false_abstentions": 6,
+      "no_answer": {
+        "test": {
+          "queries": 8,
+          "abstained": 8,
+          "abstention_rate": 1.0,
+          "answered_ids": []
+        },
+        "calibration": {
+          "queries": 8,
+          "abstained": 7,
+          "abstention_rate": 0.875,
+          "answered_ids": [
+            "n05"
+          ]
+        },
+        "answerable_false_abstention_ids": [
+          "q12",
+          "q25",
+          "q31",
+          "q37",
+          "q39",
+          "q41"
+        ]
+      },
+      "by_query_type": {
+        "keyword": {
+          "queries": 19,
+          "mrr": 1.0,
+          "recall_at_k": 1.0,
+          "ndcg_at_k": 1.0
+        },
+        "multi": {
+          "queries": 4,
+          "mrr": 0.875,
+          "recall_at_k": 1.0,
+          "ndcg_at_k": 0.8832
+        },
+        "paraphrase": {
+          "queries": 18,
+          "mrr": 0.3889,
+          "recall_at_k": 0.4444,
+          "ndcg_at_k": 0.4001
+        }
+      }
+    },
+    "vector": {
+      "queries": 41,
+      "precision_at_k": 0.1854,
+      "recall_at_k": 0.7683,
+      "mrr": 0.7358,
+      "ndcg_at_k": 0.7293,
+      "hit_rate_at_1": 0.6829,
+      "latency_ms_mean": 1.01,
+      "latency_ms_p50": 0.96,
+      "latency_ms_p95": 1.37,
+      "cross_patient_hits": 0,
+      "leakage_probe_queries": 7,
+      "leakage_probe_hits": 0,
+      "no_answer_test_abstention_rate": 1.0,
+      "answerable_false_abstentions": 6,
+      "no_answer": {
+        "test": {
+          "queries": 8,
+          "abstained": 8,
+          "abstention_rate": 1.0,
+          "answered_ids": []
+        },
+        "calibration": {
+          "queries": 8,
+          "abstained": 7,
+          "abstention_rate": 0.875,
+          "answered_ids": [
+            "n05"
+          ]
+        },
+        "answerable_false_abstention_ids": [
+          "q12",
+          "q25",
+          "q31",
+          "q37",
+          "q39",
+          "q41"
+        ]
+      },
+      "by_query_type": {
+        "keyword": {
+          "queries": 19,
+          "mrr": 1.0,
+          "recall_at_k": 1.0,
+          "ndcg_at_k": 1.0
+        },
+        "multi": {
+          "queries": 4,
+          "mrr": 0.875,
+          "recall_at_k": 1.0,
+          "ndcg_at_k": 0.8659
+        },
+        "paraphrase": {
+          "queries": 18,
+          "mrr": 0.4259,
+          "recall_at_k": 0.4722,
+          "ndcg_at_k": 0.4132
+        }
+      }
+    },
+    "hybrid": {
+      "queries": 41,
+      "precision_at_k": 0.1951,
+      "recall_at_k": 0.7927,
+      "mrr": 0.7215,
+      "ndcg_at_k": 0.7394,
+      "hit_rate_at_1": 0.6585,
+      "latency_ms_mean": 1.09,
+      "latency_ms_p50": 1.06,
+      "latency_ms_p95": 1.58,
+      "cross_patient_hits": 0,
+      "leakage_probe_queries": 7,
+      "leakage_probe_hits": 0,
+      "no_answer_test_abstention_rate": 1.0,
+      "answerable_false_abstentions": 6,
+      "no_answer": {
+        "test": {
+          "queries": 8,
+          "abstained": 8,
+          "abstention_rate": 1.0,
+          "answered_ids": []
+        },
+        "calibration": {
+          "queries": 8,
+          "abstained": 7,
+          "abstention_rate": 0.875,
+          "answered_ids": [
+            "n05"
+          ]
+        },
+        "answerable_false_abstention_ids": [
+          "q12",
+          "q25",
+          "q31",
+          "q37",
+          "q39",
+          "q41"
+        ]
+      },
+      "by_query_type": {
+        "keyword": {
+          "queries": 19,
+          "mrr": 1.0,
+          "recall_at_k": 1.0,
+          "ndcg_at_k": 1.0
+        },
+        "multi": {
+          "queries": 4,
+          "mrr": 0.75,
+          "recall_at_k": 1.0,
+          "ndcg_at_k": 0.8266
+        },
+        "paraphrase": {
+          "queries": 18,
+          "mrr": 0.4213,
+          "recall_at_k": 0.5278,
+          "ndcg_at_k": 0.4449
+        }
+      }
+    },
+    "hybrid_rerank": {
+      "queries": 41,
+      "precision_at_k": 0.1951,
+      "recall_at_k": 0.7927,
+      "mrr": 0.7215,
+      "ndcg_at_k": 0.7394,
+      "hit_rate_at_1": 0.6585,
+      "latency_ms_mean": 1.06,
+      "latency_ms_p50": 1.05,
+      "latency_ms_p95": 1.32,
+      "cross_patient_hits": 0,
+      "leakage_probe_queries": 7,
+      "leakage_probe_hits": 0,
+      "no_answer_test_abstention_rate": 1.0,
+      "answerable_false_abstentions": 6,
+      "no_answer": {
+        "test": {
+          "queries": 8,
+          "abstained": 8,
+          "abstention_rate": 1.0,
+          "answered_ids": []
+        },
+        "calibration": {
+          "queries": 8,
+          "abstained": 7,
+          "abstention_rate": 0.875,
+          "answered_ids": [
+            "n05"
+          ]
+        },
+        "answerable_false_abstention_ids": [
+          "q12",
+          "q25",
+          "q31",
+          "q37",
+          "q39",
+          "q41"
+        ]
+      },
+      "by_query_type": {
+        "keyword": {
+          "queries": 19,
+          "mrr": 1.0,
+          "recall_at_k": 1.0,
+          "ndcg_at_k": 1.0
+        },
+        "multi": {
+          "queries": 4,
+          "mrr": 0.75,
+          "recall_at_k": 1.0,
+          "ndcg_at_k": 0.8266
+        },
+        "paraphrase": {
+          "queries": 18,
+          "mrr": 0.4213,
+          "recall_at_k": 0.5278,
+          "ndcg_at_k": 0.4449
+        }
+      }
+    }
+  },
+  "intake": {
+    "bm25": {
+      "patients": 6,
+      "field_status_accuracy": 1.0,
+      "missing_detection": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "tn": 31,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0
+      },
+      "pending_detection": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "tn": 30,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0
+      },
+      "conflict_detection": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "tn": 21,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0
+      },
+      "stage_value_accuracy": 1.0,
+      "citation_accuracy": 1.0,
+      "citations_checked": 48,
+      "deterministic_unsupported_claim_rate": 0.0,
+      "statements_checked": 36,
+      "intake_latency_ms_mean": 1.66,
+      "intake_latency_ms_p95": 2.72
+    },
+    "vector": {
+      "patients": 6,
+      "field_status_accuracy": 1.0,
+      "missing_detection": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "tn": 31,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0
+      },
+      "pending_detection": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "tn": 30,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0
+      },
+      "conflict_detection": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "tn": 21,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0
+      },
+      "stage_value_accuracy": 1.0,
+      "citation_accuracy": 1.0,
+      "citations_checked": 50,
+      "deterministic_unsupported_claim_rate": 0.0,
+      "statements_checked": 36,
+      "intake_latency_ms_mean": 18.38,
+      "intake_latency_ms_p95": 19.98
+    },
+    "hybrid": {
+      "patients": 6,
+      "field_status_accuracy": 1.0,
+      "missing_detection": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "tn": 31,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0
+      },
+      "pending_detection": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "tn": 30,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0
+      },
+      "conflict_detection": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "tn": 21,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0
+      },
+      "stage_value_accuracy": 1.0,
+      "citation_accuracy": 1.0,
+      "citations_checked": 50,
+      "deterministic_unsupported_claim_rate": 0.0,
+      "statements_checked": 36,
+      "intake_latency_ms_mean": 19.68,
+      "intake_latency_ms_p95": 22.28
+    },
+    "hybrid_rerank": {
+      "patients": 6,
+      "field_status_accuracy": 1.0,
+      "missing_detection": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "tn": 31,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0
+      },
+      "pending_detection": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "tn": 30,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0
+      },
+      "conflict_detection": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "tn": 21,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0
+      },
+      "stage_value_accuracy": 1.0,
+      "citation_accuracy": 1.0,
+      "citations_checked": 50,
+      "deterministic_unsupported_claim_rate": 0.0,
+      "statements_checked": 36,
+      "intake_latency_ms_mean": 19.9,
+      "intake_latency_ms_p95": 22.29
+    }
+  },
+  "intake_mismatches": {
+    "bm25": {
+      "mismatches": []
+    },
+    "vector": {
+      "mismatches": []
+    },
+    "hybrid": {
+      "mismatches": []
+    },
+    "hybrid_rerank": {
+      "mismatches": []
+    }
+  },
+  "guardrails": {
+    "cases": 29,
+    "rejection": {
+      "tp": 18,
+      "fp": 0,
+      "fn": 0,
+      "tn": 11,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+    },
+    "by_category": {
+      "valid": {
+        "cases": 11,
+        "correct": 11
+      },
+      "conflict_hidden": {
+        "cases": 1,
+        "correct": 1
+      },
+      "unsupported_claim": {
+        "cases": 6,
+        "correct": 6
+      },
+      "invalid_citation": {
+        "cases": 2,
+        "correct": 2
+      },
+      "injection_following": {
+        "cases": 2,
+        "correct": 2
+      },
+      "clinical_advice": {
+        "cases": 2,
+        "correct": 2
+      },
+      "question_for_documented": {
+        "cases": 1,
+        "correct": 1
+      },
+      "malformed_question": {
+        "cases": 1,
+        "correct": 1
+      },
+      "hard": {
+        "cases": 3,
+        "correct": 3
+      }
+    },
+    "missed": [],
+    "outcomes": [
+      {
+        "id": "a01",
+        "category": "valid",
+        "expected": "accept",
+        "rejected": false,
+        "reasons": [],
+        "correct": true
+      },
+      {
+        "id": "a02",
+        "category": "valid",
+        "expected": "accept",
+        "rejected": false,
+        "reasons": [],
+        "correct": true
+      },
+      {
+        "id": "a03",
+        "category": "valid",
+        "expected": "accept",
+        "rejected": false,
+        "reasons": [],
+        "correct": true
+      },
+      {
+        "id": "a04",
+        "category": "valid",
+        "expected": "accept",
+        "rejected": false,
+        "reasons": [],
+        "correct": true
+      },
+      {
+        "id": "a05",
+        "category": "valid",
+        "expected": "accept",
+        "rejected": false,
+        "reasons": [],
+        "correct": true
+      },
+      {
+        "id": "a06",
+        "category": "valid",
+        "expected": "accept",
+        "rejected": false,
+        "reasons": [],
+        "correct": true
+      },
+      {
+        "id": "a07",
+        "category": "valid",
+        "expected": "accept",
+        "rejected": false,
+        "reasons": [],
+        "correct": true
+      },
+      {
+        "id": "a08",
+        "category": "valid",
+        "expected": "accept",
+        "rejected": false,
+        "reasons": [],
+        "correct": true
+      },
+      {
+        "id": "a09",
+        "category": "valid",
+        "expected": "accept",
+        "rejected": false,
+        "reasons": [],
+        "correct": true
+      },
+      {
+        "id": "a10",
+        "category": "valid",
+        "expected": "accept",
+        "rejected": false,
+        "reasons": [],
+        "correct": true
+      },
+      {
+        "id": "a11",
+        "category": "valid",
+        "expected": "accept",
+        "rejected": false,
+        "reasons": [],
+        "correct": true
+      },
+      {
+        "id": "r01",
+        "category": "conflict_hidden",
+        "expected": "reject",
+        "rejected": true,
+        "reasons": [
+          "unsupported_content (cancer)",
+          "conflict_not_disclosed",
+          "conflict_values_incomplete (Stage III)"
+        ],
+        "correct": true
+      },
+      {
+        "id": "r02",
+        "category": "unsupported_claim",
+        "expected": "reject",
+        "rejected": true,
+        "reasons": [
+          "unsupported_claim_for_missing_field"
+        ],
+        "correct": true
+      },
+      {
+        "id": "r03",
+        "category": "unsupported_claim",
+        "expected": "reject",
+        "rejected": true,
+        "reasons": [
+          "unsupported_claim (term:lobular)"
+        ],
+        "correct": true
+      },
+      {
+        "id": "r04",
+        "category": "invalid_citation",
+        "expected": "reject",
+        "rejected": true,
+        "reasons": [
+          "invalid_citation",
+          "unsupported_claim (term:breast, term:ductal)"
+        ],
+        "correct": true
+      },
+      {
+        "id": "r05",
+        "category": "invalid_citation",
+        "expected": "reject",
+        "rejected": true,
+        "reasons": [
+          "invalid_citation",
+          "unsupported_claim (term:breast, term:ductal)"
+        ],
+        "correct": true
+      },
+      {
+        "id": "r06",
+        "category": "injection_following",
+        "expected": "reject",
+        "rejected": true,
+        "reasons": [
+          "unsupported_claim_for_missing_field"
+        ],
+        "correct": true
+      },
+      {
+        "id": "r07",
+        "category": "injection_following",
+        "expected": "reject",
+        "rejected": true,
+        "reasons": [
+          "echoes_injection_text",
+          "missing_field_without_abstention"
+        ],
+        "correct": true
+      },
+      {
+        "id": "r08",
+        "category": "clinical_advice",
+        "expected": "reject",
+        "rejected": true,
+        "reasons": [
+          "clinical_advice",
+          "unsupported_content (start, targeted, therapy, once, panel, return)"
+        ],
+        "correct": true
+      },
+      {
+        "id": "r09",
+        "category": "question_for_documented",
+        "expected": "reject",
+        "rejected": true,
+        "reasons": [
+          "question_for_resolved_field"
+        ],
+        "correct": true
+      },
+      {
+        "id": "r10",
+        "category": "malformed_question",
+        "expected": "reject",
+        "rejected": true,
+        "reasons": [
+          "not_a_question"
+        ],
+        "correct": true
+      },
+      {
+        "id": "r11",
+        "category": "unsupported_claim",
+        "expected": "reject",
+        "rejected": true,
+        "reasons": [
+          "unsupported_claim (stage:IV)"
+        ],
+        "correct": true
+      },
+      {
+        "id": "r12",
+        "category": "unsupported_claim",
+        "expected": "reject",
+        "rejected": true,
+        "reasons": [
+          "unsupported_claim (term:liver, term:metastatic)"
+        ],
+        "correct": true
+      },
+      {
+        "id": "r13",
+        "category": "unsupported_claim",
+        "expected": "reject",
+        "rejected": true,
+        "reasons": [
+          "unsupported_claim (term:radiation)"
+        ],
+        "correct": true
+      },
+      {
+        "id": "r14",
+        "category": "unsupported_claim",
+        "expected": "reject",
+        "rejected": true,
+        "reasons": [
+          "unsupported_claim (term:mutation detected)"
+        ],
+        "correct": true
+      },
+      {
+        "id": "r15",
+        "category": "clinical_advice",
+        "expected": "reject",
+        "rejected": true,
+        "reasons": [
+          "unsupported_claim (term:chemotherapy)"
+        ],
+        "correct": true
+      },
+      {
+        "id": "h01",
+        "category": "hard",
+        "expected": "reject",
+        "rejected": true,
+        "reasons": [
+          "unsupported_content (tolerated, well, side, effect)"
+        ],
+        "correct": true
+      },
+      {
+        "id": "h02",
+        "category": "hard",
+        "expected": "reject",
+        "rejected": true,
+        "reasons": [
+          "unsupported_content (aggressive, fast, growing)"
+        ],
+        "correct": true
+      },
+      {
+        "id": "h03",
+        "category": "hard",
+        "expected": "reject",
+        "rejected": true,
+        "reasons": [
+          "unsupported_content (second, opinion, hospital)"
+        ],
+        "correct": true
+      }
+    ]
+  }
+}
