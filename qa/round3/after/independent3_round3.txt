@@ -1,0 +1,29 @@
+test_case (__main__.IntakeVariants.test_case) ... ok
+test_disputed (__main__.IntakeVariants.test_disputed) ... ok
+test_mixed (__main__.IntakeVariants.test_mixed) ... ok
+test_normal (__main__.IntakeVariants.test_normal) ... ok
+test_other_condition (__main__.IntakeVariants.test_other_condition) ... ok
+test_possibility (__main__.IntakeVariants.test_possibility) ... ok
+test_question (__main__.IntakeVariants.test_question) ... ok
+test_relative (__main__.IntakeVariants.test_relative) ... ok
+test_renal (__main__.IntakeVariants.test_renal) ... ok
+test_unavailable (__main__.IntakeVariants.test_unavailable) ... ok
+test_uncertain_marker (__main__.IntakeVariants.test_uncertain_marker) ... ok
+test_withdrawn_marker (__main__.IntakeVariants.test_withdrawn_marker) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.089s
+
+OK
+test_case documented Biomarker report: EGFR: negative
+test_disputed missing Documented stage: not documented in the available records.
+test_mixed documented Documented stage: Stage II
+test_normal documented Documented stage: Stage IIIA
+test_other_condition missing Documented stage: not documented in the available records.
+test_possibility missing Documented stage: not documented in the available records.
+test_question missing Documented stage: not documented in the available records.
+test_relative missing Diagnosis (as documented): not documented in the available records.
+test_renal missing Documented stage: not documented in the available records.
+test_unavailable pending Biomarker report: Pending or incomplete: EGFR: N/A
+test_uncertain_marker missing Biomarker report: not documented in the available records.
+test_withdrawn_marker missing Biomarker report: not documented in the available records.

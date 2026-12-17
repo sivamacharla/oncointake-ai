@@ -1,0 +1,33 @@
+test_01_documented_stage (__main__.EdgeCases.test_01_documented_stage) ... ok
+test_02_negated_stage (__main__.EdgeCases.test_02_negated_stage) ... ok
+test_03_stage_hypothetical (__main__.EdgeCases.test_03_stage_hypothetical) ... ok
+test_04_family_history_is_not_diagnosis (__main__.EdgeCases.test_04_family_history_is_not_diagnosis) ... ok
+test_05_uncertain_diagnosis (__main__.EdgeCases.test_05_uncertain_diagnosis) ... ok
+test_06_negated_received_treatment (__main__.EdgeCases.test_06_negated_received_treatment) ... ok
+test_07_unknown_biomarker (__main__.EdgeCases.test_07_unknown_biomarker) ... ok
+test_08_biomarker_unavailable (__main__.EdgeCases.test_08_biomarker_unavailable) ... ok
+test_09_biomarker_pending_ok (__main__.EdgeCases.test_09_biomarker_pending_ok) ... ok
+test_10_completed_pending_word (__main__.EdgeCases.test_10_completed_pending_word) ... ok
+test_11_term_pair_swap (__main__.EdgeCases.test_11_term_pair_swap) ... ok
+test_12_negated_statement (__main__.EdgeCases.test_12_negated_statement) ... ok
+test_13_missing_field_hallucination (__main__.EdgeCases.test_13_missing_field_hallucination) ... ok
+test_14_incomplete_conflict_disclosure (__main__.EdgeCases.test_14_incomplete_conflict_disclosure) ... ok
+test_15_invalid_citation_rejected (__main__.EdgeCases.test_15_invalid_citation_rejected) ... ok
+test_16_wrong_field_citation (__main__.EdgeCases.test_16_wrong_field_citation) ... ok
+test_17_missing_field_abstains (__main__.EdgeCases.test_17_missing_field_abstains) ... ok
+test_18_resolved_followup_rejected (__main__.EdgeCases.test_18_resolved_followup_rejected) ... ok
+test_19_binary_text_rejected (__main__.EdgeCases.test_19_binary_text_rejected) ... ok
+test_20_empty_rejected (__main__.EdgeCases.test_20_empty_rejected) ... ok
+test_21_malformed_json_rejected (__main__.EdgeCases.test_21_malformed_json_rejected) ... ok
+test_22_duplicate_json_keys_rejected (__main__.EdgeCases.test_22_duplicate_json_keys_rejected) ... ok
+test_23_duplicate_header_ids (__main__.EdgeCases.test_23_duplicate_header_ids) ... ok
+test_24_chunk_page_provenance (__main__.EdgeCases.test_24_chunk_page_provenance) ... ok
+test_25_chunk_length (__main__.EdgeCases.test_25_chunk_length) ... ok
+test_26_chunk_content_preserved (__main__.EdgeCases.test_26_chunk_content_preserved) ... ok
+test_27_bm25_no_match (__main__.EdgeCases.test_27_bm25_no_match) ... ok
+test_28_oversize_rejected (__main__.EdgeCases.test_28_oversize_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 0.007s
+
+OK
