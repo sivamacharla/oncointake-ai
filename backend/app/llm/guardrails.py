@@ -47,7 +47,7 @@ from ..onboarding.extract import (
     normalize_stage,
     sentences,
 )
-from ..retrieval.text import tokenize
+from ..retrieval.text import STOPWORDS, TOKEN_RE, stem, tokenize
 from ..safety import detect_injection
 
 
@@ -277,8 +277,16 @@ FRAMING = frozenset(
 MAX_UNCOVERED = 0.25  # share of a statement's content words that may be absent from the cited text
 
 
-def _content_tokens(text: str) -> list[str]:
-    return [NUMBER_WORDS.get(t, t) for t in tokenize(text) if t not in FRAMING]
+def _content_words(text: str) -> dict[str, str]:
+    """A statement's content tokens, each mapped to the first word it came from (for messages)."""
+    words: dict[str, str] = {}
+    for word in TOKEN_RE.findall(text.lower()):
+        if word in STOPWORDS:
+            continue
+        token = stem(word)
+        if token not in FRAMING:
+            words.setdefault(NUMBER_WORDS.get(token, token), word)
+    return words
 
 
 def _root(token: str) -> str:
@@ -287,8 +295,8 @@ def _root(token: str) -> str:
 
 def coverage_gaps(text: str, evidence: str) -> tuple[list[str], int]:
     backed = {_root(NUMBER_WORDS.get(t, t)) for t in tokenize(evidence)}
-    content = list(dict.fromkeys(_content_tokens(text)))
-    return [t for t in content if _root(t) not in backed], len(content)
+    content = _content_words(text)
+    return [word for token, word in content.items() if _root(token) not in backed], len(content)
 
 
 # ---------------------------------------------------------------- context & checks

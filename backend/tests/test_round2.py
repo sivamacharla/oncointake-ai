@@ -11,10 +11,11 @@ import json
 import pytest
 
 from app.container import build_container
-from app.llm.guardrails import GuardrailContext, check_statement, marker_results
+from app.llm.guardrails import GuardrailContext, check_statement, coverage_gaps, marker_results
 from app.models import PatientInfo
 from app.onboarding.assertions import assess
 from app.onboarding.extract import canonical_marker, find_markers, is_placeholder
+from app.retrieval.text import tokenize
 
 from .conftest import FakeReranker, make_settings, offline_embedder
 
@@ -188,3 +189,22 @@ def test_offline_abstention_says_the_query_shared_no_word(container):
     assert any("shares no word" in w for w in res.warnings)
     worded = container.retrieval.retrieve("ONC-1006", "how many cycles of chemotherapy were given", "hybrid")
     assert not worded.no_answer and not any("shares no word" in w for w in worded.warnings)
+
+
+# ---------------------------------------------------------------- follow-up: -ing / -ed stemming
+def test_stemming_joins_ing_and_ed_forms():
+    assert tokenize("testing ordered findings") == ["test", "order", "find"]
+    assert tokenize("test order finding") == ["test", "order", "find"]
+    assert tokenize("need during string bed") == ["need", "during", "string", "bed"]  # too short to strip
+
+
+def test_query_sharing_only_a_stem_is_answered(container):
+    # 'inherited gene test' against 'BRCA1 and BRCA2 testing has been ordered' (q25 in the eval set)
+    res = container.retrieval.retrieve("ONC-1004", "inherited gene test", "hybrid")
+    assert not res.no_answer
+    assert any(h.chunk.section == "COMMENT" for h in res.hits)
+
+
+def test_coverage_reason_uses_the_statements_own_words():
+    gaps, total = coverage_gaps("Treatment was tolerated well.", "Completed four cycles of chemotherapy.")
+    assert gaps == ["tolerated", "well"] and total == 2
