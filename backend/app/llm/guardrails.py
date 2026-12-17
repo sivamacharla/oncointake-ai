@@ -35,7 +35,18 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from ..models import RESOLVED_STATUSES, Chunk, FieldName, GuardrailRejection, GuardrailReport, IntakeResult
 from ..onboarding.assertions import assess
-from ..onboarding.extract import CANCER_RE, HISTOLOGIES, MARKERS, PENDING_RE, SITES, STAGE_RE, TX_TERM_RE, normalize_stage, sentences
+from ..onboarding.extract import (
+    CANCER_RE,
+    HISTOLOGIES,
+    MARKER_NAME_RE,
+    PENDING_RE,
+    SITES,
+    STAGE_RE,
+    TX_TERM_RE,
+    find_markers,
+    normalize_stage,
+    sentences,
+)
 from ..retrieval.text import tokenize
 from ..safety import detect_injection
 
@@ -75,7 +86,7 @@ ADVICE_RE = re.compile(
     re.I,
 )
 CONFLICT_DISCLOSURE_RE = re.compile(r"\b(conflict\w*|disagree\w*|differ\w*|inconsistent|discrepan\w*|vs\.?|versus|both)\b", re.I)
-MARKER_RE = re.compile(rf"(?<![A-Za-z0-9])({MARKERS})(?![A-Za-z0-9])")
+MARKER_RE = MARKER_NAME_RE  # 'egfr' and 'EGFR' are the same marker; lower-case er/pr only on a 'marker:' line
 EXTRA_VOCAB = [
     ("chemotherapy", r"\bchemotherapy\b"),
     ("chemoimmunotherapy", r"\bchemoimmunotherapy\b"),
@@ -108,8 +119,8 @@ def claim_terms(text: str) -> set[tuple[str, str]]:
     terms: set[tuple[str, str]] = set()
     for m in STAGE_RE.finditer(text):
         terms.add(("stage", normalize_stage(m.group(1), m.group(2))))
-    for m in MARKER_RE.finditer(text):
-        terms.add(("marker", m.group(1)))
+    for name, _, _ in find_markers(text):
+        terms.add(("marker", name))
     for name, pattern in VOCAB:
         if pattern.search(text):
             terms.add(("term", name))
@@ -123,7 +134,7 @@ def is_supported(term: tuple[str, str], evidence: str) -> bool:
     if kind == "stage":
         return any(normalize_stage(m.group(1), m.group(2)) == value for m in STAGE_RE.finditer(evidence))
     if kind == "marker":
-        return bool(re.search(rf"(?<![A-Za-z0-9]){re.escape(value)}(?![A-Za-z0-9])", evidence))
+        return any(name == value for name, _, _ in find_markers(evidence))
     if kind == "term":
         pattern = next(p for n, p in VOCAB if n == value)
         return bool(pattern.search(evidence))
@@ -203,19 +214,19 @@ def marker_results(text: str) -> dict[str, set[str]]:
     """Which result each marker is given: 'EGFR: negative', 'HER2-positive', 'positive for ER'."""
     out: dict[str, set[str]] = {}
     for sentence in re.split(r"[.;\n]", text):
-        markers = list(MARKER_RE.finditer(sentence))
-        for i, m in enumerate(markers):
-            stop = markers[i + 1].start() if i + 1 < len(markers) else len(sentence)
-            window = sentence[m.end() : stop]
+        markers = find_markers(sentence)
+        for i, (name, start, end) in enumerate(markers):
+            stop = markers[i + 1][1] if i + 1 < len(markers) else len(sentence)
+            window = sentence[end:stop]
             r = RESULT_RE.search(window)
             if r and len(re.findall(r"[A-Za-z0-9]+", window[: r.start()])) <= 3:
-                out.setdefault(m.group(1), set()).add(_result_class(r))
+                out.setdefault(name, set()).add(_result_class(r))
                 continue
-            b = RESULT_BEFORE_RE.search(sentence[max(0, m.start() - 40) : m.start()])
+            b = RESULT_BEFORE_RE.search(sentence[max(0, start - 40) : start])
             if b:
                 inner = RESULT_RE.search(b.group(1))
                 if inner:
-                    out.setdefault(m.group(1), set()).add(_result_class(inner))
+                    out.setdefault(name, set()).add(_result_class(inner))
     return out
 
 

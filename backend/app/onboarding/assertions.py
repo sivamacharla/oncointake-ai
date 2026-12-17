@@ -8,7 +8,9 @@ example "Stage IV" or "breast cancer") it decides:
 
 Cues have a direction and a scope. A pre-cue ("no evidence of", "possible", "if") applies to
 targets that follow it within the same clause and a few words; a post-cue ("was ruled out",
-"is suspected", "not confirmed") applies to targets just before it. Clauses end at ';' and at
+"is suspected", "remains a possibility", "not confirmed") applies to targets just before it.
+The subject is found the same way in both directions: "mother diagnosed with breast cancer" and
+"breast cancer diagnosed in mother" / "EGFR: positive (mother only)" are both family findings. Clauses end at ';' and at
 contrast words ("but", "however", "although", ...). Hypothetical scope also ends at a comma, so
 "If stage III is confirmed, staging will be reviewed" affects only the conditional clause.
 
@@ -49,11 +51,26 @@ _UNCERTAIN_PRE = re.compile(
     r"indeterminate for|equivocal for|favou?r(?:ing|s|ed)?|versus|vs\.?)\b",
     re.I,
 )
+_DOUBT_WORDS = (
+    r"suspected|possible|probable|likely|questionable|questioned|uncertain|unclear|undetermined|indeterminate|"
+    r"equivocal|presumed|presumptive|provisional|favou?red|considered|in question|under consideration|"
+    r"being considered|not (?:yet )?(?:been )?(?:confirmed|established)"
+)
 _UNCERTAIN_POST = re.compile(
-    r"\b(?:is|was|are|were) (?:suspected|possible|probable|likely|questioned|not (?:yet )?(?:been )?confirmed)|"
+    rf"\b(?:(?:is|was|are|were|remains?|remained|seems?|appears?)(?: to be)? (?:{_DOUBT_WORDS})|"
+    r"(?:is|was|are|were|remains?|remained|represents?) (?:still )?(?:a |an )?(?:possibility|consideration|concern|"
+    r"differential(?: diagnosis)?|question|working diagnosis)|"
+    r"(?:is|was|are|were|remains?) (?:still )?(?:on|in) the differential|"
     r"(?:has|have) not (?:yet )?been confirmed|not (?:yet )?confirmed|unconfirmed|yet to be confirmed|"
-    r"to be confirmed|pending confirmation|awaiting confirmation|cannot be (?:excluded|ruled out)|"
-    r"(?:is|was|are|were) not (?:excluded|ruled out)|not excluded|not ruled out|(?:is|was) uncertain|\?"
+    r"to be (?:confirmed|determined)|pending confirmation|awaiting confirmation|cannot be (?:excluded|ruled out)|"
+    r"(?:is|was|are|were) not (?:excluded|ruled out)|not excluded|not ruled out)\b|\?",
+    re.I,
+)
+# A doubt word directly after the finding: "Stage IV possible.", "Stage III (suspected)", "stage II vs III".
+_UNCERTAIN_NEXT = re.compile(
+    r"\s*[,(\-:]?\s*(?:(?:possible|probable|likely|suspected|questionable|presumed|presumptive|provisional)"
+    r"\s*(?:[.;:)\]?]|$)|(?:versus|vs\.?)\s)",
+    re.I,
 )
 _NEGATION_PRE = re.compile(
     r"\b(?:no evidence of|no signs? of|no sign of|no|not|without|negative for|free of|absence of|absent|denies|"
@@ -76,10 +93,21 @@ _HYPOTHETICAL_PRE = re.compile(
 # Conditional cues whose scope ends at a comma ("If stage III is confirmed, ...").
 _CONDITIONAL = re.compile(r"\b(?:if|unless|whether|in case|in the event(?: that)?|should|once|assuming|provided that)\b", re.I)
 
+_RELATIVE = (
+    r"(?:mother|father|mom|dad|parents?|sister|brother|siblings?|aunt|uncle|grand(?:mother|father|parents?)|"
+    r"cousins?|daughters?|sons?|nieces?|nephews?|relatives?|family members?)"
+)
 _FAMILY = re.compile(
-    r"\b(?:family history|family hx|fhx|fh:|mother|father|mom|dad|sister|brother|siblings?|aunt|uncle|"
-    r"grand(?:mother|father|parents?)|cousins?|daughters?|sons?|nieces?|nephews?|maternal|paternal|"
-    r"relatives?|family members?)\b",
+    rf"\b(?:family history|family hx|fhx|fh:|maternal|paternal|{_RELATIVE})\b",
+    re.I,
+)
+# A relative named after the finding as the person it belongs to: "diagnosed in (her) mother",
+# "in a maternal aunt", "of his father", "(mother)", "(sister only)", "mother only".
+_FAMILY_POST = re.compile(
+    r"\b(?:in|of|for|affecting|among)\s+(?:(?:his|her|their|the|a|an|one|patient'?s|pt'?s)\s+)?"
+    rf"(?:(?:maternal|paternal)\s+)?{_RELATIVE}\b|"
+    rf"\(\s*(?:(?:his|her|their|the)\s+)?(?:(?:maternal|paternal)\s+)?(?:{_RELATIVE}|family history|fhx)\b|"
+    rf"\b{_RELATIVE}\s+only\b",
     re.I,
 )
 _OTHER_PERSON = re.compile(r"\b(?:spouse|husband|wife|partner|donor|caregiver|friend|roommate)\b", re.I)
@@ -147,7 +175,12 @@ def assess(sentence: str, start: int, end: int, *, section: str = "") -> Asserti
     before, after = sentence[left:start], sentence[end:right]
 
     subject: Subject = "patient"
-    if _FAMILY_SECTION.search(section) or _FAMILY.search(before) or re.match(r"\s*family history\b", sentence, re.I):
+    if (
+        _FAMILY_SECTION.search(section)
+        or _FAMILY.search(before)
+        or re.match(r"\s*family history\b", sentence, re.I)
+        or _first_post_cue(_FAMILY_POST, after)
+    ):
         subject = "family"
     elif _OTHER_PERSON.search(before):
         subject = "other"
@@ -157,9 +190,9 @@ def assess(sentence: str, start: int, end: int, *, section: str = "") -> Asserti
     m = _last_pre_cue(_CONDITIONAL, cond_before)
     if m:
         return Assertion("hypothetical", subject, m.group(0))
-    m = _last_pre_cue(_UNCERTAIN_PRE, before) or _first_post_cue(_UNCERTAIN_POST, after)
+    m = _last_pre_cue(_UNCERTAIN_PRE, before) or _first_post_cue(_UNCERTAIN_POST, after) or _UNCERTAIN_NEXT.match(after)
     if m:
-        return Assertion("uncertain", subject, m.group(0))
+        return Assertion("uncertain", subject, m.group(0).strip())
     m = _first_post_cue(_NEGATION_POST, after) or _last_pre_cue(_NEGATION_PRE, before)
     if m:
         return Assertion("negated", subject, m.group(0))
