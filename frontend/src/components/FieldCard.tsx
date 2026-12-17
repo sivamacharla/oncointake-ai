@@ -86,19 +86,24 @@ export function FieldCard({ field, onSaveCorrection, onClearCorrection }: Props)
         </ul>
       )}
 
-      {field.pending_items.length > 0 && (
-        <div className="stack" style={{ gap: "0.4rem" }}>
-          <h4>Pending</h4>
-          <ul className="value-list">
-            {field.pending_items.map((v) => (
-              <li key={v.value} className="value-item">
-                <div className="value-item__text">{v.value}</div>
-                <ExpandableCitations citations={v.citations} />
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
+      {[
+        { title: "Pending", items: field.pending_items.filter((v) => v.gap !== "unavailable") },
+        { title: "Not available", items: field.pending_items.filter((v) => v.gap === "unavailable") },
+      ]
+        .filter((group) => group.items.length > 0)
+        .map((group) => (
+          <div key={group.title} className="stack" style={{ gap: "0.4rem" }}>
+            <h4>{group.title}</h4>
+            <ul className="value-list" aria-label={`${field.label} ${group.title.toLowerCase()}`}>
+              {group.items.map((v) => (
+                <li key={v.value} className="value-item">
+                  <div className="value-item__text">{v.value}</div>
+                  <ExpandableCitations citations={v.citations} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
 
       {!field.correction && !editing && field.status !== "documented" && field.status !== "none_identified" && (
         <div>

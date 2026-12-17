@@ -31,7 +31,9 @@ export interface DocumentRecord {
   facility: string | null;
   pages: number | null;
   chunk_count: number;
-  source: "seed" | "upload";
+  source: "seed" | "upload" | "restored";
+  /** False when the document did not state a patient ID and was assigned by the uploader. */
+  patient_id_verified?: boolean;
   flags: string[];
   ingested_at: string;
 }
@@ -61,6 +63,9 @@ export interface RetrievalHit {
   score: number;
   chunk: Chunk;
   stages: Record<string, StageScore>;
+  /** Chunks with identical text in the same document and section, merged into this hit. */
+  duplicate_chunk_ids?: string[];
+  pages?: number[];
 }
 
 export interface RetrievalResult {
@@ -75,6 +80,10 @@ export interface RetrievalResult {
   blocked_cross_patient: number;
   embedder: string | null;
   reranker: string | null;
+  /** True when no passage passed the relevance thresholds (an off-topic query). */
+  no_answer?: boolean;
+  thresholds?: { vector_min_score?: number | null; rerank_min_score?: number | null; vector_rule?: string | null; source?: string };
+  below_threshold?: Record<string, number>;
 }
 
 export interface CompareResponse {
@@ -99,6 +108,8 @@ export interface FieldValue {
   value: string;
   normalized: string;
   citations: Citation[];
+  /** For pending_items: "pending" (requested, not back yet) or "unavailable" (listed without a result). */
+  gap?: "pending" | "unavailable" | null;
 }
 
 export interface Correction {

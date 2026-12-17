@@ -13,6 +13,7 @@ from .llm.generator import SummaryGenerator
 from .llm.providers import LLMProvider, OpenAICompatibleProvider
 from .logging_setup import get_logger, log_event
 from .onboarding.engine import OnboardingEngine
+from .persistence import StateStore
 from .retrieval.embeddings import CachedEmbedder, build_embedder
 from .retrieval.rerank import Reranker, build_reranker
 from .retrieval.service import RetrievalService
@@ -35,6 +36,7 @@ class Container:
     engine: OnboardingEngine
     generator: SummaryGenerator
     jobs: JobStore
+    state: StateStore = field(default_factory=lambda: StateStore(None))
     warnings: list[str] = field(default_factory=list)
     started_at: float = field(default_factory=time.time)
     evaluation_lock: threading.Lock = field(default_factory=threading.Lock)
@@ -92,6 +94,7 @@ def build_container(
     retrieval = RetrievalService(settings, kb, embedder, reranker, access)
     engine = OnboardingEngine(settings, kb, retrieval)
     generator = SummaryGenerator(settings, kb, llm_provider)
+    state = StateStore(settings.state_db_path)
     container = Container(
         settings=settings,
         embedder=embedder,
@@ -103,7 +106,8 @@ def build_container(
         retrieval=retrieval,
         engine=engine,
         generator=generator,
-        jobs=JobStore(),
+        jobs=JobStore(state=state),
+        state=state,
         warnings=warnings,
     )
     if seed if seed is not None else settings.seed_on_startup:
@@ -119,9 +123,47 @@ def build_container(
             reranker=reranker.name,
             vector_store=vector_store.mode,
         )
+    if state.enabled:
+        restore_state(container)
     if reranker.available and settings.warm_up_models:
         # The first cross-encoder call pays a one-off warm-up (about 3 s on CPU); pay it at startup, not on a user's request.
         started = time.perf_counter()
         reranker.score("warm-up query", ["warm-up passage"])
         log_event(log, "reranker_warmed", ms=round((time.perf_counter() - started) * 1000, 1))
     return container
+
+
+def restore_state(c: Container) -> None:
+    """Replay stored uploads through the normal pipeline, then restore corrections and jobs."""
+    from .errors import AppError
+
+    started = time.perf_counter()
+    restored = failed = 0
+    for up in c.state.uploads():
+        try:
+            result = c.ingestion.ingest(up.patient_id, up.filename, up.data, source="restored")
+        except AppError as exc:
+            # Kept on disk (not silently dropped): a rule change may have made an old upload invalid.
+            failed += 1
+            log_event(log, "restore_upload_failed", seq=up.seq, patient_id=up.patient_id, file=up.filename, code=exc.code)
+            continue
+        restored += 1
+        if result.document.doc_id != up.doc_id:
+            log_event(log, "restore_doc_id_changed", stored=up.doc_id, restored=result.document.doc_id)
+    corrections = 0
+    for patient_id, correction in c.state.corrections():
+        if c.kb.has_patient(patient_id):
+            c.kb.set_correction(patient_id, correction)
+            corrections += 1
+    interrupted = c.jobs.restore()
+    if failed:
+        c.warnings.append(f"{failed} stored upload(s) could not be restored; see the restore_upload_failed log events.")
+    log_event(
+        log,
+        "state_restored",
+        uploads=restored,
+        uploads_failed=failed,
+        corrections=corrections,
+        interrupted_jobs=interrupted,
+        ms=round((time.perf_counter() - started) * 1000, 1),
+    )

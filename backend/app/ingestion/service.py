@@ -14,7 +14,7 @@ from ..models import Chunk, DocumentRecord, IngestResult, PatientInfo
 from ..safety import INJECTION_FLAG, detect_injection
 from .chunking import chunk_pages
 from .extract import check_size, detect_format, extract_document
-from .metadata import classify_document_type, default_title, parse_date, split_header
+from .metadata import classify_document_type, default_title, identity_lines, parse_date, split_header
 from .normalize import content_fingerprint, normalize_text
 
 log = get_logger("ingestion")
@@ -66,7 +66,18 @@ class IngestionService:
         mark("extract", t0)
 
         warnings: list[str] = []
-        declared = meta.get("patient_id")
+        # Every patient ID the document states: JSON metadata, the header, and "PATIENT ID:" lines
+        # anywhere in the body (a second page, an appended note). More than one is ambiguous.
+        stated = {v for v in (extracted.meta.get("patient_id"), header.get("patient_id")) if v}
+        stated |= identity_lines("\n".join(pages))
+        if len(stated) > 1:
+            raise IngestionError(
+                422,
+                "conflicting_metadata",
+                f"The document names more than one patient ID ({', '.join(sorted(stated))}). It was not ingested.",
+                {"patient_ids": sorted(stated)},
+            )
+        declared = next(iter(stated), None)
         if declared and declared != patient_id:
             raise IngestionError(
                 422,
@@ -75,7 +86,10 @@ class IngestionService:
                 {"declared_patient_id": declared},
             )
         if not declared:
-            warnings.append(f"The document does not state a patient ID; it was assigned to {patient_id} by the uploader.")
+            warnings.append(
+                f"The document does not state a patient ID; it was assigned to {patient_id} by the uploader "
+                "and is marked as unverified."
+            )
 
         body = "\n".join(pages)
         if not body.strip():
@@ -151,6 +165,7 @@ class IngestionService:
                 pages=len(pages) if extracted.page_numbers_known else None,
                 chunk_count=len(chunks),
                 source=source,  # type: ignore[arg-type]
+                patient_id_verified=bool(declared),
                 flags=[INJECTION_FLAG] if flagged else [],
             )
             self.kb.add_document(record, chunks, vectors)

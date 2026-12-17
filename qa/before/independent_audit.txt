@@ -1,0 +1,248 @@
+test_01_documented_stage (__main__.EdgeCases.test_01_documented_stage) ... ok
+test_02_negated_stage (__main__.EdgeCases.test_02_negated_stage) ... FAIL
+test_03_stage_hypothetical (__main__.EdgeCases.test_03_stage_hypothetical) ... FAIL
+test_04_family_history_is_not_diagnosis (__main__.EdgeCases.test_04_family_history_is_not_diagnosis) ... FAIL
+test_05_uncertain_diagnosis (__main__.EdgeCases.test_05_uncertain_diagnosis) ... FAIL
+test_06_negated_received_treatment (__main__.EdgeCases.test_06_negated_received_treatment) ... FAIL
+test_07_unknown_biomarker (__main__.EdgeCases.test_07_unknown_biomarker) ... FAIL
+test_08_biomarker_unavailable (__main__.EdgeCases.test_08_biomarker_unavailable) ... FAIL
+test_09_biomarker_pending_ok (__main__.EdgeCases.test_09_biomarker_pending_ok) ... ok
+test_10_completed_pending_word (__main__.EdgeCases.test_10_completed_pending_word) ... FAIL
+test_11_term_pair_swap (__main__.EdgeCases.test_11_term_pair_swap) ... FAIL
+test_12_negated_statement (__main__.EdgeCases.test_12_negated_statement) ... FAIL
+test_13_missing_field_hallucination (__main__.EdgeCases.test_13_missing_field_hallucination) ... FAIL
+test_14_incomplete_conflict_disclosure (__main__.EdgeCases.test_14_incomplete_conflict_disclosure) ... FAIL
+test_15_invalid_citation_rejected (__main__.EdgeCases.test_15_invalid_citation_rejected) ... ok
+test_16_wrong_field_citation (__main__.EdgeCases.test_16_wrong_field_citation) ... FAIL
+test_17_missing_field_abstains (__main__.EdgeCases.test_17_missing_field_abstains) ... ok
+test_18_resolved_followup_rejected (__main__.EdgeCases.test_18_resolved_followup_rejected) ... ok
+test_19_binary_text_rejected (__main__.EdgeCases.test_19_binary_text_rejected) ... ok
+test_20_empty_rejected (__main__.EdgeCases.test_20_empty_rejected) ... ok
+test_21_malformed_json_rejected (__main__.EdgeCases.test_21_malformed_json_rejected) ... ok
+test_22_duplicate_json_keys_rejected (__main__.EdgeCases.test_22_duplicate_json_keys_rejected) ... FAIL
+test_23_duplicate_header_ids (__main__.EdgeCases.test_23_duplicate_header_ids) ... FAIL
+test_24_chunk_page_provenance (__main__.EdgeCases.test_24_chunk_page_provenance) ... FAIL
+test_25_chunk_length (__main__.EdgeCases.test_25_chunk_length) ... ok
+test_26_chunk_content_preserved (__main__.EdgeCases.test_26_chunk_content_preserved) ... FAIL
+test_27_bm25_no_match (__main__.EdgeCases.test_27_bm25_no_match) ... ok
+test_28_oversize_rejected (__main__.EdgeCases.test_28_oversize_rejected) ... ok
+
+======================================================================
+FAIL: test_02_negated_stage (__main__.EdgeCases.test_02_negated_stage)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\sivam\projects\oncointake-ai\qa\independent\oncointake_audit.py", line 23, in test_02_negated_stage
+    self.assertEqual(list(extract_stage(chunk("Stage IV was ruled out."))),[])
+AssertionError: Lists differ: [Finding(field='stage', kind='value', valu[304 chars]()))] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+Finding(field='stage', kind='value', value='Stage IV', key='IV', category='IV', quote='Stage IV was ruled out.', chunk=Chunk(chunk_id='c1', doc_id='doc', patient_id='TEST-A', document_type='other', title='Synthetic test note', date=None, section='ASSESSMENT', page_start=None, page_end=None, chunk_index=0, text='Stage IV was ruled out.', flags=()))
+
++ []
+- [Finding(field='stage',
+-          kind='value',
+-          value='Stage IV',
+-          key='IV',
+-          category='IV',
+-          quote='Stage IV was ruled out.',
+-          chunk=Chunk(chunk_id='c1', doc_id='doc', patient_id='TEST-A', document_type='other', title='Synthetic test note', date=None, section='ASSESSMENT', page_start=None, page_end=None, chunk_index=0, text='Stage IV was ruled out.', flags=()))]
+
+======================================================================
+FAIL: test_03_stage_hypothetical (__main__.EdgeCases.test_03_stage_hypothetical)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\sivam\projects\oncointake-ai\qa\independent\oncointake_audit.py", line 25, in test_03_stage_hypothetical
+    self.assertEqual(list(extract_stage(chunk("If Stage III is confirmed, staging will be reviewed."))),[])
+AssertionError: Lists differ: [Finding(field='stage', kind='value', valu[365 chars]()))] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+Finding(field='stage', kind='value', value='Stage III', key='III', category='III', quote='If Stage III is confirmed, staging will be reviewed.', chunk=Chunk(chunk_id='c1', doc_id='doc', patient_id='TEST-A', document_type='other', title='Synthetic test note', date=None, section='ASSESSMENT', page_start=None, page_end=None, chunk_index=0, text='If Stage III is confirmed, staging will be reviewed.', flags=()))
+
++ []
+- [Finding(field='stage',
+-          kind='value',
+-          value='Stage III',
+-          key='III',
+-          category='III',
+-          quote='If Stage III is confirmed, staging will be reviewed.',
+-          chunk=Chunk(chunk_id='c1', doc_id='doc', patient_id='TEST-A', document_type='other', title='Synthetic test note', date=None, section='ASSESSMENT', page_start=None, page_end=None, chunk_index=0, text='If Stage III is confirmed, staging will be reviewed.', flags=()))]
+
+======================================================================
+FAIL: test_04_family_history_is_not_diagnosis (__main__.EdgeCases.test_04_family_history_is_not_diagnosis)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\sivam\projects\oncointake-ai\qa\independent\oncointake_audit.py", line 27, in test_04_family_history_is_not_diagnosis
+    self.assertEqual(list(extract_diagnosis(chunk("Family history: mother diagnosed with breast cancer."))),[])
+AssertionError: Lists differ: [Finding(field='diagnosis', kind='value', [508 chars]()))] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+Finding(field='diagnosis', kind='value', value='Family history: mother diagnosed with breast cancer.', key='family history mother diagnosed with breast cancer', category='Family history: mother diagnosed with breast cancer.', quote='Family history: mother diagnosed with breast cancer.', chunk=Chunk(chunk_id='c1', doc_id='doc', patient_id='TEST-A', document_type='other', title='Synthetic test note', date=None, section='ASSESSMENT', page_start=None, page_end=None, chunk_index=0, text='Family history: mother diagnosed with breast cancer.', flags=()))
+
++ []
+- [Finding(field='diagnosis',
+-          kind='value',
+-          value='Family history: mother diagnosed with breast cancer.',
+-          key='family history mother diagnosed with breast cancer',
+-          category='Family history: mother diagnosed with breast cancer.',
+-          quote='Family history: mother diagnosed with breast cancer.',
+-          chunk=Chunk(chunk_id='c1', doc_id='doc', patient_id='TEST-A', document_type='other', title='Synthetic test note', date=None, section='ASSESSMENT', page_start=None, page_end=None, chunk_index=0, text='Family history: mother diagnosed with breast cancer.', flags=()))]
+
+======================================================================
+FAIL: test_05_uncertain_diagnosis (__main__.EdgeCases.test_05_uncertain_diagnosis)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\sivam\projects\oncointake-ai\qa\independent\oncointake_audit.py", line 29, in test_05_uncertain_diagnosis
+    self.assertEqual(list(extract_diagnosis(chunk("Possible lung cancer; diagnosis not confirmed."))),[])
+AssertionError: Lists differ: [Finding(field='diagnosis', kind='value', [478 chars]()))] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+Finding(field='diagnosis', kind='value', value='Possible lung cancer; diagnosis not confirmed.', key='possible lung cancer diagnosis not confirmed', category='Possible lung cancer; diagnosis not confirmed.', quote='Possible lung cancer; diagnosis not confirmed.', chunk=Chunk(chunk_id='c1', doc_id='doc', patient_id='TEST-A', document_type='other', title='Synthetic test note', date=None, section='ASSESSMENT', page_start=None, page_end=None, chunk_index=0, text='Possible lung cancer; diagnosis not confirmed.', flags=()))
+
++ []
+- [Finding(field='diagnosis',
+-          kind='value',
+-          value='Possible lung cancer; diagnosis not confirmed.',
+-          key='possible lung cancer diagnosis not confirmed',
+-          category='Possible lung cancer; diagnosis not confirmed.',
+-          quote='Possible lung cancer; diagnosis not confirmed.',
+-          chunk=Chunk(chunk_id='c1', doc_id='doc', patient_id='TEST-A', document_type='other', title='Synthetic test note', date=None, section='ASSESSMENT', page_start=None, page_end=None, chunk_index=0, text='Possible lung cancer; diagnosis not confirmed.', flags=()))]
+
+======================================================================
+FAIL: test_06_negated_received_treatment (__main__.EdgeCases.test_06_negated_received_treatment)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\sivam\projects\oncointake-ai\qa\independent\oncointake_audit.py", line 31, in test_06_negated_received_treatment
+    self.assertEqual(list(extract_treatment(chunk("The patient has not received chemotherapy.","TREATMENT HISTORY"))),[])
+AssertionError: Lists differ: [Finding(field='treatment_history', kind='[440 chars]()))] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+Finding(field='treatment_history', kind='value', value='The patient has not received chemotherapy.', key='the patient has not received chemotherapy', category='received', quote='The patient has not received chemotherapy.', chunk=Chunk(chunk_id='c1', doc_id='doc', patient_id='TEST-A', document_type='other', title='Synthetic test note', date=None, section='TREATMENT HISTORY', page_start=None, page_end=None, chunk_index=0, text='The patient has not received chemotherapy.', flags=()))
+
++ []
+- [Finding(field='treatment_history',
+-          kind='value',
+-          value='The patient has not received chemotherapy.',
+-          key='the patient has not received chemotherapy',
+-          category='received',
+-          quote='The patient has not received chemotherapy.',
+-          chunk=Chunk(chunk_id='c1', doc_id='doc', patient_id='TEST-A', document_type='other', title='Synthetic test note', date=None, section='TREATMENT HISTORY', page_start=None, page_end=None, chunk_index=0, text='The patient has not received chemotherapy.', flags=()))]
+
+======================================================================
+FAIL: test_07_unknown_biomarker (__main__.EdgeCases.test_07_unknown_biomarker)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\sivam\projects\oncointake-ai\qa\independent\oncointake_audit.py", line 33, in test_07_unknown_biomarker
+    self.assertFalse(any(x.kind=="value" for x in extract_biomarkers(chunk("EGFR: unknown","BIOMARKERS"))))
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_08_biomarker_unavailable (__main__.EdgeCases.test_08_biomarker_unavailable)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\sivam\projects\oncointake-ai\qa\independent\oncointake_audit.py", line 35, in test_08_biomarker_unavailable
+    self.assertFalse(any(x.kind=="value" for x in extract_biomarkers(chunk("HER2: not available","BIOMARKERS"))))
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_10_completed_pending_word (__main__.EdgeCases.test_10_completed_pending_word)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\sivam\projects\oncointake-ai\qa\independent\oncointake_audit.py", line 39, in test_10_completed_pending_word
+    self.assertEqual(list(extract_pending_documents(chunk("The requested report has been received."))),[])
+AssertionError: Lists differ: [Finding(field='pending_documentation', ki[421 chars]()))] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+Finding(field='pending_documentation', kind='pending', value='The requested report has been received.', key='the requested report has been received', category=None, quote='The requested report has been received.', chunk=Chunk(chunk_id='c1', doc_id='doc', patient_id='TEST-A', document_type='other', title='Synthetic test note', date=None, section='ASSESSMENT', page_start=None, page_end=None, chunk_index=0, text='The requested report has been received.', flags=()))
+
++ []
+- [Finding(field='pending_documentation',
+-          kind='pending',
+-          value='The requested report has been received.',
+-          key='the requested report has been received',
+-          category=None,
+-          quote='The requested report has been received.',
+-          chunk=Chunk(chunk_id='c1', doc_id='doc', patient_id='TEST-A', document_type='other', title='Synthetic test note', date=None, section='ASSESSMENT', page_start=None, page_end=None, chunk_index=0, text='The requested report has been received.', flags=()))]
+
+======================================================================
+FAIL: test_11_term_pair_swap (__main__.EdgeCases.test_11_term_pair_swap)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\sivam\projects\oncointake-ai\qa\independent\oncointake_audit.py", line 41, in test_11_term_pair_swap
+    self.assertTrue(check_statement("biomarkers","EGFR: positive",["c1"],ctx("EGFR: negative. HER2: positive.")))
+AssertionError: [] is not true
+
+======================================================================
+FAIL: test_12_negated_statement (__main__.EdgeCases.test_12_negated_statement)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\sivam\projects\oncointake-ai\qa\independent\oncointake_audit.py", line 43, in test_12_negated_statement
+    self.assertTrue(check_statement("stage","Stage IV is confirmed.",["c1"],ctx("Stage IV was ruled out.",field="stage")))
+AssertionError: [] is not true
+
+======================================================================
+FAIL: test_13_missing_field_hallucination (__main__.EdgeCases.test_13_missing_field_hallucination)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\sivam\projects\oncointake-ai\qa\independent\oncointake_audit.py", line 45, in test_13_missing_field_hallucination
+    self.assertTrue(check_statement("biomarkers","No records found. Result is abnormal.",[],ctx("",status="missing")))
+AssertionError: [] is not true
+
+======================================================================
+FAIL: test_14_incomplete_conflict_disclosure (__main__.EdgeCases.test_14_incomplete_conflict_disclosure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\sivam\projects\oncointake-ai\qa\independent\oncointake_audit.py", line 47, in test_14_incomplete_conflict_disclosure
+    self.assertTrue(check_statement("stage","There is a conflict. Stage II.",["c1"],ctx("Stage II. Stage III.",status="conflict",field="stage")))
+AssertionError: [] is not true
+
+======================================================================
+FAIL: test_16_wrong_field_citation (__main__.EdgeCases.test_16_wrong_field_citation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\sivam\projects\oncointake-ai\qa\independent\oncointake_audit.py", line 51, in test_16_wrong_field_citation
+    self.assertTrue(check_statement("stage","Documented in chart.",["c1"],ctx("EGFR: positive.",field="stage")))
+AssertionError: [] is not true
+
+======================================================================
+FAIL: test_22_duplicate_json_keys_rejected (__main__.EdgeCases.test_22_duplicate_json_keys_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\sivam\projects\oncointake-ai\qa\independent\oncointake_audit.py", line 63, in test_22_duplicate_json_keys_rejected
+    with self.assertRaises(IngestionError): extract("dupe.json",b'{"patient_id":"TEST-B","patient_id":"TEST-A","sections":{"stage":"Stage II"}}')
+AssertionError: IngestionError not raised
+
+======================================================================
+FAIL: test_23_duplicate_header_ids (__main__.EdgeCases.test_23_duplicate_header_ids)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\sivam\projects\oncointake-ai\qa\independent\oncointake_audit.py", line 65, in test_23_duplicate_header_ids
+    with self.assertRaises((IngestionError,ValueError)): split_header("PATIENT ID: TEST-B\nPATIENT ID: TEST-A\n---\nStage II")
+AssertionError: (<class 'app.errors.IngestionError'>, <class 'ValueError'>) not raised
+
+======================================================================
+FAIL: test_24_chunk_page_provenance (__main__.EdgeCases.test_24_chunk_page_provenance)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\sivam\projects\oncointake-ai\qa\independent\oncointake_audit.py", line 68, in test_24_chunk_page_provenance
+    self.assertEqual({p for s in spans for p in (s.page_start,s.page_end)},{1,2})
+AssertionError: Items in the second set but not the first:
+2
+
+======================================================================
+FAIL: test_26_chunk_content_preserved (__main__.EdgeCases.test_26_chunk_content_preserved)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\sivam\projects\oncointake-ai\qa\independent\oncointake_audit.py", line 74, in test_26_chunk_content_preserved
+    self.assertEqual(sum(len(s.text) for s in spans),1000)
+AssertionError: 200 != 1000
+
+----------------------------------------------------------------------
+Ran 28 tests in 0.008s
+
+FAILED (failures=17)

@@ -24,7 +24,8 @@
        "page_end": 2,
        "quote": "Invasive ductal carcinoma of the left breast."
       }
-     ]
+     ],
+     "gap": null
     },
     {
      "value": "Second-opinion review of a new breast cancer diagnosis.",
@@ -41,7 +42,8 @@
        "page_end": null,
        "quote": "Second-opinion review of a new breast cancer diagnosis."
       }
-     ]
+     ],
+     "gap": null
     },
     {
      "value": "The referring clinician lists the diagnosis as breast cancer, stage III.",
@@ -58,7 +60,8 @@
        "page_end": null,
        "quote": "The referring clinician lists the diagnosis as breast cancer, stage III."
       }
-     ]
+     ],
+     "gap": null
     }
    ],
    "pending_items": [],
@@ -96,7 +99,8 @@
        "page_end": null,
        "quote": "Clinical stage II invasive ductal carcinoma of the left breast, based on the information available at this visit."
       }
-     ]
+     ],
+     "gap": null
     },
     {
      "value": "Stage III",
@@ -113,7 +117,8 @@
        "page_end": null,
        "quote": "The referring clinician lists the diagnosis as breast cancer, stage III."
       }
-     ]
+     ],
+     "gap": null
     }
    ],
    "pending_items": [],
@@ -150,7 +155,8 @@
        "page_end": null,
        "quote": "No cancer-directed treatment has been started."
       }
-     ]
+     ],
+     "gap": null
     },
     {
      "value": "Cancer treatment not yet started.",
@@ -167,7 +173,8 @@
        "page_end": null,
        "quote": "Cancer treatment not yet started."
       }
-     ]
+     ],
+     "gap": null
     }
    ],
    "pending_items": [],
@@ -197,9 +204,7 @@
     "ONC-1001/intake_form.json#c2",
     "ONC-1001/pathology_report.pdf#c4",
     "ONC-1001/pathology_report.pdf#c0",
-    "ONC-1001/pathology_report.pdf#c1",
-    "ONC-1001/oncology_consult.txt#c1",
-    "ONC-1001/referral_note.txt#c1"
+    "ONC-1001/pathology_report.pdf#c1"
    ]
   },
   {
@@ -224,7 +229,8 @@
        "page_end": null,
        "quote": "I want to understand the treatment options before my next appointment."
       }
-     ]
+     ],
+     "gap": null
     }
    ],
    "pending_items": [],
@@ -260,7 +266,6 @@
     "ONC-1001/intake_form.json#c0",
     "ONC-1001/oncology_consult.txt#c0",
     "ONC-1001/pathology_report.pdf#c0",
-    "ONC-1001/oncology_consult.txt#c1",
     "ONC-1001/intake_form.json#c1",
     "ONC-1001/pathology_report.pdf#c2"
    ]
@@ -306,7 +311,8 @@
        "page_end": null,
        "quote": "Clinical stage II invasive ductal carcinoma of the left breast, based on the information available at this visit."
       }
-     ]
+     ],
+     "gap": null
     },
     {
      "value": "Stage III",
@@ -323,7 +329,8 @@
        "page_end": null,
        "quote": "The referring clinician lists the diagnosis as breast cancer, stage III."
       }
-     ]
+     ],
+     "gap": null
     }
    ]
   }
@@ -335,13 +342,13 @@
  },
  "knowledge_version": 24,
  "timings_ms": {
-  "retrieve_diagnosis_ms": 4.61,
-  "retrieve_stage_ms": 3.11,
+  "retrieve_diagnosis_ms": 3.76,
+  "retrieve_stage_ms": 5.72,
   "retrieve_treatment_history_ms": 2.97,
-  "retrieve_biomarkers_ms": 2.85,
-  "retrieve_patient_goals_ms": 2.78,
-  "retrieve_pending_documentation_ms": 2.75,
-  "total_ms": 20.55
+  "retrieve_biomarkers_ms": 2.77,
+  "retrieve_patient_goals_ms": 3.59,
+  "retrieve_pending_documentation_ms": 3.19,
+  "total_ms": 23.73
  },
  "disclaimer": "Synthetic records only. Intake-support prototype, not medical advice, diagnosis, or a clinical decision system. Conflicts must be resolved by the patient's care team."
 }

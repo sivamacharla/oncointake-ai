@@ -1,0 +1,15 @@
+Docker Compose stack (Qdrant 1.20.4 server, backend with ONCO_STATE_DB_PATH=/app/state/oncointake.db on volume onco_state, nginx UI)
+Run 2026-12-17, Docker Engine 29.10.1, `docker compose up --build -d` after the remediation changes.
+
+health: ok {'mode': 'sqlite', 'path': '/app/state/oncointake.db', 'uploads': 0, 'corrections': 0, 'jobs': 0}
+POST /api/patients/ONC-1006/documents (synthetic note persist_note.txt) -> job completed
+PUT  /api/patients/ONC-1006/corrections/patient_goals -> saved
+health: ok {'mode': 'sqlite', 'path': '/app/state/oncointake.db', 'uploads': 1, 'corrections': 1, 'jobs': 1}
+docker compose restart backend
+health: ok {'mode': 'sqlite', 'path': '/app/state/oncointake.db', 'uploads': 1, 'corrections': 1, 'jobs': 1}
+restored doc: [('ONC-1006/persist_note.txt', 'restored', True)]
+correction after restart: Understand options (synthetic)
+job after restart completed
+log: {"msg": "state_restored", "uploads": 1, "uploads_failed": 0, "corrections": 1, "interrupted_jobs": 0, "ms": 37.1}
+
+Stack then removed with `docker compose down -v` (the test volume held only this synthetic note).

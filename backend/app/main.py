@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import time
 import uuid
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
@@ -48,8 +49,14 @@ def create_app(
         settings, embedder=embedder, reranker=reranker, llm_provider=llm_provider, use_llm_from_settings=use_llm_from_settings
     )
 
+    @asynccontextmanager
+    async def lifespan(_app: FastAPI):
+        yield
+        container.state.close()  # flush and close the optional state database
+
     app = FastAPI(
         title="OncoIntake AI",
+        lifespan=lifespan,
         version=__version__,
         description=DESCRIPTION,
         docs_url="/api/docs",

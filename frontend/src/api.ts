@@ -31,13 +31,22 @@ export class ApiError extends Error {
 }
 
 const BASE = (import.meta.env.VITE_API_BASE as string | undefined) ?? "";
+/** Longest wait for one API call. Summaries in LLM mode are the slowest (provider timeout plus retries). */
+export const REQUEST_TIMEOUT_MS = 90_000;
 
-async function request<T>(path: string, init?: RequestInit): Promise<T> {
+async function request<T>(path: string, init?: RequestInit, timeoutMs = REQUEST_TIMEOUT_MS): Promise<T> {
   let response: Response;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
-    response = await fetch(`${BASE}${path}`, init);
+    response = await fetch(`${BASE}${path}`, { ...init, signal: controller.signal });
   } catch {
+    if (controller.signal.aborted) {
+      throw new ApiError(0, "timeout", `The OncoIntake API did not answer within ${Math.round(timeoutMs / 1000)} seconds.`);
+    }
     throw new ApiError(0, "network_error", "Cannot reach the OncoIntake API. Is the backend running on port 8010?");
+  } finally {
+    clearTimeout(timer);
   }
   const text = await response.text();
   let body: unknown = null;
@@ -62,6 +71,10 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
       err?.details ?? {},
       err?.request_id ?? response.headers.get("x-request-id"),
     );
+  }
+  if (body === null) {
+    // every endpoint answers with JSON; anything else (an HTML page from a misrouted proxy) is not data
+    throw new ApiError(response.status, "invalid_response", "The API returned an unexpected response (not JSON).", {}, response.headers.get("x-request-id"));
   }
   return body as T;
 }
@@ -94,7 +107,9 @@ export const api = {
       xhr.upload.onprogress = (e) => {
         if (e.lengthComputable && onProgress) onProgress(e.loaded / e.total);
       };
+      xhr.timeout = REQUEST_TIMEOUT_MS;
       xhr.onerror = () => reject(new ApiError(0, "network_error", "Upload failed: cannot reach the OncoIntake API."));
+      xhr.ontimeout = () => reject(new ApiError(0, "timeout", "Upload timed out before the API answered."));
       xhr.onload = () => {
         let body: unknown;
         try {
@@ -103,6 +118,10 @@ export const api = {
           body = null;
         }
         if (xhr.status >= 200 && xhr.status < 300) {
+          if (body === null) {
+            reject(new ApiError(xhr.status, "invalid_response", "The API returned an unexpected response (not JSON)."));
+            return;
+          }
           onProgress?.(1);
           resolve(body as Job);
           return;
@@ -130,10 +149,20 @@ export const api = {
 export const evaluationFileUrl = (name: "retrieval.csv" | "intake.csv" | "per_query.csv" | "results.json") =>
   `${BASE}/api/evaluation/results/${name}`;
 
-/** Polls a job until it completes or fails. Resolves with the final job either way. */
-export async function waitForJob(jobId: string, onUpdate: (job: Job) => void, intervalMs = 400, signal?: AbortSignal): Promise<Job> {
+/** Polls a job until it completes or fails. Resolves with the final job either way; gives up after maxWaitMs. */
+export async function waitForJob(
+  jobId: string,
+  onUpdate: (job: Job) => void,
+  intervalMs = 400,
+  signal?: AbortSignal,
+  maxWaitMs = 15 * 60_000,
+): Promise<Job> {
+  const deadline = Date.now() + maxWaitMs;
   for (;;) {
     if (signal?.aborted) throw new DOMException("Polling aborted", "AbortError");
+    if (Date.now() > deadline) {
+      throw new ApiError(0, "job_timeout", "The job is taking longer than expected. Its status may still change; refresh to check again.");
+    }
     const job = await api.job(jobId);
     onUpdate(job);
     if (job.status === "completed" || job.status === "failed") return job;

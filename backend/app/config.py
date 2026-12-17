@@ -32,6 +32,9 @@ class Settings(BaseSettings):
     guardrail_cases_path: Path = BACKEND_DIR / "data" / "eval" / "guardrail_cases.json"
     eval_results_dir: Path = REPO_DIR / "eval_results"
     seed_on_startup: bool = True
+    # Optional SQLite file for uploads, corrections and job records (see app/persistence.py).
+    # Unset = everything beyond the synthetic seed data is lost on restart.
+    state_db_path: Path | None = None
     warm_up_models: bool = True  # run one throwaway reranker call at startup
 
     # --- ingestion ---
@@ -63,6 +66,13 @@ class Settings(BaseSettings):
     vector_weight: float = Field(1.0, ge=0)
     bm25_k1: float = Field(1.5, ge=0)
     bm25_b: float = Field(0.75, ge=0, le=1)
+    # No-answer handling: dense and reranker scores below a calibrated floor are dropped, and a query
+    # with nothing left returns no hits. Floors come from retrieval_calibration.json (written by
+    # scripts/calibrate_retrieval.py) for the active embedder/reranker; the two settings override it.
+    relevance_thresholds_enabled: bool = True
+    retrieval_calibration_path: Path = BACKEND_DIR / "data" / "eval" / "retrieval_calibration.json"
+    vector_min_score: float | None = Field(None, ge=-1, le=1)
+    rerank_min_score: float | None = None
 
     # --- reranking ---
     reranker_enabled: bool = True
@@ -87,6 +97,8 @@ class Settings(BaseSettings):
     def _check_ranges(self) -> Settings:
         if self.chunk_overlap >= self.chunk_size:
             raise ValueError("chunk_overlap must be smaller than chunk_size")
+        if self.bm25_weight == 0 and self.vector_weight == 0:
+            raise ValueError("at least one of bm25_weight and vector_weight must be greater than 0")
         return self
 
     @property

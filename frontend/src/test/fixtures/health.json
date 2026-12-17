@@ -18,12 +18,15 @@
     "hits": 1,
     "misses": 67,
     "batches": 24,
-    "size": 67
+    "size": 67,
+    "max_size": 20000,
+    "enabled": true
    }
   },
   "reranker": {
    "name": "none",
-   "available": false
+   "available": false,
+   "cache": null
   },
   "llm": {
    "provider": "offline",
@@ -38,6 +41,9 @@
   "chunks": 68,
   "flagged_chunks": 1,
   "version": 24
+ },
+ "persistence": {
+  "mode": "memory"
  },
  "warnings": []
 }

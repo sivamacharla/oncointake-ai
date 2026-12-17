@@ -12,8 +12,9 @@
   "pages": null,
   "chunk_count": 3,
   "source": "seed",
+  "patient_id_verified": true,
   "flags": [],
-  "ingested_at": "2026-12-16T16:25:52.462592Z"
+  "ingested_at": "2026-12-16T17:55:10.180219Z"
  },
  {
   "doc_id": "ONC-1001/medication_list.json",
@@ -28,8 +29,9 @@
   "pages": null,
   "chunk_count": 3,
   "source": "seed",
+  "patient_id_verified": true,
   "flags": [],
-  "ingested_at": "2026-12-16T16:25:52.463671Z"
+  "ingested_at": "2026-12-16T17:55:10.181283Z"
  },
  {
   "doc_id": "ONC-1001/oncology_consult.txt",
@@ -44,8 +46,9 @@
   "pages": null,
   "chunk_count": 5,
   "source": "seed",
+  "patient_id_verified": true,
   "flags": [],
-  "ingested_at": "2026-12-16T16:25:52.464647Z"
+  "ingested_at": "2026-12-16T17:55:10.182273Z"
  },
  {
   "doc_id": "ONC-1001/pathology_report.pdf",
@@ -60,8 +63,9 @@
   "pages": 2,
   "chunk_count": 6,
   "source": "seed",
+  "patient_id_verified": true,
   "flags": [],
-  "ingested_at": "2026-12-16T16:25:52.594136Z"
+  "ingested_at": "2026-12-16T17:55:10.285730Z"
  },
  {
   "doc_id": "ONC-1001/referral_note.txt",
@@ -76,7 +80,8 @@
   "pages": null,
   "chunk_count": 2,
   "source": "seed",
+  "patient_id_verified": true,
   "flags": [],
-  "ingested_at": "2026-12-16T16:25:52.595130Z"
+  "ingested_at": "2026-12-16T17:55:10.285730Z"
  }
 ]

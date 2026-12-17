@@ -5,6 +5,7 @@ import re
 from datetime import date
 from pathlib import PurePath
 
+from ..errors import IngestionError
 from ..models import DOCUMENT_TYPES
 
 HEADER_RE = re.compile(r"^(PATIENT ID|DOCUMENT TYPE|DATE|TITLE|FACILITY)\s*:\s*(.+)$", re.I)
@@ -43,13 +44,31 @@ def split_header(text: str) -> tuple[dict[str, str], str]:
             break
         match = HEADER_RE.match(line)
         if match:
-            meta[HEADER_KEYS[match.group(1).upper()]] = match.group(2).strip()
+            key, value = HEADER_KEYS[match.group(1).upper()], match.group(2).strip()
+            if key in meta and meta[key] != value:
+                # Two different patient IDs (or dates, types) in one header: refuse rather than pick one.
+                raise IngestionError(
+                    422,
+                    "conflicting_metadata",
+                    f"The document header gives two different values for {match.group(1).upper()} "
+                    f"('{meta[key]}' and '{value}'). It was not ingested.",
+                    {"field": key, "values": [meta[key], value]},
+                )
+            meta[key] = value
         elif line:
             break
         i += 1
     if not meta:
         return {}, text
     return meta, "\n".join(lines[i:]).strip()
+
+
+IDENTITY_LINE = re.compile(r"^\s*PATIENT ID\s*:\s*(\S+)\s*$", re.I | re.M)
+
+
+def identity_lines(text: str) -> set[str]:
+    """Patient IDs stated anywhere in the body (later pages of a PDF, appended notes)."""
+    return {m.group(1).strip() for m in IDENTITY_LINE.finditer(text)}
 
 
 def parse_date(value: str | None) -> str | None:

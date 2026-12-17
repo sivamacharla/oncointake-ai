@@ -30,7 +30,9 @@
        "rank": 1,
        "score": 2.8031
       }
-     }
+     },
+     "duplicate_chunk_ids": [],
+     "pages": []
     },
     {
      "rank": 2,
@@ -54,7 +56,9 @@
        "rank": 2,
        "score": 2.4338
       }
-     }
+     },
+     "duplicate_chunk_ids": [],
+     "pages": []
     },
     {
      "rank": 3,
@@ -78,7 +82,9 @@
        "rank": 3,
        "score": 1.8876
       }
-     }
+     },
+     "duplicate_chunk_ids": [],
+     "pages": []
     }
    ],
    "stage_rankings": {
@@ -111,13 +117,21 @@
     ]
    },
    "timings_ms": {
-    "bm25_ms": 0.03,
-    "total_ms": 0.03
+    "bm25_ms": 0.04,
+    "total_ms": 0.04
    },
    "warnings": [],
    "blocked_cross_patient": 0,
    "embedder": "hashing-384",
-   "reranker": null
+   "reranker": null,
+   "no_answer": false,
+   "thresholds": {
+    "vector_min_score": null,
+    "rerank_min_score": null,
+    "vector_rule": "lexical_overlap",
+    "source": "calibration"
+   },
+   "below_threshold": {}
   },
   "vector": {
    "patient_id": "ONC-1001",
@@ -147,7 +161,9 @@
        "rank": 1,
        "score": 0.365
       }
-     }
+     },
+     "duplicate_chunk_ids": [],
+     "pages": []
     },
     {
      "rank": 2,
@@ -171,7 +187,9 @@
        "rank": 2,
        "score": 0.227
       }
-     }
+     },
+     "duplicate_chunk_ids": [],
+     "pages": []
     },
     {
      "rank": 3,
@@ -195,7 +213,9 @@
        "rank": 3,
        "score": 0.218
       }
-     }
+     },
+     "duplicate_chunk_ids": [],
+     "pages": []
     }
    ],
    "stage_rankings": {
@@ -298,14 +318,22 @@
     ]
    },
    "timings_ms": {
-    "embed_query_ms": 0.03,
-    "vector_ms": 1.17,
-    "total_ms": 1.2
+    "embed_query_ms": 0.04,
+    "vector_ms": 1.12,
+    "total_ms": 1.16
    },
    "warnings": [],
    "blocked_cross_patient": 0,
    "embedder": "hashing-384",
-   "reranker": null
+   "reranker": null,
+   "no_answer": false,
+   "thresholds": {
+    "vector_min_score": null,
+    "rerank_min_score": null,
+    "vector_rule": "lexical_overlap",
+    "source": "calibration"
+   },
+   "below_threshold": {}
   },
   "hybrid": {
    "patient_id": "ONC-1001",
@@ -343,7 +371,9 @@
        "rank": 1,
        "score": 0.032522
       }
-     }
+     },
+     "duplicate_chunk_ids": [],
+     "pages": []
     },
     {
      "rank": 2,
@@ -375,7 +405,9 @@
        "rank": 2,
        "score": 0.032522
       }
-     }
+     },
+     "duplicate_chunk_ids": [],
+     "pages": []
     },
     {
      "rank": 3,
@@ -407,7 +439,9 @@
        "rank": 3,
        "score": 0.031258
       }
-     }
+     },
+     "duplicate_chunk_ids": [],
+     "pages": []
     }
    ],
    "stage_rankings": {
@@ -636,14 +670,22 @@
    "timings_ms": {
     "bm25_ms": 0.03,
     "embed_query_ms": 0.02,
-    "vector_ms": 0.81,
-    "fusion_ms": 0.15,
-    "total_ms": 1.01
+    "vector_ms": 0.76,
+    "fusion_ms": 0.04,
+    "total_ms": 0.85
    },
    "warnings": [],
    "blocked_cross_patient": 0,
    "embedder": "hashing-384",
-   "reranker": null
+   "reranker": null,
+   "no_answer": false,
+   "thresholds": {
+    "vector_min_score": null,
+    "rerank_min_score": null,
+    "vector_rule": "lexical_overlap",
+    "source": "calibration"
+   },
+   "below_threshold": {}
   },
   "hybrid_rerank": {
    "patient_id": "ONC-1001",
@@ -681,7 +723,9 @@
        "rank": 1,
        "score": 0.032522
       }
-     }
+     },
+     "duplicate_chunk_ids": [],
+     "pages": []
     },
     {
      "rank": 2,
@@ -713,7 +757,9 @@
        "rank": 2,
        "score": 0.032522
       }
-     }
+     },
+     "duplicate_chunk_ids": [],
+     "pages": []
     },
     {
      "rank": 3,
@@ -745,7 +791,9 @@
        "rank": 3,
        "score": 0.031258
       }
-     }
+     },
+     "duplicate_chunk_ids": [],
+     "pages": []
     }
    ],
    "stage_rankings": {
@@ -973,17 +1021,25 @@
    },
    "timings_ms": {
     "bm25_ms": 0.02,
-    "embed_query_ms": 0.02,
-    "vector_ms": 0.74,
+    "embed_query_ms": 0.01,
+    "vector_ms": 0.77,
     "fusion_ms": 0.03,
-    "total_ms": 0.81
+    "total_ms": 0.83
    },
    "warnings": [
     "Reranker unavailable: results use RRF order."
    ],
    "blocked_cross_patient": 0,
    "embedder": "hashing-384",
-   "reranker": "none"
+   "reranker": "none",
+   "no_answer": false,
+   "thresholds": {
+    "vector_min_score": null,
+    "rerank_min_score": null,
+    "vector_rule": "lexical_overlap",
+    "source": "calibration"
+   },
+   "below_threshold": {}
   }
  }
 }

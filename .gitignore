@@ -21,6 +21,10 @@ frontend/dist/
 
 # local data
 qdrant_storage/
+state/
+*.db
+*.db-wal
+*.db-shm
 .hf_cache/
 
 # editors & OS

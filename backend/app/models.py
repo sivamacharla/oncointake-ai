@@ -71,7 +71,10 @@ class DocumentRecord(BaseModel):
     content_hash: str
     pages: int | None = None
     chunk_count: int
-    source: Literal["seed", "upload"]
+    source: Literal["seed", "upload", "restored"]
+    # True when the document itself states this patient's ID; False when the ID was assigned by the
+    # uploader and could not be checked against the document.
+    patient_id_verified: bool = False
     flags: list[str] = []
     ingested_at: datetime = Field(default_factory=utcnow)
 
@@ -98,6 +101,10 @@ class RetrievalHit(BaseModel):
     score: float
     chunk: Chunk
     stages: dict[str, StageScore] = {}
+    # Identical text repeated elsewhere in the same document (e.g. on another page). Shown once,
+    # with every location kept.
+    duplicate_chunk_ids: list[str] = []
+    pages: list[int] = []
 
 
 class RankedId(BaseModel):
@@ -118,6 +125,10 @@ class RetrievalResult(BaseModel):
     blocked_cross_patient: int = 0
     embedder: str | None = None
     reranker: str | None = None
+    # True when the query matched nothing in this patient's records above the relevance floors.
+    no_answer: bool = False
+    thresholds: dict[str, float | str | None] = {}
+    below_threshold: dict[str, int] = {}  # candidates dropped by each floor
 
 
 # ---------------------------------------------------------------- onboarding
@@ -137,6 +148,7 @@ class FieldValue(BaseModel):
     value: str
     normalized: str
     citations: list[Citation]
+    gap: Literal["pending", "unavailable"] | None = None  # set on pending_items: awaited vs recorded as unknown
 
 
 class Correction(BaseModel):

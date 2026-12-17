@@ -150,8 +150,14 @@ export default function App() {
                                 {" "}
                                 · {d.date ?? "undated"}
                                 {d.pages ? ` · ${d.pages}p` : ""}
-                                {d.source === "upload" ? " · uploaded" : ""}
+                                {d.source === "upload" ? " · uploaded" : d.source === "restored" ? " · uploaded (restored)" : ""}
                               </span>
+                              {d.patient_id_verified === false && (
+                                <span className="flag" title="The document did not state a patient ID; it was assigned to this patient by the uploader.">
+                                  {" "}
+                                  ID not stated
+                                </span>
+                              )}
                               {d.flags.length > 0 && <span className="flag"> review</span>}
                             </span>
                           </li>

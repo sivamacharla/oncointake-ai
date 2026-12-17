@@ -24,7 +24,8 @@
        "page_end": 1,
        "quote": "High-grade serous carcinoma of the right ovary."
       }
-     ]
+     ],
+     "gap": null
     },
     {
      "value": "Endometrioid carcinoma of the ovary.",
@@ -41,7 +42,8 @@
        "page_end": null,
        "quote": "Endometrioid carcinoma of the ovary."
       }
-     ]
+     ],
+     "gap": null
     }
    ],
    "pending_items": [],
@@ -97,7 +99,8 @@
        "page_end": null,
        "quote": "Patient reports that no cancer treatment has been started."
       }
-     ]
+     ],
+     "gap": null
     }
    ],
    "pending_items": [],
@@ -134,7 +137,8 @@
        "page_end": 1,
        "quote": "BRCA1 and BRCA2 testing has been ordered; results are pending."
       }
-     ]
+     ],
+     "gap": "pending"
     }
    ],
    "correction": null,
@@ -170,7 +174,8 @@
        "page_end": null,
        "quote": "I would like to learn which records are still needed before my next visit."
       }
-     ]
+     ],
+     "gap": null
     }
    ],
    "pending_items": [],
@@ -207,7 +212,8 @@
        "page_end": 1,
        "quote": "BRCA1 and BRCA2 testing has been ordered; results are pending."
       }
-     ]
+     ],
+     "gap": "pending"
     }
    ],
    "correction": null,
@@ -273,7 +279,8 @@
        "page_end": 1,
        "quote": "High-grade serous carcinoma of the right ovary."
       }
-     ]
+     ],
+     "gap": null
     },
     {
      "value": "Endometrioid carcinoma of the ovary.",
@@ -290,7 +297,8 @@
        "page_end": null,
        "quote": "Endometrioid carcinoma of the ovary."
       }
-     ]
+     ],
+     "gap": null
     }
    ]
   }
@@ -315,13 +323,13 @@
  },
  "knowledge_version": 24,
  "timings_ms": {
-  "retrieve_diagnosis_ms": 2.9,
-  "retrieve_stage_ms": 2.48,
-  "retrieve_treatment_history_ms": 2.27,
-  "retrieve_biomarkers_ms": 2.34,
-  "retrieve_patient_goals_ms": 2.34,
-  "retrieve_pending_documentation_ms": 2.78,
-  "total_ms": 15.57
+  "retrieve_diagnosis_ms": 2.94,
+  "retrieve_stage_ms": 2.55,
+  "retrieve_treatment_history_ms": 2.37,
+  "retrieve_biomarkers_ms": 2.47,
+  "retrieve_patient_goals_ms": 3.29,
+  "retrieve_pending_documentation_ms": 2.89,
+  "total_ms": 17.27
  },
  "disclaimer": "Synthetic records only. Intake-support prototype, not medical advice, diagnosis, or a clinical decision system. Conflicts must be resolved by the patient's care team."
 }

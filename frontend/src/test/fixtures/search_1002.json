@@ -34,7 +34,9 @@
      "rank": 1,
      "score": 0.032787
     }
-   }
+   },
+   "duplicate_chunk_ids": [],
+   "pages": []
   },
   {
    "rank": 2,
@@ -66,7 +68,9 @@
      "rank": 2,
      "score": 0.032258
     }
-   }
+   },
+   "duplicate_chunk_ids": [],
+   "pages": []
   },
   {
    "rank": 3,
@@ -98,7 +102,11 @@
      "rank": 3,
      "score": 0.031746
     }
-   }
+   },
+   "duplicate_chunk_ids": [],
+   "pages": [
+    1
+   ]
   }
  ],
  "stage_rankings": {
@@ -246,13 +254,21 @@
  },
  "timings_ms": {
   "bm25_ms": 0.03,
-  "embed_query_ms": 0.08,
-  "vector_ms": 0.91,
-  "fusion_ms": 0.02,
-  "total_ms": 1.04
+  "embed_query_ms": 0.09,
+  "vector_ms": 1.1,
+  "fusion_ms": 0.03,
+  "total_ms": 1.25
  },
  "warnings": [],
  "blocked_cross_patient": 0,
  "embedder": "hashing-384",
- "reranker": null
+ "reranker": null,
+ "no_answer": false,
+ "thresholds": {
+  "vector_min_score": null,
+  "rerank_min_score": null,
+  "vector_rule": "lexical_overlap",
+  "source": "calibration"
+ },
+ "below_threshold": {}
 }

@@ -1,0 +1,92 @@
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_01_unrelated_query_no_hits (__main__.TestIntegration.test_01_unrelated_query_no_hits) ... FAIL
+test_02_zero_vector_weight (__main__.TestIntegration.test_02_zero_vector_weight) ... FAIL
+test_03_zero_cache_disables_caching (__main__.TestIntegration.test_03_zero_cache_disables_caching) ... FAIL
+test_04_conflicting_patient_header (__main__.TestIntegration.test_04_conflicting_patient_header) ... FAIL
+test_05_scope_all_four_strategies (__main__.TestIntegration.test_05_scope_all_four_strategies) ... ok
+test_06_invalid_request_bounds (__main__.TestIntegration.test_06_invalid_request_bounds) ... ok
+test_07_negated_stage_ingestion_end_to_end (__main__.TestIntegration.test_07_negated_stage_ingestion_end_to_end) ... FAIL
+test_08_unrelated_new_result_keeps_pending_marker (__main__.TestIntegration.test_08_unrelated_new_result_keeps_pending_marker) ... FAIL
+test_09_same_marker_later_result_resolves_pending (__main__.TestIntegration.test_09_same_marker_later_result_resolves_pending) ... ok
+test_10_duplicate_rankings_ndcg_bounded (__main__.TestIntegration.test_10_duplicate_rankings_ndcg_bounded) ... FAIL
+
+======================================================================
+FAIL: test_01_unrelated_query_no_hits (__main__.TestIntegration.test_01_unrelated_query_no_hits)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/oncointake_integration_audit.py", line 23, in test_01_unrelated_query_no_hits
+    self.assertEqual(r.json()["hits"],[])
+AssertionError: Lists differ: [{'rank': 1, 'score': 0.016393, 'chunk': {[2631 chars]5}}}] != []
+
+First list contains 5 additional elements.
+First extra element 0:
+{'rank': 1, 'score': 0.016393, 'chunk': {'chunk_id': 'ONC-1001/pathology_report.pdf#c1', 'doc_id': 'ONC-1001/pathology_report.pdf', 'patient_id': 'ONC-1001', 'document_type': 'pathology_report', 'title': 'Surgical Pathology Report', 'date': '2026-10-02', 'section': 'CLINICAL HISTORY', 'page_start': 1, 'page_end': 1, 'chunk_index': 1, 'text': 'Palpable left breast mass identified on screening imaging.', 'flags': []}, 'stages': {'vector': {'rank': 1, 'score': 0.0563}, 'rrf': {'rank': 1, 'score': 0.016393}}}
+
+Diff is 3703 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_02_zero_vector_weight (__main__.TestIntegration.test_02_zero_vector_weight)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/oncointake_integration_audit.py", line 26, in test_02_zero_vector_weight
+    self.assertEqual([x[0] for x in result],["a"])
+AssertionError: Lists differ: ['a', 'b'] != ['a']
+
+First list contains 1 additional elements.
+First extra element 1:
+'b'
+
+- ['a', 'b']
++ ['a']
+
+======================================================================
+FAIL: test_03_zero_cache_disables_caching (__main__.TestIntegration.test_03_zero_cache_disables_caching)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/oncointake_integration_audit.py", line 30, in test_03_zero_cache_disables_caching
+    self.assertEqual(cache.stats()["size"],0)
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_04_conflicting_patient_header (__main__.TestIntegration.test_04_conflicting_patient_header)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/oncointake_integration_audit.py", line 33, in test_04_conflicting_patient_header
+    self.assertEqual(job["status"],"failed")
+AssertionError: 'completed' != 'failed'
+- completed
++ failed
+
+
+======================================================================
+FAIL: test_07_negated_stage_ingestion_end_to_end (__main__.TestIntegration.test_07_negated_stage_ingestion_end_to_end)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/oncointake_integration_audit.py", line 50, in test_07_negated_stage_ingestion_end_to_end
+    self.assertFalse(any(v["value"]=="Stage IV" for v in f["values"]))
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_08_unrelated_new_result_keeps_pending_marker (__main__.TestIntegration.test_08_unrelated_new_result_keeps_pending_marker)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/oncointake_integration_audit.py", line 62, in test_08_unrelated_new_result_keeps_pending_marker
+    self.assertEqual(field.status,"pending")
+AssertionError: 'documented' != 'pending'
+- documented
++ pending
+
+
+======================================================================
+FAIL: test_10_duplicate_rankings_ndcg_bounded (__main__.TestIntegration.test_10_duplicate_rankings_ndcg_bounded)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/oncointake_integration_audit.py", line 76, in test_10_duplicate_rankings_ndcg_bounded
+    self.assertLessEqual(ndcg_at_k(["a","a"],{"a"},2),1.0)
+AssertionError: 1.6309297535714575 not less than or equal to 1.0
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.295s
+
+FAILED (failures=7)

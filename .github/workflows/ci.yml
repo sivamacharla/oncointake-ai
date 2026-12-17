@@ -31,6 +31,12 @@ jobs:
       # Default tests use the hashing embedder, in-memory Qdrant, a fake reranker and mocked LLM
       # transports: no model downloads, no network, no API keys.
       - run: pytest -q
+      # The independent QA suites run exactly as delivered (checksums pinned in SHA256SUMS).
+      - name: Independent QA edge-case suites (unchanged)
+        run: |
+          (cd ../qa/independent && sha256sum -c SHA256SUMS)
+          python -I ../qa/independent/oncointake_audit.py
+          python -I ../qa/independent/oncointake_integration_audit.py
       - name: Offline evaluation smoke run (hashing embedder, no reranker)
         run: python scripts/run_eval.py --embedding-backend hashing --no-reranker --out "$RUNNER_TEMP/eval"
 

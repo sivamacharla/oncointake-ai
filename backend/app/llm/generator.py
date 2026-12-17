@@ -151,10 +151,11 @@ class SummaryGenerator:
             latency_ms=_ms(started),
             note="Model-written items passed citation, support, abstention and safety checks. Items marked deterministic were backfilled.",
         )
-        with self._lock:
-            self._cache[cache_key] = result
-            while len(self._cache) > max(self.settings.llm_cache_size, 1):
-                self._cache.popitem(last=False)
+        if self.settings.llm_cache_size > 0:  # 0 disables the response cache
+            with self._lock:
+                self._cache[cache_key] = result
+                while len(self._cache) > self.settings.llm_cache_size:
+                    self._cache.popitem(last=False)
         return result
 
     def _fallback(

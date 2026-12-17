@@ -11,7 +11,8 @@ The author wrote all of it, for this project, on top of the six synthetic patien
 | Retrieval queries | 41: 19 keyword, 18 paraphrase, 4 multi-concept | Relevant `doc_id::SECTION` pairs. A hit counts if any chunk of a relevant section is retrieved; duplicate chunks of one section count once |
 | Leakage probes | 7 | Queries aimed at *another* patient's distinctive content. Any hit from a different patient counts as leakage |
 | Intake expectations | 6 patients × 6 fields = 36 | Expected status per field, plus expected normalised stage values |
-| Guardrail cases | 29 simulated model outputs | `accept` or `reject`: 11 valid, 15 to reject (unsupported claim, invalid or cross-patient citation, injection-following, advice, undisclosed conflict, question about a documented field, malformed question), and 3 **hard** cases to reject that a lexical checker is expected to miss |
+| Guardrail cases | 29 simulated model outputs | `accept` or `reject`: 11 valid, 15 to reject (unsupported claim, invalid or cross-patient citation, injection-following, advice, undisclosed conflict, question about a documented field, malformed question), and 3 **hard** cases to reject whose terms all appear in the cited text but whose claims do not (a term-only checker misses them) |
+| No-answer queries | 16 off-topic queries | Gibberish and everyday questions that no record answers. `split: calibration` (8) sets the relevance floors; `split: test` (8) is held out and only used to measure abstention |
 
 The scenarios are built to exercise specific behaviour. ONC-1001 has a stage conflict and no biomarkers. ONC-1002 has pending results. ONC-1003 is fully documented. ONC-1004 has a histology conflict and a prompt-injection message. ONC-1005 has sparse records and a duplicate. ONC-1006 has a treatment contradiction.
 
@@ -28,6 +29,8 @@ The scenarios are built to exercise specific behaviour. ONC-1001 has a stage con
 - **Citation accuracy:** every citation in every intake field quotes text that appears verbatim in the cited chunk, and that chunk belongs to the same patient.
 - **Deterministic unsupported-claim rate:** offline summary statements that fail the same guardrail checks used for model output.
 - **Guardrail rejection precision and recall:** "positive" means the case should be rejected.
+- **No-answer abstention rate:** the share of held-out off-topic queries that return no hits (`no_answer: true`). **Answerable false abstentions:** labelled queries that returned no hits. The floors come from `scripts/calibrate_retrieval.py`, which picks a rule per model by Youden's J on the answerable queries and the calibration half; it never sees the test half.
+- **Ranked lists are de-duplicated** before scoring, and k must be at least 1, so P@k, R@k, MRR and nDCG@k stay within 0–1.
 
 ## Reproduce
 
@@ -53,4 +56,5 @@ You can also use **Run evaluation** in the dashboard, or `POST /api/evaluation/r
 
 - They can show how this pipeline behaves on these scenarios, and compare strategies *on this set*.
 - They cannot support claims about clinical accuracy, real-world documents, or statistically significant differences between strategies. With 41 queries, one query changes MRR by up to 0.024.
-- The guardrail numbers describe hand-written outputs, not a real model's behaviour. No live LLM was evaluated.
+- The guardrail numbers describe hand-written outputs, not a real model's behaviour. No live LLM was evaluated. Since the QA fixes all 29 cases are classified correctly, but the 3 hard cases were known before the coverage check was written, so that is not an unbiased estimate.
+- **After the QA fixes (2026-12-16).** Turning the relevance floors off reproduces the earlier real-model retrieval numbers exactly (`qa/after/eval_threshold_ablation_real_models.json`); the floors raised hybrid MRR from 0.862 to 0.867 and hybrid + rerank from 0.907 to 0.926. The offline hashing baseline lost paraphrase recall to its lexical gate (vector MRR 0.783 to 0.736). Intake metrics did not change. The earlier Docker-run check above predates these fixes.

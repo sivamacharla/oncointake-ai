@@ -4,6 +4,10 @@ Sections start at an all-caps header line ending in ':' (e.g. "FINAL DIAGNOSIS:"
 header. A chunk never spans two sections, so every chunk has one section label for citations.
 Long sections are split on line, then sentence, then character boundaries, carrying up to
 `overlap` characters of trailing sentences into the next chunk.
+
+Every span is kept, including repeated identical text (a footer on every page, a section copied
+twice): dropping repeats here would erase the page numbers of the later copies and lose content.
+Repeats are collapsed later, where results are shown (RetrievalService), with all pages listed.
 """
 from __future__ import annotations
 
@@ -113,13 +117,6 @@ def chunk_section(section: Section, chunk_size: int, overlap: int) -> list[Chunk
 
 
 def chunk_pages(pages: list[tuple[int | None, str]], chunk_size: int, overlap: int) -> list[ChunkSpan]:
-    spans: list[ChunkSpan] = []
-    seen: set[tuple[str, str]] = set()
-    for section in split_sections(pages):
-        for span in chunk_section(section, chunk_size, overlap):
-            key = (span.section, span.text)
-            if key in seen:  # identical repeated block inside one document
-                continue
-            seen.add(key)
-            spans.append(span)
-    return spans
+    if chunk_size <= 0 or overlap < 0 or overlap >= chunk_size:
+        raise ValueError("chunk_size must be positive and overlap must be in [0, chunk_size)")
+    return [span for section in split_sections(pages) for span in chunk_section(section, chunk_size, overlap)]

@@ -1,4 +1,4 @@
-import { Fragment, useState, type FormEvent } from "react";
+import { Fragment, useEffect, useRef, useState, type FormEvent } from "react";
 import { api } from "../api";
 import { formatPages, ms } from "../format";
 import type { CompareResponse, PatientSummary, RetrievalHit, RetrievalResult, Strategy } from "../types";
@@ -29,25 +29,40 @@ export function RetrievalDebugger({ patients, patientId, onPatientChange }: Prop
   const [error, setError] = useState<unknown>(null);
   const [busy, setBusy] = useState(false);
 
+  // Each request gets a number; a response is shown only if no newer request (or patient switch) happened since.
+  const latest = useRef(0);
+  useEffect(() => {
+    latest.current += 1;
+    setResult(null);
+    setComparison(null);
+    setError(null);
+    setBusy(false);
+  }, [patientId]);
+
   async function run(kind: "search" | "compare", q = query) {
     if (!q.trim()) {
       setError(new Error("Enter a query."));
       return;
     }
+    const id = ++latest.current;
     setBusy(true);
     setError(null);
     try {
       if (kind === "search") {
-        setResult(await api.search(patientId, q, strategy, topK));
+        const r = await api.search(patientId, q, strategy, topK);
+        if (id !== latest.current) return;
+        setResult(r);
         setComparison(null);
       } else {
-        setComparison(await api.compare(patientId, q, topK));
+        const r = await api.compare(patientId, q, topK);
+        if (id !== latest.current) return;
+        setComparison(r);
         setResult(null);
       }
     } catch (err) {
-      setError(err);
+      if (id === latest.current) setError(err);
     } finally {
-      setBusy(false);
+      if (id === latest.current) setBusy(false);
     }
   }
 
@@ -164,7 +179,11 @@ function SearchResult({ result, busy }: { result: RetrievalResult; busy: boolean
         </p>
       ))}
       {result.hits.length === 0 ? (
-        <p className="empty">No passages matched this query for this patient.</p>
+        <p className="empty">
+          {result.no_answer
+            ? "No answer: nothing in this patient's records was relevant enough to show. Unrelated passages are withheld rather than ranked."
+            : "No passages matched this query for this patient."}
+        </p>
       ) : (
         <div className="table-wrap">
           <table className="data">
@@ -188,7 +207,10 @@ function SearchResult({ result, busy }: { result: RetrievalResult; busy: boolean
                       <div>
                         <strong>{h.chunk.title}</strong> · {h.chunk.section}
                         {h.chunk.date ? ` · ${h.chunk.date}` : ""}
-                        {formatPages(h.chunk.page_start, h.chunk.page_end)}{" "}
+                        {h.pages && h.pages.length > 1 ? ` · pages ${h.pages.join(", ")}` : formatPages(h.chunk.page_start, h.chunk.page_end)}
+                        {h.duplicate_chunk_ids && h.duplicate_chunk_ids.length > 0 && (
+                          <span className="muted"> · {h.duplicate_chunk_ids.length + 1} identical passages merged</span>
+                        )}{" "}
                         {h.chunk.flags.includes("possible_prompt_injection") && <span className="flag">held for review</span>}
                       </div>
                       <div className="tiny muted mono">{h.chunk.chunk_id}</div>
@@ -221,7 +243,8 @@ function SearchResult({ result, busy }: { result: RetrievalResult; busy: boolean
       )}
       <p className="tiny muted" style={{ marginTop: "0.5rem" }}>
         Stage columns show where each passage ranked in that stage (and its score). RRF fuses the BM25 and vector ranks; the reranker reorders the
-        fused candidates.
+        fused candidates. Passages are retrieval candidates ranked by relevance to the query, not confirmed facts: the intake view applies its
+        extraction rules and citations on top of them.
       </p>
     </section>
   );
