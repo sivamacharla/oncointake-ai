@@ -59,7 +59,9 @@ def run_evaluation(
     k = k or int(dataset.get("k", settings.top_k))
 
     step("building_fresh_index", 5)
-    eval_settings = settings.model_copy(update={"qdrant_collection": f"{settings.qdrant_collection}_eval_{uuid.uuid4().hex[:6]}"})
+    eval_settings = settings.model_copy(
+        update={"qdrant_collection": f"{settings.qdrant_collection}_eval_{uuid.uuid4().hex[:6]}", "state_db_path": None}
+    )
     c = build_container(eval_settings, embedder=embedder, reranker=reranker, use_llm_from_settings=False, seed=True)
     try:
         return _run(c, settings, dataset, guard_cases, embedder, reranker, strategies, k, step, write, out_dir)
@@ -109,6 +111,7 @@ def _run(c, settings, dataset, guard_cases, embedder, reranker, strategies, k, s
                 "hit_at_1": 1.0 if ranked[:1] and ranked[0] in rel else 0.0,
                 "latency_ms": ms,
                 "cross_patient_hits": leaked,
+                "no_answer": res.no_answer,
                 "top_results": " | ".join(ranked),
             }
             rows.append(row)
@@ -118,6 +121,23 @@ def _run(c, settings, dataset, guard_cases, embedder, reranker, strategies, k, s
         for lq in dataset.get("leakage_queries", []):
             res = c.retrieval.retrieve(lq["patient_id"], lq["query"], strategy, settings.candidate_k)
             leak_probe_hits += sum(h.chunk.patient_id != lq["patient_id"] for h in res.hits) + res.blocked_cross_patient
+        # No-answer behaviour: off-topic queries should return nothing. Only the held-out 'test' split
+        # is a fair measure; the 'calibration' split set the thresholds and is reported for reference.
+        no_answer: dict[str, Any] = {}
+        for split in ("test", "calibration"):
+            probes = [q for q in dataset.get("no_answer_queries", []) if q.get("split") == split]
+            abstained = []
+            for q in probes:
+                res = c.retrieval.retrieve(q["patient_id"], q["query"], strategy, k)
+                if res.no_answer:
+                    abstained.append(q["id"])
+            no_answer[split] = {
+                "queries": len(probes),
+                "abstained": len(abstained),
+                "abstention_rate": _r(len(abstained) / len(probes)) if probes else None,
+                "answered_ids": [q["id"] for q in probes if q["id"] not in abstained],
+            }
+        false_abstentions = [r["query_id"] for r in rows if r["no_answer"]]
         latencies = [r["latency_ms"] for r in rows]
         by_type: dict[str, dict[str, float]] = {}
         for qtype in sorted({r["type"] for r in rows}):
@@ -141,6 +161,9 @@ def _run(c, settings, dataset, guard_cases, embedder, reranker, strategies, k, s
             "cross_patient_hits": leak_total,
             "leakage_probe_queries": len(dataset.get("leakage_queries", [])),
             "leakage_probe_hits": leak_probe_hits,
+            "no_answer_test_abstention_rate": no_answer["test"]["abstention_rate"],
+            "answerable_false_abstentions": len(false_abstentions),
+            "no_answer": {**no_answer, "answerable_false_abstention_ids": false_abstentions},
             "by_query_type": by_type,
         }
 
@@ -215,6 +238,7 @@ def _run(c, settings, dataset, guard_cases, embedder, reranker, strategies, k, s
         "k": k,
         "embedder": {"name": embedder.name, "kind": embedder.kind},
         "reranker": {"name": reranker.name, "available": reranker.available},
+        "relevance_thresholds": c.retrieval.thresholds(),
         "settings": {
             "candidate_k": settings.candidate_k,
             "rrf_k": settings.rrf_k,
@@ -233,6 +257,7 @@ def _run(c, settings, dataset, guard_cases, embedder, reranker, strategies, k, s
             "retrieval_queries": len(queries),
             "query_types": {t: sum(q["type"] == t for q in queries) for t in sorted({q["type"] for q in queries})},
             "leakage_probes": len(dataset.get("leakage_queries", [])),
+            "no_answer_queries": {s: sum(q.get("split") == s for q in dataset.get("no_answer_queries", [])) for s in ("calibration", "test")},
             "intake_fields_labelled": sum(len(v) for v in expectations.values()),
             "guardrail_cases": len(guard_cases),
         },
@@ -246,6 +271,8 @@ def _run(c, settings, dataset, guard_cases, embedder, reranker, strategies, k, s
             "Latency is wall-clock time on the machine above, CPU only, after one warm-up query per strategy. "
             "The query-embedding and rerank-score caches are cleared before each strategy, so cached work does not favour later strategies.",
             "Guardrail cases are hand-written simulated model outputs, not outputs of a real LLM.",
+            "No-answer: the relevance floors were fitted on the 'calibration' no-answer queries and the answerable queries; "
+            "only the held-out 'test' no-answer queries measure abstention fairly, and 8 queries is a very small sample.",
         ],
     }
     results = {
@@ -316,7 +343,8 @@ def write_results(results: dict[str, Any], per_query: list[dict[str, Any]], out_
     (out_dir / RESULT_FILES["json"]).write_text(json.dumps(results, indent=2), encoding="utf-8")
 
     retrieval_cols = ["strategy", "queries", "precision_at_k", "recall_at_k", "mrr", "ndcg_at_k", "hit_rate_at_1",
-                      "latency_ms_mean", "latency_ms_p50", "latency_ms_p95", "cross_patient_hits", "leakage_probe_hits"]
+                      "latency_ms_mean", "latency_ms_p50", "latency_ms_p95", "cross_patient_hits", "leakage_probe_hits",
+                      "no_answer_test_abstention_rate", "answerable_false_abstentions"]
     with (out_dir / RESULT_FILES["retrieval_csv"]).open("w", newline="", encoding="utf-8") as fh:
         writer = csv.writer(fh)
         writer.writerow(retrieval_cols + ["k", "embedder", "reranker"])
@@ -336,7 +364,7 @@ def write_results(results: dict[str, Any], per_query: list[dict[str, Any]], out_
                              m["citation_accuracy"], m["deterministic_unsupported_claim_rate"], m["intake_latency_ms_mean"], m["intake_latency_ms_p95"]])
 
     cols = ["strategy", "query_id", "patient_id", "type", "query", "precision_at_k", "recall_at_k", "mrr", "ndcg_at_k", "hit_at_1",
-            "latency_ms", "cross_patient_hits", "top_results"]
+            "latency_ms", "cross_patient_hits", "no_answer", "top_results"]
     with (out_dir / RESULT_FILES["per_query_csv"]).open("w", newline="", encoding="utf-8") as fh:
         writer = csv.DictWriter(fh, fieldnames=cols)
         writer.writeheader()

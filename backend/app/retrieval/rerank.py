@@ -40,6 +40,8 @@ class CrossEncoderReranker:
     def __init__(self, model_name: str, batch_size: int = 32, cache_size: int = 20000):
         from sentence_transformers import CrossEncoder
 
+        if cache_size < 0:
+            raise ValueError("cache_size must be >= 0 (0 disables the cache)")
         self.name = model_name
         self.batch_size = batch_size
         self.cache_size = cache_size

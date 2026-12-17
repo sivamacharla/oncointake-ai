@@ -1,0 +1,75 @@
+{
+  "generated_at": "2026-12-16T17:42:09+00:00",
+  "dataset": "eval_dataset.json",
+  "method": "Measure no-answer rules for retrieval and write data/eval/retrieval_calibration.json.\n\nDense retrieval always returns its top k, so an unrelated query gets \"results\". This script\ndecides, per model, how to recognise a query that has no answer in a patient's records. It uses\nthe synthetic evaluation set:\n\n  answerable    every labelled retrieval query and its relevant sections\n  unanswerable  the CALIBRATION half of no_answer_queries (the 'test' half is held out and only\n                used by the evaluation)\n\nCandidate rules for an embedder:\n  cosine_floor    drop dense candidates below a cosine floor. ceiling = lowest relevant-section\n                  score minus a margin (so no labelled relevant passage is lost); floor = highest\n                  unanswerable top score plus a margin. threshold = floor if floor <= ceiling,\n                  else ceiling (recall wins).\n  lexical_overlap keep dense candidates only if the query shares at least one content word with\n                  the patient's records. Meant for the hashing embedder, which is lexical: its\n                  cosine is noise when no word is shared.\nThe rule with the higher Youden's J (answerable queries kept + unanswerable queries rejected - 1)\non the calibration half is used. For the reranker only a score floor is tried; it is used only if\nit rejects at least half of the unanswerable queries without losing a relevant passage.",
+  "embedders": {
+    "hashing-384": {
+      "rule": "lexical_overlap",
+      "vector_min_score": null,
+      "min_shared_terms": 1,
+      "candidates": {
+        "cosine_floor": {
+          "threshold": -0.1178,
+          "answerable_queries_kept": 1.0,
+          "relevant_sections_kept": 1.0,
+          "unanswerable_rejected": 0.0,
+          "youden_j": 0.0,
+          "separable": false,
+          "relevant_min": -0.1078,
+          "relevant_median": 0.2361,
+          "unanswerable_max": 0.2094,
+          "unanswerable_median": 0.0868
+        },
+        "lexical_overlap": {
+          "min_shared_terms": 1,
+          "answerable_queries_kept": 0.8537,
+          "unanswerable_rejected": 0.875,
+          "youden_j": 0.7287
+        }
+      }
+    },
+    "sentence-transformers/all-MiniLM-L6-v2": {
+      "rule": "cosine_floor",
+      "vector_min_score": 0.1898,
+      "min_shared_terms": null,
+      "candidates": {
+        "cosine_floor": {
+          "threshold": 0.1898,
+          "answerable_queries_kept": 1.0,
+          "relevant_sections_kept": 1.0,
+          "unanswerable_rejected": 0.875,
+          "youden_j": 0.875,
+          "separable": false,
+          "relevant_min": 0.1998,
+          "relevant_median": 0.4684,
+          "unanswerable_max": 0.2967,
+          "unanswerable_median": 0.1068
+        },
+        "lexical_overlap": {
+          "min_shared_terms": 1,
+          "answerable_queries_kept": 0.8537,
+          "unanswerable_rejected": 0.875,
+          "youden_j": 0.7287
+        }
+      }
+    }
+  },
+  "rerankers": {
+    "cross-encoder/ms-marco-MiniLM-L-6-v2": {
+      "rerank_min_score": null,
+      "stats": {
+        "threshold": -11.8879,
+        "answerable_queries_kept": 1.0,
+        "relevant_sections_kept": 1.0,
+        "unanswerable_rejected": 0.0,
+        "youden_j": 0.0,
+        "separable": false,
+        "relevant_min": -11.3879,
+        "relevant_median": -0.4364,
+        "unanswerable_max": -10.6092,
+        "unanswerable_median": -11.1572
+      },
+      "note": "Not used: the cross-encoder scores of relevant and off-topic queries overlap."
+    }
+  }
+}

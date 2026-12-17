@@ -85,9 +85,16 @@ class SentenceTransformerEmbedder:
 
 
 class CachedEmbedder:
-    """LRU cache in front of any embedder. Only texts not already cached are embedded, in batches."""
+    """LRU cache in front of any embedder. Only texts not already cached are embedded, in batches.
+
+    max_size is the maximum number of cached vectors; 0 disables caching (every text is embedded).
+    """
 
     def __init__(self, inner: Embedder, max_size: int = 20_000, batch_size: int = 32):
+        if max_size < 0:
+            raise ValueError("max_size must be >= 0 (0 disables the cache)")
+        if batch_size < 1:
+            raise ValueError("batch_size must be >= 1")
         self.inner = inner
         self.name = inner.name
         self.kind = inner.kind
@@ -105,6 +112,18 @@ class CachedEmbedder:
         return hashlib.sha1(text.encode("utf-8")).hexdigest()
 
     def embed(self, texts: list[str]) -> np.ndarray:
+        if not texts:
+            return np.zeros((0, self.dim), dtype=np.float32)
+        if self.max_size == 0:  # cache disabled: embed unique texts in batches, store nothing
+            unique = list(dict.fromkeys(texts))
+            vectors: dict[str, np.ndarray] = {}
+            for start in range(0, len(unique), self.batch_size):
+                batch = unique[start : start + self.batch_size]
+                self.batches += 1
+                vectors.update(zip(batch, self.inner.embed(batch)))
+            with self._lock:
+                self.misses += len(texts)
+            return np.stack([vectors[t] for t in texts])
         keys = [self._key(t) for t in texts]
         missing: dict[str, str] = {}
         with self._lock:
@@ -124,7 +143,7 @@ class CachedEmbedder:
                 with self._lock:
                     for (key, _), vec in zip(batch, vectors):
                         self._cache[key] = vec
-                        if self.max_size and len(self._cache) > self.max_size:
+                        while len(self._cache) > self.max_size:
                             self._cache.popitem(last=False)
         with self._lock:
             fresh = {k: v for k, v in ((k, self._cache.get(k)) for k in keys) if v is not None}
@@ -139,9 +158,16 @@ class CachedEmbedder:
         with self._lock:
             self._cache.clear()
 
-    def stats(self) -> dict[str, int]:
+    def stats(self) -> dict[str, int | bool]:
         with self._lock:
-            return {"hits": self.hits, "misses": self.misses, "batches": self.batches, "size": len(self._cache)}
+            return {
+                "hits": self.hits,
+                "misses": self.misses,
+                "batches": self.batches,
+                "size": len(self._cache),
+                "max_size": self.max_size,
+                "enabled": self.max_size > 0,
+            }
 
 
 def build_embedder(backend: str, model_name: str, batch_size: int, cache_size: int, hashing_dim: int) -> tuple[CachedEmbedder, list[str]]:
