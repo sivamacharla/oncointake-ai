@@ -1,6 +1,6 @@
 {
  "metadata": {
-  "generated_at": "2026-12-16T16:22:13+00:00",
+  "generated_at": "2026-12-16T16:55:26+00:00",
   "k": 5,
   "embedder": {
    "name": "sentence-transformers/all-MiniLM-L6-v2",
@@ -42,7 +42,7 @@
   },
   "notes": [
    "Small synthetic dataset written by the project author: results show how the pipeline behaves on it, not clinical or general accuracy.",
-   "Latency is wall-clock time on the machine above, CPU only, after one warm-up query per strategy. The query-embedding cache is cleared before each strategy, so cached vectors do not favour later strategies.",
+   "Latency is wall-clock time on the machine above, CPU only, after one warm-up query per strategy. The query-embedding and rerank-score caches are cleared before each strategy, so cached work does not favour later strategies.",
    "Guardrail cases are hand-written simulated model outputs, not outputs of a real LLM."
   ]
  },
@@ -54,9 +54,9 @@
    "mrr": 0.7195,
    "ndcg_at_k": 0.7252,
    "hit_rate_at_1": 0.6829,
-   "latency_ms_mean": 0.09,
-   "latency_ms_p50": 0.08,
-   "latency_ms_p95": 0.15,
+   "latency_ms_mean": 0.08,
+   "latency_ms_p50": 0.07,
+   "latency_ms_p95": 0.12,
    "cross_patient_hits": 0,
    "leakage_probe_queries": 7,
    "leakage_probe_hits": 0,
@@ -88,9 +88,9 @@
    "mrr": 0.8228,
    "ndcg_at_k": 0.8452,
    "hit_rate_at_1": 0.7317,
-   "latency_ms_mean": 11.68,
-   "latency_ms_p50": 11.55,
-   "latency_ms_p95": 12.97,
+   "latency_ms_mean": 11.96,
+   "latency_ms_p50": 11.38,
+   "latency_ms_p95": 17.08,
    "cross_patient_hits": 0,
    "leakage_probe_queries": 7,
    "leakage_probe_hits": 0,
@@ -122,9 +122,9 @@
    "mrr": 0.8622,
    "ndcg_at_k": 0.8768,
    "hit_rate_at_1": 0.8049,
-   "latency_ms_mean": 13.73,
-   "latency_ms_p50": 13.37,
-   "latency_ms_p95": 17.76,
+   "latency_ms_mean": 14.38,
+   "latency_ms_p50": 14.53,
+   "latency_ms_p95": 18.64,
    "cross_patient_hits": 0,
    "leakage_probe_queries": 7,
    "leakage_probe_hits": 0,
@@ -156,9 +156,9 @@
    "mrr": 0.9073,
    "ndcg_at_k": 0.9206,
    "hit_rate_at_1": 0.8537,
-   "latency_ms_mean": 85.87,
-   "latency_ms_p50": 86.13,
-   "latency_ms_p95": 136.38,
+   "latency_ms_mean": 86.84,
+   "latency_ms_p50": 85.86,
+   "latency_ms_p95": 119.69,
    "cross_patient_hits": 0,
    "leakage_probe_queries": 7,
    "leakage_probe_hits": 0,
@@ -223,8 +223,8 @@
    "citations_checked": 48,
    "deterministic_unsupported_claim_rate": 0.0,
    "statements_checked": 36,
-   "intake_latency_ms_mean": 1.7,
-   "intake_latency_ms_p95": 2.87
+   "intake_latency_ms_mean": 2.59,
+   "intake_latency_ms_p95": 3.48
   },
   "vector": {
    "patients": 6,
@@ -264,8 +264,8 @@
    "citations_checked": 47,
    "deterministic_unsupported_claim_rate": 0.0,
    "statements_checked": 36,
-   "intake_latency_ms_mean": 75.07,
-   "intake_latency_ms_p95": 201.68
+   "intake_latency_ms_mean": 66.6,
+   "intake_latency_ms_p95": 164.15
   },
   "hybrid": {
    "patients": 6,
@@ -305,8 +305,8 @@
    "citations_checked": 49,
    "deterministic_unsupported_claim_rate": 0.0,
    "statements_checked": 36,
-   "intake_latency_ms_mean": 61.78,
-   "intake_latency_ms_p95": 137.69
+   "intake_latency_ms_mean": 75.23,
+   "intake_latency_ms_p95": 197.84
   },
   "hybrid_rerank": {
    "patients": 6,
@@ -346,8 +346,8 @@
    "citations_checked": 51,
    "deterministic_unsupported_claim_rate": 0.0,
    "statements_checked": 36,
-   "intake_latency_ms_mean": 1266.82,
-   "intake_latency_ms_p95": 1891.7
+   "intake_latency_ms_mean": 1503.45,
+   "intake_latency_ms_p95": 2446.87
   }
  },
  "intake_mismatches": {

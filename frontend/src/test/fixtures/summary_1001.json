@@ -80,6 +80,6 @@
  },
  "fallback_reason": null,
  "cached": false,
- "latency_ms": 0.04,
+ "latency_ms": 0.03,
  "note": "Rule-based summary built directly from extracted record text. No language model was called."
 }
