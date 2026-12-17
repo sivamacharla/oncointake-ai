@@ -98,6 +98,7 @@ def health(c: C) -> dict[str, Any]:
             },
         },
         "knowledge": c.kb.stats(),
+        "persistence": c.state.stats(),
         "warnings": c.warnings,
     }
 
@@ -158,6 +159,12 @@ async def upload_document(patient_id: PatientId, background: BackgroundTasks, c:
 def _run_ingest_job(c: Container, job_id: str, patient_id: str, filename: str, data: bytes) -> None:
     try:
         result = c.ingestion.ingest(patient_id, filename, data, progress=lambda st, pct: c.jobs.stage(job_id, st, pct))
+        if c.state.enabled:
+            try:
+                c.state.save_upload(patient_id, filename, data, result.document.doc_id)
+            except Exception as exc:  # the document is indexed; say plainly that it will not survive a restart
+                log_event(log, "upload_not_persisted", job_id=job_id, error=repr(exc))
+                result.warnings.append("The document is indexed but could not be saved to disk; it will be lost on restart.")
         c.jobs.stage(job_id, "refreshing_intake", 92)
         intake = c.engine.build_intake(patient_id)
         c.jobs.complete(
@@ -194,7 +201,9 @@ def get_summary(
 def put_correction(patient_id: PatientId, field: FieldName, body: CorrectionRequest, c: C) -> IntakeResult:
     """Record a user correction. Shown as 'user_confirmed'; the record evidence is kept alongside it."""
     c.access.authorize(patient_id)
-    c.kb.set_correction(patient_id, Correction(field=field, value=body.value, note=body.note))
+    correction = Correction(field=field, value=body.value, note=body.note)
+    c.state.save_correction(patient_id, correction)  # disk first: a failed write must not leave a correction that vanishes on restart
+    c.kb.set_correction(patient_id, correction)
     log_event(log, "correction_saved", patient_id=patient_id, field=field)
     return c.engine.build_intake(patient_id)
 
@@ -204,6 +213,7 @@ def delete_correction(patient_id: PatientId, field: FieldName, c: C) -> IntakeRe
     c.access.authorize(patient_id)
     if not c.kb.remove_correction(patient_id, field):
         raise AppError(404, "correction_not_found", f"No correction is stored for '{field}'.")
+    c.state.delete_correction(patient_id, field)
     return c.engine.build_intake(patient_id)
 
 

@@ -32,7 +32,7 @@ COPY backend/data ./data
 COPY backend/scripts ./scripts
 COPY eval_results ./eval_results
 
-RUN useradd --create-home --uid 10001 appuser && chown -R appuser /app/eval_results
+RUN useradd --create-home --uid 10001 appuser && mkdir -p /app/state && chown -R appuser /app/eval_results /app/state
 USER appuser
 
 ENV ONCO_ENVIRONMENT=container \

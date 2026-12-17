@@ -9,8 +9,8 @@ services:
     restart: unless-stopped
     ports:
       - "127.0.0.1:6333:6333"
-    # No volume: the document registry lives in the API's memory and the index is rebuilt from the
-    # synthetic seed data at every API start, so persisted vectors would be orphaned anyway.
+    # No volume: the index is rebuilt at every API start from the synthetic seed data plus the
+    # uploads kept in the backend's state volume, so persisted vectors would only go stale.
 
   backend:
     build:
@@ -29,6 +29,10 @@ services:
     environment:
       ONCO_QDRANT_URL: http://qdrant:6333
       ONCO_CORS_ORIGINS: '["http://localhost:8080"]'
+      # Uploads, corrections and job records survive restarts (synthetic data only; not encrypted).
+      ONCO_STATE_DB_PATH: /app/state/oncointake.db
+    volumes:
+      - onco_state:/app/state
     ports:
       - "127.0.0.1:8010:8010"
 
@@ -41,3 +45,6 @@ services:
         condition: service_healthy
     ports:
       - "127.0.0.1:8080:80"
+
+volumes:
+  onco_state:
