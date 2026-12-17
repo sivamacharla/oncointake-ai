@@ -43,7 +43,12 @@ def test_full_evaluation_run_writes_json_and_csv(settings, tmp_path):
         assert m["citation_accuracy"] == 1.0
         assert m["deterministic_unsupported_claim_rate"] == 0.0
     assert results["guardrails"]["cases"] == 29
-    assert {o["id"] for o in results["guardrails"]["missed"]} >= {"h01", "h02", "h03"}, "known limits must be reported, not hidden"
+    # Misses must be reported, not hidden. (This used to assert that h01-h03 were missed: the old
+    # term-only checker could not catch them. The evidence-coverage check added after the
+    # independent QA review now rejects them, so the invariant is stated directly instead.)
+    guard = results["guardrails"]
+    assert [o["id"] for o in guard["missed"]] == [o["id"] for o in guard["outcomes"] if not o["correct"]], "known limits must be reported, not hidden"
+    assert {o["id"] for o in guard["outcomes"]} >= {"h01", "h02", "h03"}
 
     saved = json.loads((out / RESULT_FILES["json"]).read_text(encoding="utf-8"))
     assert saved["retrieval"] == results["retrieval"]
