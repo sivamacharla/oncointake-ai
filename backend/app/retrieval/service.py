@@ -101,6 +101,7 @@ class RetrievalService:
             rankings["bm25"] = [RankedId(chunk_id=c, rank=i, score=stages[c]["bm25"].score or 0.0) for i, c in enumerate(bm25_ids, 1)]
 
         vector_ids: list[str] = []
+        gated = False
         if strategy in ("vector", "hybrid", "hybrid_rerank"):
             t0 = time.perf_counter()
             qvec = self.embedder.embed([query])[0]
@@ -178,6 +179,12 @@ class RetrievalService:
         if not result.hits:
             result.no_answer = True
             result.warnings.append("No passage in this patient's records met the relevance threshold for this query.")
+            if gated:  # say why: a reworded question is not the same as a missing answer
+                result.warnings.append(
+                    "The query shares no word with this patient's records. The offline hashing embedder matches "
+                    "words, not meaning, so a reworded question can miss a passage that answers it; try the "
+                    "wording used in the records or a semantic embedding model."
+                )
         timings["total_ms"] = round(sum(timings.values()), 2)
         result.timings_ms = timings
         result.stage_rankings = rankings

@@ -77,7 +77,7 @@ flowchart LR
 | Layer | Choice | Why |
 |---|---|---|
 | API | FastAPI, Pydantic v2, pydantic-settings | Typed request/response models, one error shape, config through `ONCO_*` environment variables |
-| Lexical search | BM25 (k1 = 1.5, b = 0.75), one index per patient, light plural stemming | Exact clinical terms such as "HER2" and "stage IIIA" |
+| Lexical search | BM25 (k1 = 1.5, b = 0.75), one index per patient, light suffix stemming (plurals, -ing, -ed) | Exact clinical terms such as "HER2" and "stage IIIA" |
 | Dense search | `sentence-transformers/all-MiniLM-L6-v2` (384-d) in Qdrant, patient payload filter | Paraphrased questions |
 | Fusion | Reciprocal Rank Fusion, k = 60 | Combines ranked lists without calibrating score scales |
 | Reranking | `cross-encoder/ms-marco-MiniLM-L-6-v2` over at most `ONCO_RERANK_LIMIT` fused candidates | Best ranking quality measured here, at a latency cost (see results) |
@@ -187,7 +187,7 @@ Interactive docs are at `/api/docs`. Every error uses one shape: `{"error": {"co
 - **Guardrails:** 29 hand-written *simulated* model outputs: 11 valid, 15 that should be rejected, and 3 hard cases (h01–h03) whose terms all appear in the cited text but whose claims do not.
 - **No-answer:** 16 off-topic queries (gibberish, everyday questions). The first 8 set the relevance floors (`scripts/calibrate_retrieval.py`); the other 8 are held out and only used to measure abstention.
 
-Results are written to [`eval_results/`](eval_results) as `results.json`, `retrieval_metrics.csv`, `intake_metrics.csv` and `per_query.csv`. The numbers below are copied from those files. Machine: Windows 11, 12 logical CPUs, CPU only, Python 3.12.2, run on 2026-12-16 after the fixes for the independent QA review ([qa/REMEDIATION.md](qa/REMEDIATION.md) has the before/after comparison). Running the same evaluation inside the Docker stack (Linux, Qdrant server) gave identical quality metrics and different latencies. Method details: [docs/evaluation.md](docs/evaluation.md).
+Results are written to [`eval_results/`](eval_results) as `results.json`, `retrieval_metrics.csv`, `intake_metrics.csv` and `per_query.csv`. The numbers below are copied from those files. Machine: Windows 11, 12 logical CPUs, CPU only, Python 3.12.2, run on 2026-12-17 after the second independent QA round ([qa/REMEDIATION.md](qa/REMEDIATION.md) and [qa/round2/REMEDIATION.md](qa/round2/REMEDIATION.md) have the before/after comparisons). An earlier run inside the Docker stack (Linux, Qdrant server) gave the same quality metrics as the local run of that day, with different latencies. Method details: [docs/evaluation.md](docs/evaluation.md).
 
 ![Evaluation dashboard](docs/screenshots/evaluation.png)
 
@@ -195,24 +195,24 @@ Results are written to [`eval_results/`](eval_results) as `results.json`, `retri
 
 | Strategy | P@5 | R@5 | MRR | nDCG@5 | Hit@1 | p50 ms | p95 ms | Cross-patient hits |
 |---|---|---|---|---|---|---|---|---|
-| BM25 | 0.185 | 0.756 | 0.720 | 0.725 | 0.683 | 0.05 | 0.13 | 0 |
-| Vector | 0.234 | 0.951 | 0.823 | 0.845 | 0.732 | 15.5 | 32.6 | 0 |
-| Hybrid (RRF) | 0.234 | 0.963 | 0.867 | 0.883 | 0.805 | 12.2 | 14.9 | 0 |
-| Hybrid + rerank | **0.244** | **0.988** | **0.926** | **0.940** | **0.878** | 62.0 | 113.2 | 0 |
+| BM25 | 0.190 | 0.780 | 0.744 | 0.752 | 0.707 | 0.11 | 0.19 | 0 |
+| Vector | 0.234 | 0.951 | 0.823 | 0.845 | 0.732 | 12.3 | 13.7 | 0 |
+| Hybrid (RRF) | 0.234 | 0.963 | 0.867 | 0.883 | 0.805 | 12.1 | 13.8 | 0 |
+| Hybrid + rerank | **0.244** | **0.988** | **0.926** | **0.940** | **0.878** | 62.4 | 86.2 | 0 |
 
 MRR by query type:
 
 | Strategy | Keyword (19) | Paraphrase (18) | Multi (4) |
 |---|---|---|---|
-| BM25 | 1.000 | 0.389 | 0.875 |
+| BM25 | 1.000 | 0.444 | 0.875 |
 | Vector | 0.895 | 0.735 | 0.875 |
 | Hybrid | 0.974 | 0.753 | 0.875 |
 | Hybrid + rerank | 1.000 | 0.831 | 1.000 |
 
 What this shows, and what it does not:
 
-- **On this dataset**, hybrid + rerank has the best ranking metrics. Most of the gain over BM25 comes from paraphrased queries (MRR 0.389 → 0.831). On keyword queries BM25 is already perfect.
-- The reranker costs about 5× the latency of plain hybrid (p50 62 ms vs 12 ms per query, CPU). Building a full intake with it takes about 0.98 s on average, against 68 ms with hybrid.
+- **On this dataset**, hybrid + rerank has the best ranking metrics. Most of the gain over BM25 comes from paraphrased queries (MRR 0.444 → 0.831). On keyword queries BM25 is already perfect.
+- The reranker costs about 5× the latency of plain hybrid (p50 62 ms vs 12 ms per query, CPU). Building a full intake with it takes about 0.90 s on average, against 74 ms with hybrid.
 - Fusion alone does **not** help everywhere. Hybrid beats vector on MRR and nDCG, ties it on P@5 (0.234), and has lower keyword MRR than BM25.
 - The calibrated vector floor (cosine 0.19 for MiniLM) is what moved hybrid and hybrid + rerank up from 0.862 / 0.907 MRR: rerunning with the floor off reproduces those numbers exactly ([ablation](qa/after/eval_threshold_ablation_real_models.json)). It drops low-similarity vector candidates before fusion.
 - 41 queries over 68 chunks is a small, author-written set. Differences of a few hundredths are not statistically meaningful, and none of these numbers say anything about real clinical documents.
@@ -222,7 +222,7 @@ What this shows, and what it does not:
 
 | Strategy | Held-out off-topic queries with no hits | Answerable queries wrongly given no hits |
 |---|---|---|
-| BM25 | 8 / 8 | 6 / 41 (paraphrases that share no word with the record; BM25 never returned anything for them) |
+| BM25 | 8 / 8 | 5 / 41 (paraphrases that share no word with the record; BM25 never returned anything for them) |
 | Vector | 8 / 8 | 0 / 41 |
 | Hybrid | 8 / 8 | 0 / 41 |
 | Hybrid + rerank | 8 / 8 | 0 / 41 |
@@ -235,21 +235,21 @@ From [`eval_results/offline_hashing/`](eval_results/offline_hashing). This is th
 
 | Strategy | P@5 | R@5 | MRR | nDCG@5 |
 |---|---|---|---|---|
-| BM25 | 0.185 | 0.756 | 0.720 | 0.725 |
-| Vector (hashing) | 0.185 | 0.768 | 0.736 | 0.729 |
-| Hybrid | 0.195 | 0.793 | 0.722 | 0.739 |
-| Hybrid + rerank (no reranker → RRF order) | 0.195 | 0.793 | 0.722 | 0.739 |
+| BM25 | 0.190 | 0.780 | 0.744 | 0.752 |
+| Vector (hashing) | 0.200 | 0.817 | 0.781 | 0.781 |
+| Hybrid | 0.200 | 0.817 | 0.746 | 0.766 |
+| Hybrid + rerank (no reranker → RRF order) | 0.200 | 0.817 | 0.746 | 0.766 |
 
-The hashing embedder cannot tell an off-topic query from a paraphrase: both share no words with the record and score at noise level. Its calibrated rule is therefore a lexical gate (a vector hit needs at least one shared word). That makes it abstain on all 8 held-out off-topic queries, and it costs recall on paraphrases: vector MRR was 0.783 and R@5 0.854 before the gate. The real-model configuration has no such loss.
+The hashing embedder cannot tell an off-topic query from a paraphrase: both share no words with the record and score at noise level. Its calibrated rule is therefore a lexical gate (a vector hit needs at least one shared word). That makes it abstain on all 8 held-out off-topic queries, and it costs recall on paraphrases: with the gate off, hybrid R@5 is 0.902 but no off-topic query is rejected. The gap is five paraphrase queries that share no content word with the patient's records (q12, q31, q37, q39, q41). Without the gate they averaged R@5 0.700, against 0.560 for a random ordering of those patients' sections, and no hashing score separates them from the off-topic queries: a cosine floor that kept all five would still answer 15 of the 16 off-topic queries (`qa/round2/stemming/hashing_gate_analysis.json`). The search result says when this is the reason for a no-answer. The real-model configuration retrieves all five (hybrid R@5 1.0 on each). A sixth query, q25 ("inherited gene test" against "BRCA1 and BRCA2 testing"), was answered once the tokenizer started stripping "-ing" and "-ed" (QA round 2).
 
 ### Intake (real models)
 
 | Strategy | Status acc. | Missing P / R | Pending F1 | Conflict acc. | Citation acc. | Unsupported-claim rate | Mean build |
 |---|---|---|---|---|---|---|---|
-| BM25 | 1.000 | 1.000 / 1.000 | 1.000 | 1.000 | 1.000 (48) | 0.000 | 3.4 ms |
-| Vector | **0.972** | **0.833** / 1.000 | 1.000 | 1.000 | 1.000 (47) | 0.000 | 62 ms |
-| Hybrid | 1.000 | 1.000 / 1.000 | 1.000 | 1.000 | 1.000 (49) | 0.000 | 68 ms |
-| Hybrid + rerank | 1.000 | 1.000 / 1.000 | 1.000 | 1.000 | 1.000 (51) | 0.000 | 977 ms |
+| BM25 | 1.000 | 1.000 / 1.000 | 1.000 | 1.000 | 1.000 (48) | 0.000 | 4.5 ms |
+| Vector | **0.972** | **0.833** / 1.000 | 1.000 | 1.000 | 1.000 (47) | 0.000 | 75 ms |
+| Hybrid | 1.000 | 1.000 / 1.000 | 1.000 | 1.000 | 1.000 (49) | 0.000 | 74 ms |
+| Hybrid + rerank | 1.000 | 1.000 / 1.000 | 1.000 | 1.000 | 1.000 (51) | 0.000 | 904 ms |
 
 - **Vector-only made one real error.** ONC-1001's diagnosis was reported *missing*: the pathology "FINAL DIAGNOSIS" chunk did not reach the top 4 for any diagnosis query. The other strategies found it.
 - The unsupported-claim rate is **0 by construction** for the deterministic summary, because it only assembles quoted text. No live LLM was evaluated, because no API key was used. The LLM path is covered by mocked tests and the simulated guardrail set below, not by measured model behaviour.
@@ -292,9 +292,9 @@ The default tests are fully offline: hashing embedder, in-memory Qdrant, a deter
 
 - **Persistence is optional and simple.** Without `ONCO_STATE_DB_PATH`, uploads, corrections and job records live in memory and disappear on restart. With it (Docker Compose sets it), they are kept in one SQLite file and uploads are replayed through the ingestion pipeline at startup, which re-embeds them each time. The file is not encrypted and has no migrations. The backend runs as a single replica; two replicas would reset each other's Qdrant collection.
 - **CPU latency varies with load.** On the same machine the cross-encoder took 86 ms p50 per query during the evaluation, and about 165 ms per query through the running API while other programs were busy. An intake rebuild after an upload took about 0.85 s with the reranker score cache, and about 3.7 s before the cache was added.
-- **Rule-based extraction** covers the phrasing in this dataset (six cancer sites, common stage formats, ER/PR/HER2/EGFR/ALK/KRAS/BRCA and similar markers). New phrasing needs new rules, which is the trade-off for never inventing values.
+- **Rule-based extraction** covers the phrasing in this dataset (six cancer sites, common stage formats, ER/PR/HER2/EGFR/ALK/KRAS/BRCA and similar markers). New phrasing needs new rules, which is the trade-off for never inventing values. Marker names are matched in any case, except lower-case "er" and "pr", which are ordinary words and count only at the start of a "marker: result" line. Stages of non-cancer conditions (chronic kidney disease, pressure injury, hypertension, heart failure, liver fibrosis and others) are recognised from a fixed list; a condition outside that list would still be read as a cancer stage. Values such as null, None, N/A, a dash or a blank are treated as "not available", the same as "unavailable".
 - **Guardrails are deterministic heuristics, not entailment.** They check field relevance, term presence, polarity, marker→result relations, extractive coverage and conflict completeness against the cited text. They can reject a correct paraphrase (the quoted deterministic summary is then used) and cannot catch a false claim built only from words in the cited text. A real system would add an entailment or NLI check.
-- **Assertion rules are lexical windows.** Negation, uncertainty, hypotheticals and family history are handled with cue lists and clause scoping, not a parser. Temporality is not modelled: "history of breast cancer in 2015, now in remission" is read as a current diagnosis.
+- **Assertion rules are lexical windows.** Negation, uncertainty, hypotheticals and family history are handled with cue lists and clause scoping, not a parser. Cues are read on both sides of a finding ("possible stage IV" and "stage IV remains a possibility"; "mother diagnosed with breast cancer" and "breast cancer diagnosed in mother"), but only within a few words and inside the same clause. Temporality is not modelled: "history of breast cancer in 2015, now in remission" is read as a current diagnosis.
 - **No-answer floors are per model.** A model missing from `data/eval/retrieval_calibration.json` gets no floor (logged at startup) until `scripts/calibrate_retrieval.py` is re-run.
 - **The evaluation set is small and written by the author.** Expect wide confidence intervals.
 - **No live LLM measurement.** The LLM integration is tested with mocks only.

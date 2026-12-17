@@ -1,0 +1,29 @@
+== real models
+  bm25           recall_at_k 0.7561->0.7805  mrr 0.7195->0.7439  ndcg_at_k 0.7252->0.7516  precision_at_k 0.1854->0.1902  hit_rate_at_1 0.6829->0.7073  offtopic test 8->8 calib 7->7  falseAbst 6->5
+  vector         recall_at_k 0.9512->0.9512  mrr 0.8228->0.8228  ndcg_at_k 0.8452->0.8452  precision_at_k 0.2341->0.2341  hit_rate_at_1 0.7317->0.7317  offtopic test 8->8 calib 7->7  falseAbst 0->0
+  hybrid         recall_at_k 0.9634->0.9634  mrr 0.8671->0.8671  ndcg_at_k 0.8825->0.8825  precision_at_k 0.2341->0.2341  hit_rate_at_1 0.8049->0.8049  offtopic test 8->8 calib 6->6  falseAbst 0->0
+  hybrid_rerank  recall_at_k 0.9878->0.9878  mrr 0.9256->0.9256  ndcg_at_k 0.9401->0.9401  precision_at_k 0.2439->0.2439  hit_rate_at_1 0.878->0.878  offtopic test 8->8 calib 6->6  falseAbst 0->0
+  intake bm25: unchanged
+  intake vector: unchanged
+  intake hybrid: unchanged
+  intake hybrid_rerank: unchanged
+  guardrails identical: False
+    bm25          q25 (paraphrase) R@5 0.0->1.0 RR 0.0->1.0 no_answer True->False
+== offline hashing
+  bm25           recall_at_k 0.7561->0.7805  mrr 0.7195->0.7439  ndcg_at_k 0.7252->0.7516  precision_at_k 0.1854->0.1902  hit_rate_at_1 0.6829->0.7073  offtopic test 8->8 calib 7->7  falseAbst 6->5
+  vector         recall_at_k 0.7683->0.8171  mrr 0.7358->0.7813  ndcg_at_k 0.7293->0.7811  precision_at_k 0.1854->0.2  hit_rate_at_1 0.6829->0.7317  offtopic test 8->8 calib 7->7  falseAbst 6->5
+  hybrid         recall_at_k 0.7927->0.8171  mrr 0.7215->0.7459  ndcg_at_k 0.7394->0.7657  precision_at_k 0.1951->0.2  hit_rate_at_1 0.6585->0.6829  offtopic test 8->8 calib 7->7  falseAbst 6->5
+  hybrid_rerank  recall_at_k 0.7927->0.8171  mrr 0.7215->0.7459  ndcg_at_k 0.7394->0.7657  precision_at_k 0.1951->0.2  hit_rate_at_1 0.6585->0.6829  offtopic test 8->8 calib 7->7  falseAbst 6->5
+  intake bm25: unchanged
+  intake vector: {'citations_checked': (50, 49)}
+  intake hybrid: {'citations_checked': (50, 49)}
+  intake hybrid_rerank: {'citations_checked': (50, 49)}
+  guardrails identical: False
+    bm25          q25 (paraphrase) R@5 0.0->1.0 RR 0.0->1.0 no_answer True->False
+    hybrid        q25 (paraphrase) R@5 0.0->1.0 RR 0.0->1.0 no_answer True->False
+    hybrid_rerank q25 (paraphrase) R@5 0.0->1.0 RR 0.0->1.0 no_answer True->False
+    vector        q04 (paraphrase) R@5 0.0->0.5 RR 0.0->0.2 no_answer False->False
+    vector        q16 (paraphrase) R@5 0.5->1.0 RR 1.0->1.0 no_answer False->False
+    vector        q23 (paraphrase) R@5 1.0->1.0 RR 0.5->1.0 no_answer False->False
+    vector        q25 (paraphrase) R@5 0.0->1.0 RR 0.0->1.0 no_answer True->False
+    vector        q28 (paraphrase) R@5 1.0->1.0 RR 0.3333->0.5 no_answer False->False

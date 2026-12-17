@@ -101,6 +101,7 @@ Returns the updated `IntakeResult`, or `404 correction_not_found`.
 - `warnings`, for example "Reranker unavailable: results use RRF order."
 - `blocked_cross_patient`: the number of foreign chunks dropped by the post-filter; 0 is expected
 - `no_answer`: `true` when no passage passed the relevance thresholds (an off-topic query); `hits` is then empty
+  With the offline hashing embedder, a query that shares no word with the patient's records always gets `no_answer`, and `warnings` says so: a reworded question can have an answer the lexical model cannot find.
 - `thresholds`: the floors in force (`vector_min_score`, `rerank_min_score`, `vector_rule`: `cosine_floor` or `lexical_overlap`, `source`: `calibration` or `settings`), and `below_threshold`: how many candidates each stage dropped
 - `embedder`, `reranker`
 

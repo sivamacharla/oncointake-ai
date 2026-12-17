@@ -1,0 +1,14 @@
+
+> oncointake-ai-dashboard@1.0.0 build
+> tsc -b && vite build
+
+[36mvite v8.4.4 [32mbuilding client environment for production...[36m[39m
+transforming...
+✓ 29 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.84 kB │ gzip:  0.52 kB
+dist/assets/index-osiqmmQd.css   14.15 kB │ gzip:  3.54 kB
+dist/assets/index-B8zXqJdY.js   268.67 kB │ gzip: 82.00 kB
+
+[32m✓ built in 1.30s[39m

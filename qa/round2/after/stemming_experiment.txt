@@ -1,0 +1,12 @@
+== shipped tokenizer (plural stemming only)
+bm25 R@5 0.7561 MRR 0.7195 | off-topic abstained: test 8 calibration 7 | answerable false abstentions 6
+vector R@5 0.7683 MRR 0.7358 | off-topic abstained: test 8 calibration 7 | answerable false abstentions 6
+hybrid R@5 0.7927 MRR 0.7215 | off-topic abstained: test 8 calibration 7 | answerable false abstentions 6
+hybrid_rerank R@5 0.7927 MRR 0.7215 | off-topic abstained: test 8 calibration 7 | answerable false abstentions 6
+intake field-status accuracy {'bm25': 1.0, 'vector': 1.0, 'hybrid': 1.0, 'hybrid_rerank': 1.0}
+== experiment: also strip -ing / -ed
+bm25 R@5 0.7805 MRR 0.7439 | off-topic abstained: test 8 calibration 7 | answerable false abstentions 5
+vector R@5 0.8171 MRR 0.7813 | off-topic abstained: test 8 calibration 7 | answerable false abstentions 5
+hybrid R@5 0.8171 MRR 0.7459 | off-topic abstained: test 8 calibration 7 | answerable false abstentions 5
+hybrid_rerank R@5 0.8171 MRR 0.7459 | off-topic abstained: test 8 calibration 7 | answerable false abstentions 5
+intake field-status accuracy {'bm25': 1.0, 'vector': 1.0, 'hybrid': 1.0, 'hybrid_rerank': 1.0}

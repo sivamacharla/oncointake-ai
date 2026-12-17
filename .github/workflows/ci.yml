@@ -37,6 +37,8 @@ jobs:
           (cd ../qa/independent && sha256sum -c SHA256SUMS)
           python -I ../qa/independent/oncointake_audit.py
           python -I ../qa/independent/oncointake_integration_audit.py
+          (cd ../qa/independent2 && sha256sum -c SHA256SUMS)
+          python -I ../qa/independent2/test_intake_variants.py
       - name: Offline evaluation smoke run (hashing embedder, no reranker)
         run: python scripts/run_eval.py --embedding-backend hashing --no-reranker --out "$RUNNER_TEMP/eval"
 

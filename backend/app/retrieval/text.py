@@ -12,11 +12,20 @@ STOPWORDS = frozenset(
 
 
 def stem(token: str) -> str:
-    """Light plural stemming so 'biomarkers' matches 'biomarker' (the prototype's bug)."""
+    """Light suffix stemming: plurals ('biomarkers' -> 'biomarker', the prototype's bug), then
+    '-ing' and '-ed' when at least four letters remain ('testing' -> 'test', 'ordered' -> 'order').
+
+    Deliberately crude, and applied to queries and records alike, so both sides agree. It does not
+    restore a dropped 'e' ('completed' -> 'complet' but 'complete' stays), and short words such as
+    'need' or 'during' are left alone.
+    """
     if len(token) > 4 and token.endswith("ies"):
-        return token[:-3] + "y"
-    if len(token) > 3 and token.endswith("s") and not token.endswith(("ss", "us", "is")):
-        return token[:-1]
+        token = token[:-3] + "y"
+    elif len(token) > 3 and token.endswith("s") and not token.endswith(("ss", "us", "is")):
+        token = token[:-1]
+    for suffix in ("ing", "ed"):
+        if token.endswith(suffix) and len(token) - len(suffix) >= 4:
+            return token[: -len(suffix)]
     return token
 
 
