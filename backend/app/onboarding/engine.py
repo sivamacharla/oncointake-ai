@@ -67,8 +67,30 @@ def group_values(findings: list[Finding]) -> list[FieldValue]:
             if (f.chunk.chunk_id, f.quote) not in seen:
                 seen.add((f.chunk.chunk_id, f.quote))
                 cites.append(citation_for(f))
-        values.append(FieldValue(value=items[0].value, normalized=key, citations=cites))
+        gap = items[0].kind if items[0].kind in ("pending", "unavailable") else None
+        values.append(FieldValue(value=items[0].value, normalized=key, citations=cites, gap=gap))
     return values
+
+
+def _is_later(value: Finding, gap: Finding) -> bool:
+    return bool(gap.chunk.date and value.chunk.date and value.chunk.date > gap.chunk.date)
+
+
+def is_superseded(field: str, gap: Finding, values: list[Finding]) -> bool:
+    """A pending or unavailable item is closed only by a later record about the same thing.
+
+    Biomarkers: every marker the item names needs a later result ("EGFR: pending" is not closed
+    by a later "HER2: negative"). An item that names no marker is closed only by a later full
+    biomarker report. Other fields: any later documented value for the field closes it.
+    """
+    later = [v for v in values if _is_later(v, gap)]
+    if not later:
+        return False
+    if gap.subjects:
+        return all(any(v.category == subject for v in later) for subject in gap.subjects)
+    if field == "biomarkers":
+        return any(v.chunk.document_type == "biomarker_report" for v in later)
+    return True
 
 
 def _date_num(date: str | None) -> int:
@@ -233,14 +255,13 @@ class OnboardingEngine:
         self, spec: FieldSpec, findings: list[Finding], retrieved_ids: list[str]
     ) -> tuple[IntakeField, ConflictAlert | None, FollowUpQuestion | None, set[str]]:
         values = [f for f in findings if f.kind == "value"]
-        pendings = [f for f in findings if f.kind == "pending"]
-        # A pending note is superseded when a later-dated record documents a value for the field.
+        gaps = [f for f in findings if f.kind in ("pending", "unavailable")]
         active, superseded = [], set()
-        for p in pendings:
-            if p.chunk.date and any(v.chunk.date and v.chunk.date > p.chunk.date for v in values):
-                superseded.add(p.quote)
+        for g in gaps:
+            if is_superseded(spec.name, g, values):
+                superseded.add(g.quote)
             else:
-                active.append(p)
+                active.append(g)
 
         conflict_groups = detect_conflict(spec.name, values) if values else None
         grouped_values = group_values(values)
@@ -272,11 +293,17 @@ class OnboardingEngine:
         elif active:
             status = "pending"
             first = pending_items[0]
-            summary = (f"{grouped_values[0].value} Incomplete: {first.value}" if grouped_values else f"Pending: {first.value}")
+            label = "Not available" if first.gap == "unavailable" else "Pending"
+            summary = (f"{grouped_values[0].value} Incomplete: {first.value}" if grouped_values else f"{label}: {first.value}")
+            ask = (
+                f'Your records list "{first.value}" without a result. Do you have this result, or a record you can share?'
+                if first.gap == "unavailable"
+                else f'Your records note: "{first.value}" Do you have an update, or a record you can share?'
+            )
             question = FollowUpQuestion(
                 field=spec.name,  # type: ignore[arg-type]
                 reason="pending",
-                question=f'Your records note: "{first.value}" Do you have an update, or a record you can share?',
+                question=ask,
                 citations=[c.chunk_id for p in pending_items for c in p.citations],
             )
         elif grouped_values:
