@@ -1,0 +1,43 @@
+WARNING: Reranking is disabled (ONCO_RERANKER_ENABLED=false).
+[  5%] building_fresh_index
+[ 10%] retrieval:bm25
+[ 20%] retrieval:vector
+[ 30%] retrieval:hybrid
+[ 40%] retrieval:hybrid_rerank
+[ 50%] intake:bm25
+[ 58%] intake:vector
+[ 67%] intake:hybrid
+[ 76%] intake:hybrid_rerank
+[ 90%] guardrails
+[ 97%] writing_results
+
+Embedder: hashing-384  Reranker: none  k=5
+strategy          P@k    R@k    MRR   nDCG   p50ms   p95ms leak
+bm25            0.190  0.780  0.744  0.752     0.0     0.1 0
+vector          0.200  0.817  0.781  0.781     1.0     1.4 0
+hybrid          0.200  0.817  0.746  0.766     1.1     1.5 0
+hybrid_rerank   0.200  0.817  0.746  0.766     1.1     1.4 0
+
+strategy        status  missP  missR confAcc   cite  unsup      ms
+bm25             1.000  1.000  1.000   1.000  1.000  0.000     1.8
+vector           1.000  1.000  1.000   1.000  1.000  0.000    18.5
+hybrid           1.000  1.000  1.000   1.000  1.000  0.000    23.5
+hybrid_rerank    1.000  1.000  1.000   1.000  1.000  0.000    20.6
+
+Guardrails: precision=1.0 recall=1.0 accuracy=1.0 missed=[]
+Written to: C:\Users\sivam\projects\oncointake-ai\eval_results\offline_hashing
+{
+ "bm25": {
+  "mismatches": []
+ },
+ "vector": {
+  "mismatches": []
+ },
+ "hybrid": {
+  "mismatches": []
+ },
+ "hybrid_rerank": {
+  "mismatches": []
+ }
+}
+hashing exit=0

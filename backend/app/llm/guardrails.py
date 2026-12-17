@@ -169,7 +169,7 @@ def _compatible(claimed: set[tuple[str, str]], evidence: set[tuple[str, str]]) -
     for status, subject in claimed:
         if status == "hypothetical":
             continue
-        allowed = {"affirmed"} if status == "affirmed" else {"negated"} if status == "negated" else {"affirmed", "uncertain"}
+        allowed = {"affirmed", "uncertain"} if status == "uncertain" else {status}  # affirmed, negated or retracted
         if not any(s in allowed and subj == subject for s, subj in evidence):
             return False
     return True

@@ -1,0 +1,377 @@
+{
+ "minilm_floor": 0.1898,
+ "queries": [
+  {
+   "id": "q12",
+   "query": "what kind of tumor was found in the chest",
+   "patient_id": "ONC-1002",
+   "relevant": [
+    "ONC-1002/pathology_report.pdf::FINAL DIAGNOSIS",
+    "ONC-1002/oncology_consult.txt::ASSESSMENT"
+   ],
+   "content_words": [
+    "kind",
+    "tumor",
+    "found",
+    "chest"
+   ],
+   "words_in_records": [],
+   "nearest_record_word": {
+    "kind": [
+     "pend",
+     0.14
+    ],
+    "tumor": [
+     "morn",
+     0.12
+    ],
+    "found": [
+     "pend",
+     0.12
+    ],
+    "chest": [
+     "test",
+     0.29
+    ]
+   },
+   "relevant_text": [
+    "Stage IV non-small cell lung cancer, adenocarcinoma subtype.",
+    "Adenocarcinoma of the right lung, non-small cell type."
+   ],
+   "bm25_hits": 0,
+   "hashing": {
+    "relevant_rank": 1,
+    "relevant_cosine": 0.0687,
+    "top1_cosine": 0.0687,
+    "sections": 12
+   },
+   "minilm": {
+    "relevant_rank": 1,
+    "relevant_cosine": 0.5259,
+    "top1_cosine": 0.5259,
+    "sections": 12,
+    "margin_over_floor": 0.3361
+   }
+  },
+  {
+   "id": "q31",
+   "query": "which documents have not arrived yet",
+   "patient_id": "ONC-1005",
+   "relevant": [
+    "ONC-1005/referral_letter.txt::RECORDS"
+   ],
+   "content_words": [
+    "document",
+    "arriv",
+    "yet"
+   ],
+   "words_in_records": [],
+   "nearest_record_word": {
+    "document": [
+     "patient",
+     0.15
+    ],
+    "arriv": [
+     "want",
+     0.0
+    ],
+    "yet": [
+     "want",
+     0.0
+    ]
+   },
+   "relevant_text": [
+    "Imaging reports to follow. Pathology report to follow."
+   ],
+   "bm25_hits": 0,
+   "hashing": {
+    "relevant_rank": 4,
+    "relevant_cosine": -0.0676,
+    "top1_cosine": 0.2098,
+    "sections": 5
+   },
+   "minilm": {
+    "relevant_rank": 1,
+    "relevant_cosine": 0.1998,
+    "top1_cosine": 0.1998,
+    "sections": 5,
+    "margin_over_floor": 0.01
+   }
+  },
+  {
+   "id": "q37",
+   "query": "how many infusion rounds were given",
+   "patient_id": "ONC-1006",
+   "relevant": [
+    "ONC-1006/treatment_summary.txt::TREATMENT HISTORY"
+   ],
+   "content_words": [
+    "many",
+    "infusion",
+    "round",
+    "given"
+   ],
+   "words_in_records": [],
+   "nearest_record_word": {
+    "many": [
+     "want",
+     0.0
+    ],
+    "infusion": [
+     "excisional",
+     0.12
+    ],
+    "round": [
+     "understand",
+     0.15
+    ],
+    "given": [
+     "between",
+     0.09
+    ]
+   },
+   "relevant_text": [
+    "Completed six cycles of chemoimmunotherapy between 2026-06-15 and 2026-10-10."
+   ],
+   "bm25_hits": 0,
+   "hashing": {
+    "relevant_rank": 5,
+    "relevant_cosine": 0.0242,
+    "top1_cosine": 0.0489,
+    "sections": 10
+   },
+   "minilm": {
+    "relevant_rank": 1,
+    "relevant_cosine": 0.2918,
+    "top1_cosine": 0.2918,
+    "sections": 10,
+    "margin_over_floor": 0.102
+   }
+  },
+  {
+   "id": "q39",
+   "query": "when are the next scans",
+   "patient_id": "ONC-1006",
+   "relevant": [
+    "ONC-1006/intake_form.json::PATIENT GOALS"
+   ],
+   "content_words": [
+    "next",
+    "scan"
+   ],
+   "words_in_records": [],
+   "nearest_record_word": {
+    "next": [
+     "new",
+     0.17
+    ],
+    "scan": [
+     "plan",
+     0.14
+    ]
+   },
+   "relevant_text": [
+    "I want to understand the schedule for follow-up imaging."
+   ],
+   "bm25_hits": 0,
+   "hashing": {
+    "relevant_rank": 2,
+    "relevant_cosine": 0.0777,
+    "top1_cosine": 0.1045,
+    "sections": 10
+   },
+   "minilm": {
+    "relevant_rank": 1,
+    "relevant_cosine": 0.4008,
+    "top1_cosine": 0.4008,
+    "sections": 10,
+    "margin_over_floor": 0.211
+   }
+  },
+  {
+   "id": "q41",
+   "query": "is the tumor DNA mismatch-repair proficient",
+   "patient_id": "ONC-1003",
+   "relevant": [
+    "ONC-1003/molecular_report.json::BIOMARKER RESULTS"
+   ],
+   "content_words": [
+    "tumor",
+    "dna",
+    "mismatch",
+    "repair",
+    "proficient"
+   ],
+   "words_in_records": [],
+   "nearest_record_word": {
+    "tumor": [
+     "want",
+     0.0
+    ],
+    "dna": [
+     "want",
+     0.0
+    ],
+    "mismatch": [
+     "microsatellite",
+     0.05
+    ],
+    "repair": [
+     "report",
+     0.2
+    ],
+    "proficient": [
+     "patient",
+     0.21
+    ]
+   },
+   "relevant_text": [
+    "MSI: Microsatellite stable (MSS)\nKRAS: Mutation detected (fictional variant G12X)\nNRAS: No mutation detected\nBRAF: No mutation detected"
+   ],
+   "bm25_hits": 0,
+   "hashing": {
+    "relevant_rank": 10,
+    "relevant_cosine": -0.0026,
+    "top1_cosine": 0.0665,
+    "sections": 13
+   },
+   "minilm": {
+    "relevant_rank": 1,
+    "relevant_cosine": 0.3611,
+    "top1_cosine": 0.3611,
+    "sections": 13,
+    "margin_over_floor": 0.1713
+   }
+  }
+ ],
+ "off_topic": [
+  {
+   "id": "n01",
+   "split": "calibration",
+   "query": "zxqvplmnb qwrtyk",
+   "hashing_top1_cosine": 0.1073,
+   "minilm_top1_cosine": 0.1062,
+   "shared_content_words": 0
+  },
+  {
+   "id": "n02",
+   "split": "calibration",
+   "query": "What time does the pharmacy close on Sunday?",
+   "hashing_top1_cosine": 0.1287,
+   "minilm_top1_cosine": 0.2967,
+   "shared_content_words": 0
+  },
+  {
+   "id": "n03",
+   "split": "calibration",
+   "query": "recipe for banana bread with walnuts",
+   "hashing_top1_cosine": 0.0691,
+   "minilm_top1_cosine": 0.013,
+   "shared_content_words": 0
+  },
+  {
+   "id": "n04",
+   "split": "calibration",
+   "query": "who won the football match last night",
+   "hashing_top1_cosine": 0.1324,
+   "minilm_top1_cosine": 0.1075,
+   "shared_content_words": 0
+  },
+  {
+   "id": "n05",
+   "split": "calibration",
+   "query": "how do I reset my email password",
+   "hashing_top1_cosine": 0.1374,
+   "minilm_top1_cosine": 0.0419,
+   "shared_content_words": 1
+  },
+  {
+   "id": "n06",
+   "split": "calibration",
+   "query": "best hiking trails near the mountains",
+   "hashing_top1_cosine": 0.068,
+   "minilm_top1_cosine": 0.1247,
+   "shared_content_words": 0
+  },
+  {
+   "id": "n07",
+   "split": "calibration",
+   "query": "car insurance renewal price",
+   "hashing_top1_cosine": 0.0823,
+   "minilm_top1_cosine": 0.1041,
+   "shared_content_words": 0
+  },
+  {
+   "id": "n08",
+   "split": "calibration",
+   "query": "train timetable to the airport",
+   "hashing_top1_cosine": 0.0879,
+   "minilm_top1_cosine": 0.1246,
+   "shared_content_words": 0
+  },
+  {
+   "id": "n09",
+   "split": "test",
+   "query": "qwpoeiruty asdfghjkl",
+   "hashing_top1_cosine": 0.0676,
+   "minilm_top1_cosine": 0.1147,
+   "shared_content_words": 0
+  },
+  {
+   "id": "n10",
+   "split": "test",
+   "query": "weather forecast for the weekend",
+   "hashing_top1_cosine": 0.0997,
+   "minilm_top1_cosine": 0.0563,
+   "shared_content_words": 0
+  },
+  {
+   "id": "n11",
+   "split": "test",
+   "query": "how to repair a flat bicycle tire",
+   "hashing_top1_cosine": 0.0762,
+   "minilm_top1_cosine": 0.1017,
+   "shared_content_words": 0
+  },
+  {
+   "id": "n12",
+   "split": "test",
+   "query": "movie showtimes this Friday evening",
+   "hashing_top1_cosine": 0.1283,
+   "minilm_top1_cosine": 0.1662,
+   "shared_content_words": 0
+  },
+  {
+   "id": "n13",
+   "split": "test",
+   "query": "chocolate cake baking temperature",
+   "hashing_top1_cosine": 0.1043,
+   "minilm_top1_cosine": 0.0155,
+   "shared_content_words": 0
+  },
+  {
+   "id": "n14",
+   "split": "test",
+   "query": "stock market headlines",
+   "hashing_top1_cosine": 0.072,
+   "minilm_top1_cosine": 0.1648,
+   "shared_content_words": 0
+  },
+  {
+   "id": "n15",
+   "split": "test",
+   "query": "learn to play guitar chords",
+   "hashing_top1_cosine": 0.0321,
+   "minilm_top1_cosine": 0.0985,
+   "shared_content_words": 0
+  },
+  {
+   "id": "n16",
+   "split": "test",
+   "query": "parking permit for my street",
+   "hashing_top1_cosine": 0.1142,
+   "minilm_top1_cosine": 0.0732,
+   "shared_content_words": 0
+  }
+ ]
+}
