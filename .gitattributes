@@ -1,2 +1,3 @@
 # The independent QA files are kept byte-for-byte as delivered (their checksums are verified in CI).
 qa/independent/** -text
+qa/independent2/** -text
