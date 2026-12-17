@@ -21,7 +21,7 @@ from dataclasses import dataclass
 from typing import Literal
 
 from ..models import Chunk
-from .assertions import assess, assess_sentence_uncertainty
+from .assertions import assess, assess_sentence_uncertainty, assess_value
 
 SENTENCE_SPLIT = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9(\"'])")
 
@@ -104,8 +104,9 @@ def is_pending(text: str) -> bool:
         m = PENDING_RE.search(clause)
         if not m or COMPLETED_RE.search(clause):
             continue
-        if assess(clause, m.start(), m.end()).subject != "patient":
-            continue
+        a = assess(clause, m.start(), m.end())
+        if a.subject != "patient" or a.status == "retracted":
+            continue  # a relative's test, or "pending (entered in error)"
         return True
     return False
 
@@ -202,36 +203,67 @@ def stages_conflict(a: str, b: str) -> bool:
     return bool(ma.group(2) and mb.group(2) and ma.group(2) != mb.group(2))
 
 
-# Conditions other than cancer that are also staged. A stage attached to one of these is not a
-# cancer stage: "Stage III chronic kidney disease", "CKD stage 3", "stage 2 pressure injury".
+# A stage is a cancer stage unless it is attached to a condition that is not cancer. Conditions are
+# recognised by form, not from a list of diagnoses:
+#   head nouns     "acute kidney injury", "heart failure", "pressure ulcer", "hypertension"
+#   word endings   -itis, -osis, -pathy, -emia, -edema ("fibrosis", "nephropathy", "lymphedema")
+#   organ disease  "kidney disease", "liver disease" (a bare "stage IV disease" stays a cancer stage)
+#   abbreviations  CKD, AKI, ESRD, COPD, CHF, NAFLD, HIV
+# A cancer word named first wins ("stage IIIA lung adenocarcinoma"), and cancer words that share
+# those forms ("leukemia", "carcinomatosis", "myelofibrosis") or describe nodal spread ("lymphadenopathy")
+# are never read as other conditions. A few named conditions with none of these forms are listed by name.
+_CONDITION_HEAD = (
+    r"injur(?:y|ies)|failure|insufficiency|impairment|dysfunction|syndrome|ulcers?|ulceration|sores?|wounds?|"
+    r"burns?|hypertension|infection|dementia|prolapse|obesity|sleep|frostbite|decubitus|"
+    # named conditions from the round-2 list that have none of the forms below
+    r"emphysema|syphilis|lyme|labou?r|alzheimer'?s?|parkinson'?s?"
+)
+_CONDITION_FORM = r"[a-z]+(?:itis|osis|pathy|emia|aemia|edema|oedema)"
+_ORGAN_DISEASE = (
+    r"(?:kidney|renal|liver|hepatic|heart|cardiac|coronary|vascular|arterial|cerebrovascular|periodontal|"
+    r"alzheimer'?s?|parkinson'?s?|lyme|inflammatory bowel|autoimmune)\s+disease"
+)
+_CONDITION_ABBREV = r"ckd|aki|esrd|eskd|copd|chf|hfref|hfpef|nafld|nash|masld|hiv"
 NON_ONCOLOGY_STAGED = re.compile(
-    r"\b(?:chronic kidney disease|kidney disease|renal (?:disease|failure|insufficiency|impairment)|ckd|esrd|"
-    r"pressure (?:ulcers?|injur(?:y|ies)|sores?)|decubitus|bed ?sores?|hypertension|heart failure|chf|copd|emphysema|"
-    r"liver (?:disease|fibrosis)|fibrosis|cirrhosis|nafld|nash|lymphu?edema|osteoarthritis|retinopathy|nephropathy|"
-    r"periodontitis|endometriosis|dementia|alzheimer'?s?|parkinson'?s?|sleep|labou?r|syphilis|lyme|hiv|"
-    r"frostbite|burns?|prolapse|obesity|wounds?)\b",
-    re.I,
+    rf"\b(?:{_ORGAN_DISEASE}|{_CONDITION_HEAD}|{_CONDITION_FORM}|{_CONDITION_ABBREV})\b", re.I
 )
 _CANCER_CONTEXT = re.compile(
-    CANCER_RE.pattern + "|" + "|".join(p for _, p in SITES + HISTOLOGIES), re.I
+    CANCER_RE.pattern + "|" + "|".join(p for _, p in HISTOLOGIES)
+    + r"|\b(?:leuk\w*|\w*adenopathy|carcinomatosis|myelofibrosis|mycosis fungoides|\w*histiocytosis|myelodysplas\w*|tumou?rs?|"
+    r"metasta\w*|neoplas\w*|nsclc|sclc)\b",
+    re.I,
 )
-_STAGE_CLAUSE_END = re.compile(r"[;,.]|\b(?:but|however|although|whereas|and|with)\b", re.I)
+_STAGE_CLAUSE_END = re.compile(r"[;,.]|\b(?:but|however|although|whereas|and|with|plus)\b", re.I)
+_STAGE_CLAUSE_START = re.compile(r"[;.]|\b(?:but|however|although|whereas|and|with|plus)\b", re.I)
+
+
+def _conditions(text: str) -> list[re.Match[str]]:
+    """Non-cancer condition mentions in text, leaving out cancer words of the same form."""
+    cancer = [(m.start(), m.end()) for m in _CANCER_CONTEXT.finditer(text)]
+    return [m for m in NON_ONCOLOGY_STAGED.finditer(text) if not any(a < m.end() and m.start() < b for a, b in cancer)]
+
+
+def _words_in(text: str) -> int:
+    return len(re.findall(r"[A-Za-z0-9]+", text))
 
 
 def _non_oncology_stage(sentence: str, start: int, end: int) -> bool:
     """The stage at sentence[start:end] belongs to a non-cancer condition named right next to it."""
     stop = _STAGE_CLAUSE_END.search(sentence, end)
     after = sentence[end : stop.start() if stop else len(sentence)]
-    other = NON_ONCOLOGY_STAGED.search(after)
+    other = next(iter(_conditions(after)), None)
     cancer = _CANCER_CONTEXT.search(after)
     if cancer and (other is None or cancer.start() < other.start()):
         return False  # "stage IIIA lung adenocarcinoma", even after "CKD, ..."
-    if other and len(re.findall(r"[A-Za-z0-9]+", after[: other.start()])) <= 4:
-        return True
-    before = sentence[max(0, start - 60) : start]
-    last = next(reversed(list(NON_ONCOLOGY_STAGED.finditer(before))), None)
-    if last and len(re.findall(r"[A-Za-z0-9]+", before[last.end() :])) <= 2 and not _CANCER_CONTEXT.search(before[last.end() :]):
-        return True  # "CKD stage 3", "chronic kidney disease, stage III"
+    if other and _words_in(after[: other.start()]) <= 4:
+        return True  # "Stage II acute kidney injury", "stage 2 pressure ulcer"
+    left = 0
+    for m in _STAGE_CLAUSE_START.finditer(sentence, 0, start):
+        left = m.end()
+    before = sentence[left:start]
+    last = next(reversed(_conditions(before)), None)
+    if last and _words_in(before[last.end() :]) <= 2 and not _CANCER_CONTEXT.search(before[last.end() :]):
+        return True  # "CKD stage 3", "acute kidney injury, stage 2"
     return False
 
 
@@ -246,7 +278,8 @@ def extract_stage(chunk: Chunk) -> Iterator[Finding]:
             stage = normalize_stage(m.group(1), m.group(2))
             yield Finding("stage", "value", f"Stage {stage}", stage, stage, s, chunk)
         pend = STAGE_PENDING.search(s)
-        if pend and assess(s, pend.start(), pend.end(), section=chunk.section).subject == "patient":
+        pa = assess(s, pend.start(), pend.end(), section=chunk.section) if pend else None
+        if pa and pa.subject == "patient" and pa.status != "retracted":
             yield Finding("stage", "pending", s, _key(s), None, s, chunk)
         # "The stage is unknown." yields nothing: the field is reported missing and a question is asked.
 
@@ -290,7 +323,8 @@ def extract_treatment(chunk: Chunk) -> Iterator[Finding]:
             yield Finding("treatment_history", "pending", s, _key(s), None, s, chunk)
             continue
         none = TX_NONE.search(s)
-        if none and assess(s, none.start(), none.end(), section=chunk.section).subject == "patient":
+        na = assess(s, none.start(), none.end(), section=chunk.section) if none else None
+        if na and na.subject == "patient" and na.status in ("affirmed", "negated"):
             yield Finding("treatment_history", "value", s, _key(s), "none", s, chunk)
         elif any(_treatment_received(c, chunk.section) for c in clauses(s)):
             yield Finding("treatment_history", "value", s, _key(s), "received", s, chunk)
@@ -346,10 +380,15 @@ def extract_biomarkers(chunk: Chunk) -> Iterator[Finding]:
             marker, result = canonical_marker(m.group(1)), m.group(2).strip()
             if assess(line, m.start(1), m.end(1), section=chunk.section).subject != "patient":
                 continue  # "EGFR: positive (mother only)" is a relative's result, not the patient's
+            status = assess_value(result).status
+            if status == "retracted":
+                continue  # "EGFR: positive (entered in error)": withdrawn, not a result
             if is_placeholder(result):
                 yield Finding("biomarkers", "unavailable", line, _key(line), None, line, chunk, frozenset({marker}))
             elif is_pending(result):
                 yield Finding("biomarkers", "pending", line, _key(line), None, line, chunk, frozenset({marker}))
+            elif status != "affirmed":
+                continue  # "EGFR: possibly positive", "KRAS: G12C?": not a confirmed result
             elif UNAVAILABLE_RE.search(result) and not re.search(r"\b(positive|negative|detected|stable|high|low|equivocal)\b", result, re.I):
                 yield Finding("biomarkers", "unavailable", line, _key(line), None, line, chunk, frozenset({marker}))
             else:

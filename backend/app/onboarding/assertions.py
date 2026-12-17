@@ -3,12 +3,15 @@
 A small rule set in the spirit of NegEx / ConText (Chapman et al.). For a target span (for
 example "Stage IV" or "breast cancer") it decides:
 
-  status   affirmed | negated | uncertain | hypothetical
+  status   affirmed | negated | uncertain | hypothetical | retracted
   subject  patient | family | other
 
 Cues have a direction and a scope. A pre-cue ("no evidence of", "possible", "if") applies to
 targets that follow it within the same clause and a few words; a post-cue ("was ruled out",
 "is suspected", "remains a possibility", "not confirmed") applies to targets just before it.
+A retracted finding was withdrawn or marked as an error ("Stage IV was entered in error",
+"EGFR: positive (entered in error)", "erroneously reported as stage IV"); like the other
+non-affirmed statuses it never becomes a documented value.
 The subject is found the same way in both directions: "mother diagnosed with breast cancer" and
 "breast cancer diagnosed in mother" / "EGFR: positive (mother only)" are both family findings. Clauses end at ';' and at
 contrast words ("but", "however", "although", ...). Hypothetical scope also ends at a comma, so
@@ -24,7 +27,7 @@ import re
 from dataclasses import dataclass
 from typing import Literal
 
-Status = Literal["affirmed", "negated", "uncertain", "hypothetical"]
+Status = Literal["affirmed", "negated", "uncertain", "hypothetical", "retracted"]
 Subject = Literal["patient", "family", "other"]
 
 PRE_WINDOW = 8  # words between a pre-cue and the target
@@ -88,6 +91,40 @@ _HYPOTHETICAL_PRE = re.compile(
     r"will(?: be)?|plans? to|planned|planning|scheduled|to be scheduled|is to (?:start|begin|receive)|"
     r"candidate for|eligible for|consider(?:ing|ed)?|discuss(?:ed|ing)?|offered|recommended|"
     r"to (?:start|begin|undergo|receive))\b",
+    re.I,
+)
+# Withdrawn or erroneous findings. Checked before uncertainty and negation: "Stage IV was ruled out
+# in error" is a retraction, not a negation. "Corrected" counts only for the value that was corrected
+# ("Stage IV was corrected to stage III"), never for the corrected value itself.
+_ERROR_PHRASE = (
+    r"(?:entered|documented|charted|recorded|reported|listed|transcribed|dictated|filed|coded|attributed)\s+"
+    r"(?:in error|erroneously|incorrectly|by mistake|on the wrong (?:patient|chart|record))|"
+    r"in error|erroneous(?:ly)?|(?:a |an )?(?:documentation|transcription|charting|clerical|data entry) error"
+)
+_WITHDRAWN = (
+    r"retracted|withdrawn|rescinded|revoked|voided|invalid(?:ated)?|nullified|struck|superseded|incorrect|wrong|"
+    r"erroneous|not valid|no longer valid|(?:to be )?disregarded"
+)
+# "was corrected" / "was amended" retract the value before them; "(corrected report)" may label the new one.
+_REVISED = r"corrected|amended|revised"
+_RETRACTED_POST = re.compile(
+    rf"\b(?:(?:is|was|are|were|has been|have been|had been|has since been|being)\s+(?:{_WITHDRAWN}|{_REVISED}|{_ERROR_PHRASE})|"
+    rf"{_ERROR_PHRASE}|no longer valid|please disregard|disregard)\b|"
+    rf"\(\s*(?:{_WITHDRAWN}|{_ERROR_PHRASE}|see (?:correction|addendum|amended report))\b",
+    re.I,
+)
+_RETRACTED_PRE = re.compile(
+    r"\b(?:erroneous(?:ly)?|incorrect(?:ly)?|mistaken(?:ly)?|invalid(?:ated)?|retracted|rescinded|voided|"
+    r"in error:?|(?:previously|originally|initially) (?:reported|documented|listed|recorded|charted|stated|entered)"
+    r"(?: as)?)\b",
+    re.I,
+)
+# Doubt inside a reported value ("EGFR: possibly positive", "KRAS: G12C?").
+_UNCERTAIN_VALUE = re.compile(
+    r"\b(?:possible|possibly|probable|probably|likely|suspected|suspicious|questionable|presumed|presumptive|"
+    r"provisional|tentative(?:ly)?|preliminary|unconfirmed|not (?:yet )?confirmed|to be confirmed|pending confirmation|"
+    r"cannot (?:be )?(?:excluded?|ruled? out)|may (?:be|represent)|might (?:be|represent)|could (?:be|represent)|"
+    r"suggestive of|favou?rs?|r/o|rule out|versus|vs\.?)(?![A-Za-z0-9])|\?",
     re.I,
 )
 # Conditional cues whose scope ends at a comma ("If stage III is confirmed, ...").
@@ -190,6 +227,9 @@ def assess(sentence: str, start: int, end: int, *, section: str = "") -> Asserti
     m = _last_pre_cue(_CONDITIONAL, cond_before)
     if m:
         return Assertion("hypothetical", subject, m.group(0))
+    m = _first_post_cue(_RETRACTED_POST, after) or _last_pre_cue(_RETRACTED_PRE, before)
+    if m:
+        return Assertion("retracted", subject, m.group(0).strip(" ("))
     m = _last_pre_cue(_UNCERTAIN_PRE, before) or _first_post_cue(_UNCERTAIN_POST, after) or _UNCERTAIN_NEXT.match(after)
     if m:
         return Assertion("uncertain", subject, m.group(0).strip())
@@ -200,6 +240,26 @@ def assess(sentence: str, start: int, end: int, *, section: str = "") -> Asserti
     if m:
         return Assertion("hypothetical", subject, m.group(0))
     return Assertion("affirmed", subject)
+
+
+def assess_value(value: str) -> Assertion:
+    """Status of a reported value, e.g. the text after "EGFR:".
+
+    Negation is not checked here: "negative" and "not detected" are results, not denials. A value
+    that is withdrawn ("positive (entered in error)"), doubtful ("possibly positive", "positive?")
+    or conditional ("positive if confirmed") is not an affirmed result.
+    """
+    text = _masked(value)
+    m = _RETRACTED_POST.search(text) or _RETRACTED_PRE.search(text)
+    if m:
+        return Assertion("retracted", "patient", m.group(0).strip(" ("))
+    m = _UNCERTAIN_VALUE.search(text)
+    if m:
+        return Assertion("uncertain", "patient", m.group(0).strip())
+    m = _CONDITIONAL.search(text)
+    if m:
+        return Assertion("hypothetical", "patient", m.group(0))
+    return Assertion("affirmed", "patient")
 
 
 def assess_sentence_uncertainty(sentence: str, topic: re.Pattern[str]) -> str | None:
