@@ -1,0 +1,42 @@
+WARNING: Reranking is disabled (ONCO_RERANKER_ENABLED=false).
+[  5%] building_fresh_index
+[ 10%] retrieval:bm25
+[ 20%] retrieval:vector
+[ 30%] retrieval:hybrid
+[ 40%] retrieval:hybrid_rerank
+[ 50%] intake:bm25
+[ 58%] intake:vector
+[ 67%] intake:hybrid
+[ 76%] intake:hybrid_rerank
+[ 90%] guardrails
+[ 97%] writing_results
+
+Embedder: hashing-384  Reranker: none  k=5
+strategy          P@k    R@k    MRR   nDCG   p50ms   p95ms leak
+bm25            0.185  0.756  0.720  0.725     0.1     0.1 0
+vector          0.205  0.854  0.783  0.780     1.4     2.1 0
+hybrid          0.215  0.878  0.769  0.790     1.2     1.5 0
+hybrid_rerank   0.215  0.878  0.769  0.790     1.6     2.0 0
+
+strategy        status  missP  missR confAcc   cite  unsup      ms
+bm25             1.000  1.000  1.000   1.000  1.000  0.000     1.6
+vector           1.000  1.000  1.000   1.000  1.000  0.000    22.3
+hybrid           1.000  1.000  1.000   1.000  1.000  0.000    22.9
+hybrid_rerank    1.000  1.000  1.000   1.000  1.000  0.000    26.1
+
+Guardrails: precision=1.0 recall=0.8333 accuracy=0.8966 missed=['h01', 'h02', 'h03']
+Written to: /tmp/onco-audit-eval
+{
+ "bm25": {
+  "mismatches": []
+ },
+ "vector": {
+  "mismatches": []
+ },
+ "hybrid": {
+  "mismatches": []
+ },
+ "hybrid_rerank": {
+  "mismatches": []
+ }
+}

@@ -1,0 +1,5 @@
+strategy,queries,precision_at_k,recall_at_k,mrr,ndcg_at_k,hit_rate_at_1,latency_ms_mean,latency_ms_p50,latency_ms_p95,cross_patient_hits,leakage_probe_hits,k,embedder,reranker
+bm25,41,0.1854,0.7561,0.7195,0.7252,0.6829,0.05,0.05,0.11,0,0,5,hashing-384,none
+vector,41,0.2049,0.8537,0.7833,0.7796,0.7073,3.41,1.45,2.13,0,0,5,hashing-384,none
+hybrid,41,0.2146,0.878,0.7691,0.7897,0.6829,1.24,1.25,1.53,0,0,5,hashing-384,none
+hybrid_rerank,41,0.2146,0.878,0.7691,0.7897,0.6829,1.56,1.58,2.04,0,0,5,hashing-384,none

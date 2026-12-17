@@ -1,0 +1,14 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> oncointake-ai-dashboard@1.0.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /workspace/scratch/eab3f8da6758/audit/oncointake-ai-main/frontend
+
+
+ Test Files  5 passed (5)
+      Tests  31 passed (31)
+   Start at  12:09:04
+   Duration  2.32s (environment 55%, tests 23%, transform 13%, setup 6%, import 3%)
+
