@@ -26,7 +26,7 @@ Returns `status` (`ok`, or `degraded` if the vector store is down or a model fel
 - `reranker`: name, availability, score-cache stats;
 - `llm`: provider, whether it is configured, model, calls saved by the cache.
 
-It also returns `knowledge` (patients, documents, chunks, flagged chunks, version) and `warnings`.
+It also returns `knowledge` (patients, documents, chunks, flagged chunks, version), `persistence` (`{"mode": "memory"}`, or `sqlite` with the file path and stored upload, correction and job counts) and `warnings`.
 
 ### `GET /api/config`
 Returns the strategies, the defaults (`top_k`, `candidate_k`, `rrf_k`, weights, `rerank_limit`, `field_top_k`, chunk size and overlap), `max_upload_bytes`, the model names, `llm_available`, and the six intake fields with their labels.
@@ -44,7 +44,8 @@ A multipart form with a `file` field (`.pdf`, `.txt` or `.json`).
 
 - **Rejected synchronously** (no job is created): `415 unsupported_type`, `400 empty_document`, `413 document_too_large`, `404 patient_not_found`.
 - **Otherwise** the response is `202` with a `Job`. Ingestion runs in the background through the stages `extracting` → `chunking` → `embedding` → `indexing` → `refreshing_intake`.
-- **Failures inside the job** are reported in `job.error`: `corrupted_document` (422), `patient_mismatch` (422), `duplicate_document` (409, with `details.duplicate_of`), `empty_document`, or `document_too_large` (extracted text over the limit).
+- **Failures inside the job** are reported in `job.error`: `corrupted_document` (422), `patient_mismatch` (422), `conflicting_metadata` (422: the document states more than one patient ID, in a repeated header key, JSON metadata or a `PATIENT ID:` line anywhere in the text; `details.patient_ids` lists them), `ambiguous_document` (422: duplicate JSON keys), `duplicate_document` (409, with `details.duplicate_of`), `empty_document`, `document_too_large` (extracted text over the limit), or `interrupted` (the service restarted before the job finished; only with persistence on).
+- A document that states no patient ID is accepted for the patient it was uploaded to, with a warning and `patient_id_verified: false` on its `DocumentRecord`.
 
 ### `GET /api/jobs/{job_id}`
 `job_id` is 16 hex characters. The response is:
@@ -94,11 +95,13 @@ Returns the updated `IntakeResult`, or `404 correction_not_found`.
 ```
 `query` must be 1–500 non-blank characters, and `top_k` must be between 1 and 50. The response is a `RetrievalResult`:
 
-- `hits[]`: `{rank, score, chunk, stages: {bm25|vector|rrf|rerank: {rank, score}}}`
+- `hits[]`: `{rank, score, chunk, stages: {bm25|vector|rrf|rerank: {rank, score}}, duplicate_chunk_ids, pages}`. Chunks with identical text in the same document and section are shown once; the others are listed in `duplicate_chunk_ids` and every page they occur on in `pages`. Hits are retrieval candidates, not confirmed facts.
 - `stage_rankings`: the full ranked list from each stage
 - `timings_ms`: `bm25_ms`, `embed_query_ms`, `vector_ms`, `fusion_ms`, `rerank_ms`, `total_ms`
 - `warnings`, for example "Reranker unavailable: results use RRF order."
 - `blocked_cross_patient`: the number of foreign chunks dropped by the post-filter; 0 is expected
+- `no_answer`: `true` when no passage passed the relevance thresholds (an off-topic query); `hits` is then empty
+- `thresholds`: the floors in force (`vector_min_score`, `rerank_min_score`, `vector_rule`: `cosine_floor` or `lexical_overlap`, `source`: `calibration` or `settings`), and `below_threshold`: how many candidates each stage dropped
 - `embedder`, `reranker`
 
 ### `POST /api/retrieval/compare`
