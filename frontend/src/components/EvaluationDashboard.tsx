@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { ApiError, api, evaluationFileUrl, waitForJob } from "../api";
+import { PUBLIC_DEMO } from "../demo";
 import { fmt3, humanize, ms, pct } from "../format";
 import type { EvaluationResults, Job, Strategy } from "../types";
 import { STRATEGIES, STRATEGY_LABELS } from "../types";
@@ -87,9 +88,11 @@ export function EvaluationDashboard() {
         <div className="card__head">
           <h2>Evaluation</h2>
           <span className="spacer" />
-          <button type="button" className="btn" onClick={run} disabled={running}>
-            {running ? "Running…" : "Run evaluation"}
-          </button>
+          {!PUBLIC_DEMO && (
+            <button type="button" className="btn" onClick={run} disabled={running}>
+              {running ? "Running…" : "Run evaluation"}
+            </button>
+          )}
         </div>
         <p className="small muted">
           Measured on the labelled synthetic set in <code>backend/data/eval/</code>. Small dataset: treat differences between strategies as indicative,

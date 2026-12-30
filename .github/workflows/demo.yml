@@ -1,0 +1,45 @@
+name: demo
+
+# Builds the public demo, starts it with the limits of the free host and checks it from the outside.
+# Run it by hand with a URL to check the deployed demo.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: Address of the deployed demo, for example https://oncointake-ai-demo.onrender.com
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  image:
+    if: github.event_name != 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -f demo/Dockerfile -t oncointake-demo .
+      - name: Start with 512 MB and a tenth of a CPU
+        run: |
+          docker run -d --name demo -p 8080:8080 --memory 512m --memory-swap 512m --cpus 0.1 -e COMMIT_SHA=${{ github.sha }} oncointake-demo
+          timeout 180 sh -c 'until curl -fsS -o /dev/null http://localhost:8080/api/health; do sleep 2; done'
+      - run: python3 demo/smoke.py http://localhost:8080
+      - run: docker stats --no-stream demo && docker logs demo
+        if: always()
+
+  deployed:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: curl -fsS --retry 10 --retry-delay 15 --retry-all-errors "$URL/api/health"
+        env:
+          URL: ${{ inputs.url }}
+      - run: python3 demo/smoke.py "$URL"
+        env:
+          URL: ${{ inputs.url }}

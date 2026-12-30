@@ -1,0 +1,12 @@
+# The public demo on Render's free plan (https://render.com/docs/free). See demo/README.md.
+services:
+  - type: web
+    name: oncointake-ai-demo
+    runtime: docker
+    plan: free
+    region: ohio
+    dockerfilePath: ./demo/Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    # Deploys a commit on main only after its GitHub checks have passed.
+    autoDeployTrigger: checksPass

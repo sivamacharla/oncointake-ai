@@ -1,0 +1,64 @@
+# The demo's only open port. It serves the web app, limits how often a visitor can call the API, and
+# refuses the requests that would let one visitor change what others see.
+worker_processes 1;
+pid /tmp/nginx.pid;
+error_log stderr warn;
+events { worker_connections 256; }
+http {
+  include /etc/nginx/mime.types;
+  access_log off;
+  server_tokens off;
+  client_max_body_size 128k;
+  client_body_temp_path /tmp/nginx-body;
+  proxy_temp_path /tmp/nginx-proxy;
+  fastcgi_temp_path /tmp/nginx-fastcgi;
+  uwsgi_temp_path /tmp/nginx-uwsgi;
+  scgi_temp_path /tmp/nginx-scgi;
+  gzip on;
+  gzip_types text/css application/javascript application/json image/svg+xml;
+
+  # The host's proxy adds the address it saw as the last entry, so a visitor cannot forge it.
+  map $http_x_forwarded_for $visitor { "~(?<last>[^, ]+)$" $last; default $remote_addr; }
+  limit_req_zone $visitor zone=visitor:1m rate=8r/s;
+  limit_req_zone $visitor zone=questions:1m rate=30r/m;
+  limit_req_status 429;
+  limit_conn_zone $visitor zone=connections:1m;
+
+  map $request_method $write { default 1; GET 0; HEAD 0; }
+
+  server {
+    listen __PORT__;
+    server_name demo;
+    root /app/web;
+    limit_conn connections 20;
+    limit_req zone=visitor burst=40 nodelay;
+
+    add_header Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'" always;
+    add_header Strict-Transport-Security "max-age=31536000" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Referrer-Policy "no-referrer" always;
+    add_header X-Robots-Tag "noindex" always;
+
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-For $visitor;
+    proxy_set_header Connection "";
+    proxy_buffering off;
+    proxy_read_timeout 120s;
+
+    error_page 403 = @off;
+    error_page 429 = @slow;
+    location @off { internal; default_type application/json; return 403 '{"error":{"code":"off_in_demo","message":"This is switched off in the public demo. It works when you run the project yourself.","details":{}}}'; }
+    location @slow { internal; default_type application/json; return 429 '{"error":{"code":"rate_limited","message":"The demo is limiting requests. Wait half a minute and try again.","details":{}}}'; }
+
+    # Uploads, corrections and evaluation runs change what every visitor sees, so only reading and
+    # searching are open.
+    location /api/ { if ($write) { return 403; } proxy_pass http://127.0.0.1:8010; }
+    location ~ ^/api/retrieval/(search|compare)$ { limit_req zone=questions burst=12 nodelay; proxy_pass http://127.0.0.1:8010; }
+
+    location = /version.json { alias /tmp/version.json; add_header Access-Control-Allow-Origin "*"; add_header Cache-Control "no-store"; }
+    location = /robots.txt { default_type text/plain; return 200 "User-agent: *\nDisallow: /\n"; }
+    location /assets/ { expires 1y; try_files $uri =404; }
+    location / { try_files $uri /index.html; }
+  }
+}

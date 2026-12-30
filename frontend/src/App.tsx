@@ -5,6 +5,7 @@ import { EvaluationDashboard } from "./components/EvaluationDashboard";
 import { IntakePanel } from "./components/IntakePanel";
 import { RetrievalDebugger } from "./components/RetrievalDebugger";
 import { UploadPanel } from "./components/UploadPanel";
+import { PUBLIC_DEMO } from "./demo";
 import { humanize } from "./format";
 import type { AppConfig, DocumentRecord, Health, PatientSummary } from "./types";
 
@@ -102,6 +103,7 @@ export default function App() {
           <span>
             Every record here is synthetic and fictional. This is a portfolio prototype, not affiliated with any healthcare organisation. It is not medical
             advice, does not diagnose or recommend treatment, is not clinically validated, and makes no HIPAA compliance claim.
+            {PUBLIC_DEMO && " On this small public host no language model runs, and search uses a simple hashing embedder without a reranker. The Evaluation tab shows results measured with the full models. Uploads and corrections are off."}
           </span>
         </div>
       </div>
@@ -135,7 +137,7 @@ export default function App() {
                         ))}
                       </ul>
                     </section>
-                    <UploadPanel key={patientId} patientId={patientId} maxBytes={config.max_upload_bytes} onIngested={refresh} />
+                    {!PUBLIC_DEMO && <UploadPanel key={patientId} patientId={patientId} maxBytes={config.max_upload_bytes} onIngested={refresh} />}
                     <section className="card" aria-labelledby="docs-title">
                       <div className="card__head">
                         <h2 id="docs-title">Records on file</h2>
@@ -186,12 +188,12 @@ export default function App() {
 function HealthPill({ health }: { health: Health }) {
   const c = health.components;
   const ok = health.status === "ok";
-  const label = `API ${ok ? "healthy" : "degraded"} · ${c.embedder.name.split("/").pop()} · ${c.reranker.available ? "reranker on" : "no reranker"} · LLM ${
+  const label = `API ${ok ? "healthy" : PUBLIC_DEMO && c.vector_store.ok ? "running" : "degraded"} · ${c.embedder.name.split("/").pop()} · ${c.reranker.available ? "reranker on" : "no reranker"} · LLM ${
     c.llm.configured ? (c.llm.model ?? "on") : "offline"
   }`;
   return (
     <span className="health-pill" title={health.warnings.join("\n") || humanize(health.status)}>
-      <span className="dot" style={{ background: ok ? "var(--good)" : "var(--warning)" }} aria-hidden />
+      <span className="dot" style={{ background: ok || (PUBLIC_DEMO && c.vector_store.ok) ? "var(--good)" : "var(--warning)" }} aria-hidden />
       {label}
     </span>
   );
