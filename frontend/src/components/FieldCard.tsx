@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from "react";
+import { PUBLIC_DEMO } from "../demo";
 import type { IntakeField } from "../types";
 import { ExpandableCitations } from "./Citations";
 import { errorText } from "./ErrorNotice";
@@ -105,7 +106,7 @@ export function FieldCard({ field, onSaveCorrection, onClearCorrection }: Props)
           </div>
         ))}
 
-      {!field.correction && !editing && field.status !== "documented" && field.status !== "none_identified" && (
+      {!PUBLIC_DEMO && !field.correction && !editing && field.status !== "documented" && field.status !== "none_identified" && (
         <div>
           <button type="button" className="btn btn--ghost btn--small" onClick={() => setEditing(true)}>
             Record patient confirmation

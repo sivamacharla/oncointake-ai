@@ -2,3 +2,5 @@
 qa/independent/** -text
 qa/independent2/** -text
 qa/independent3/** -text
+# Copied into a Linux container, where Windows line endings would break them.
+demo/** text eol=lf
